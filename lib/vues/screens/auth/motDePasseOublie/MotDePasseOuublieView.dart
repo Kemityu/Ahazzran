@@ -1,6 +1,6 @@
 import '../inscription/step1_selectLangue.dart';
-import '../inscription/step4_email.dart';
-import '../inscription/step5_OTP.dart';
+import '../inscription/step5_email.dart';
+import '../inscription/step6_OTP.dart';
 import 'step1_email.dart';
 import 'package:flutter/material.dart';
 

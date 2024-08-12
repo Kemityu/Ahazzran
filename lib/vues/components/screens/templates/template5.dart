@@ -8,17 +8,14 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
 class Template5 extends StatefulWidget {
-   final List<Mot> motLangues;
+  final List<Mot> motLangues;
   final List<Audio> audios;
 
-
-
-  const Template5(
-      {super.key,
-      required this.motLangues,
-    required this.audios
-,
-});
+  const Template5({
+    super.key,
+    required this.motLangues,
+    required this.audios,
+  });
 
   @override
   Template5State createState() => Template5State();
@@ -28,6 +25,7 @@ class Template5State extends State<Template5> {
   final ScrollController _scrollController = ScrollController();
   final AudioPlayer _player = AudioPlayer();
   bool _isPlaying = false;
+  int _isPlayingId = 0;
   String phraseSelectedId = '';
   String audioSelectedId = '';
   List<bool> phraseSelected = List.filled(4, false);
@@ -41,6 +39,20 @@ class Template5State extends State<Template5> {
 
   void _logError(String message) {
     print('Error:  $message');
+  }
+
+    _playPause(String audio) async {
+    print('$audio');
+    if (_isPlaying) {
+      _player.pause();
+    } else {
+      String encodedUrl = Uri.encodeFull(audio);
+      await _player.play(UrlSource(encodedUrl));
+    }
+    setState(() {
+      _isPlaying = !_isPlaying;
+    });
+    print("isplaying $_isPlaying");
   }
 
   @override
@@ -106,7 +118,9 @@ class Template5State extends State<Template5> {
                       width: 100,
                       height: 100,
                     ),
-                    SizedBox(height: 20,),
+                    SizedBox(
+                      height: 20,
+                    ),
                     Expanded(
                       child: Row(
                         children: [
@@ -117,49 +131,47 @@ class Template5State extends State<Template5> {
                               itemBuilder: (context, index) {
                                 return GestureDetector(
                                   onTap: () {
-                                      if (!numberPhraseSelected
-                                          .contains(index)) {
-                                        setState(() {
-                                          if (phraseSelected.contains(true)) {
-                                            int indexTrue = phraseSelected
-                                                .indexWhere((element) =>
-                                                    element == true);
-                                            phraseSelected[indexTrue] = false;
-                                          }
-                                          phraseSelected[index] = true;
-                                          phraseSelectedId = widget
-                                              .motLangues[index].id
-                                              .toString();
-                                          setState(() {
-                                            motSonSelectedM =
-                                                widget.motLangues[index].id;
-                                          });
-                                        });
-                                        if (phraseSelected.contains(true) &&
-                                            audioSelected.contains(true)) {
-                                          //Provider.of<Continuer>(context,
-                                          //listen: false)
-                                          //.setOneIsSelcted(true);
-                                          select();
-                                          final temp5Data = {
-                                            "dictionnaireId": motSonSelectedS,
-                                            "contenuLangueId":
-                                                motSonSelectedM
-                                          };
-                                          setState(() {
-                                            Provider.of<Notifier>(context,
-                                                    listen: false)
-                                                .addInMotSonSelected(temp5Data);
-                                          });
+                                    if (!numberPhraseSelected.contains(index)) {
+                                      setState(() {
+                                        if (phraseSelected.contains(true)) {
+                                          int indexTrue =
+                                              phraseSelected.indexWhere(
+                                                  (element) => element == true);
+                                          phraseSelected[indexTrue] = false;
                                         }
+                                        phraseSelected[index] = true;
+                                        phraseSelectedId = widget
+                                            .motLangues[index].id
+                                            .toString();
+                                        setState(() {
+                                          motSonSelectedM =
+                                              widget.motLangues[index].id;
+                                        });
+                                      });
+                                      if (phraseSelected.contains(true) &&
+                                          audioSelected.contains(true)) {
+                                        //Provider.of<Continuer>(context,
+                                        //listen: false)
+                                        //.setOneIsSelcted(true);
+                                        select();
+                                        final temp5Data = {
+                                          "dictionnaireId": motSonSelectedS,
+                                          "contenuLangueId": motSonSelectedM
+                                        };
+                                        setState(() {
+                                          Provider.of<Notifier>(context,
+                                                  listen: false)
+                                              .addInMotSonSelected(temp5Data);
+                                        });
                                       }
-                                      if (numberaudioSelected.length == 4 &&
-                                          numberPhraseSelected.length == 4) {
-                                        Provider.of<Notifier>(context,
-                                                listen: false)
-                                            .setAllIsSelcted(true);
-                                      }
-                                    },
+                                    }
+                                    if (numberaudioSelected.length == 4 &&
+                                        numberPhraseSelected.length == 4) {
+                                      Provider.of<Notifier>(context,
+                                              listen: false)
+                                          .setAllIsSelcted(true);
+                                    }
+                                  },
                                   child: Container(
                                     margin: EdgeInsets.only(bottom: 10),
                                     decoration: BoxDecoration(
@@ -208,50 +220,48 @@ class Template5State extends State<Template5> {
                               itemBuilder: (context, index) {
                                 return GestureDetector(
                                   onTap: () {
-                                      if (!numberaudioSelected
-                                          .contains(index)) {
-                                        setState(() {
-                                          if (audioSelected.contains(true)) {
-                                            int indexTrue = audioSelected
-                                                .indexWhere((element) =>
-                                                    element == true);
-                                            audioSelected[indexTrue] = false;
-                                          }
-
-                                          audioSelected[index] = true;
-                                          audioSelectedId = widget
-                                              .audios[index].audio
-                                              .toString();
-                                          setState(() {
-                                            motSonSelectedS =
-                                                widget.audios[index].id;
-                                          });
-                                        });
-                                        if (phraseSelected.contains(true) &&
-                                            audioSelected.contains(true)) {
-                                          //Provider.of<Continuer>(context,
-                                          //       listen: false)
-                                          //  .setOneIsSelcted(true);
-                                          select();
-                                          final temp5Data = {
-                                            "dictionnaireId": motSonSelectedS,
-                                            "contenuLangueId":
-                                                motSonSelectedM
-                                          };
-                                          setState(() {
-                                            Provider.of<Notifier>(context,
-                                                    listen: false)
-                                                .addInMotSonSelected(temp5Data);
-                                          });
+                                    if (!numberaudioSelected.contains(index)) {
+                                      setState(() {
+                                        if (audioSelected.contains(true)) {
+                                          int indexTrue =
+                                              audioSelected.indexWhere(
+                                                  (element) => element == true);
+                                          audioSelected[indexTrue] = false;
                                         }
+
+                                        audioSelected[index] = true;
+                                        audioSelectedId = widget
+                                            .audios[index].audio
+                                            .toString();
+                                        setState(() {
+                                          motSonSelectedS =
+                                              widget.audios[index].id;
+                                        });
+                                      });
+                                      if (phraseSelected.contains(true) &&
+                                          audioSelected.contains(true)) {
+                                        //Provider.of<Continuer>(context,
+                                        //       listen: false)
+                                        //  .setOneIsSelcted(true);
+                                        select();
+                                        final temp5Data = {
+                                          "dictionnaireId": motSonSelectedS,
+                                          "contenuLangueId": motSonSelectedM
+                                        };
+                                        setState(() {
+                                          Provider.of<Notifier>(context,
+                                                  listen: false)
+                                              .addInMotSonSelected(temp5Data);
+                                        });
                                       }
-                                      if (numberaudioSelected.length == 4 &&
-                                          numberPhraseSelected.length == 4) {
-                                        Provider.of<Notifier>(context,
-                                                listen: false)
-                                            .setAllIsSelcted(true);
-                                      }
-                                    },
+                                    }
+                                    if (numberaudioSelected.length == 4 &&
+                                        numberPhraseSelected.length == 4) {
+                                      Provider.of<Notifier>(context,
+                                              listen: false)
+                                          .setAllIsSelcted(true);
+                                    }
+                                  },
                                   child: Container(
                                     margin: EdgeInsets.only(bottom: 10),
                                     decoration: BoxDecoration(
@@ -277,36 +287,23 @@ class Template5State extends State<Template5> {
                                     // margin: EdgeInsets.only(left: 10),
                                     child: Center(
                                       child: IconButton(
-                    style: IconButton.styleFrom(
-                      backgroundColor: UtilsColors.myBlue,
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(7),
-                      ),
-                    ),
-                    icon: const Icon(
-                      Icons.volume_up,
-                      color: Colors.white,
-                      size: 23,
-                    ),
-                    onPressed: () async {
-                      try {
-                        if (_isPlaying) {
-                          await _player.stop();
-                          setState(() {
-                            _isPlaying = false;
-                          });
-                        } else {
-                          await _player.play(UrlSource(widget.audios[index].audio));
-                          setState(() {
-                            _isPlaying = true;
-                          });
-                        }
-                      } catch (e) {
-                        _logError(
-                            'Erreur lors du chargement de la source audio : $e');
-                      }
-                    },
-                  ),
+                                        style: IconButton.styleFrom(
+                                          backgroundColor: _isPlayingId == index
+                                              ? UtilsColors.myBlueS
+                                              : UtilsColors.myBlue,
+                                          shape: RoundedRectangleBorder(
+                                            borderRadius:
+                                                BorderRadius.circular(7),
+                                          ),
+                                        ),
+                                        icon: const Icon(
+                                          Icons.volume_up,
+                                          color: Colors.white,
+                                          size: 23,
+                                        ),
+                                        // onPressed: _playPause(widget.audios[index].audio),
+                                        onPressed: () => _playPause(widget.audios[index].audio),
+                                      ),
                                     ),
                                   ),
                                 );

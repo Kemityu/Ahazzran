@@ -121,7 +121,9 @@ Future<void> requestPermissions() async {
                         height: 180,
                         width: MediaQuery.of(context).size.width,
                         padding: EdgeInsets.fromLTRB(20, 55, 20, 0),
-                        child: Row(children: [
+                        child: Row(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: [
                           ElevatedButton(
                             style: ElevatedButton.styleFrom(
                               backgroundColor: Color.fromRGBO(0, 0, 0, 0),
@@ -142,7 +144,8 @@ Future<void> requestPermissions() async {
                                   fontSize: 16),
                             ),
                           ),
-                          Expanded(child: SizedBox()),
+                          SizedBox(width: 20,),
+                          // Expanded(child: SizedBox()),
                           ElevatedButton(
                             style: ElevatedButton.styleFrom(
                               backgroundColor: UtilsColors.white,

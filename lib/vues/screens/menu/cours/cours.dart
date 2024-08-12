@@ -2,7 +2,7 @@ import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 
-import 'package:app/vues/screens/auth/inscription/step3_niveau.dart';
+import 'package:app/vues/screens/auth/inscription/step4_niveau.dart';
 import 'package:app/vues/screens/menu/allChapiter.dart';
 import 'package:app/vues/screens/menu/cours/response.dart';
 import 'package:modal_bottom_sheet/modal_bottom_sheet.dart';
@@ -353,7 +353,7 @@ class _Cours extends State<Cours> with EvaluationApiService, NiveauApiService {
           Navigator.of(context).pushReplacement(
             MaterialPageRoute(
                 builder: (context) =>
-                    Step3_Niveau(niveau: des, temps: _seconds)),
+                    Step4_Niveau(niveau: des, temps: _seconds)),
           );
         }
       }).whenComplete(() {
@@ -392,7 +392,7 @@ class _Cours extends State<Cours> with EvaluationApiService, NiveauApiService {
       return Scaffold(
           backgroundColor: UtilsColors.backgroundColor,
           body: isLoading
-              ? ApiLoaderUI()
+              ? ApiLoaderUI(text: "Tu es prêt ?")
               : Center(
                   child: Stack(
                     children: [

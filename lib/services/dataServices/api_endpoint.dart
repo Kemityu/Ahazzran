@@ -1,13 +1,14 @@
 class ApiEndpoint {
-  static const mainDomain = "http://192.168.124.1:3000";
-  // static const mainDomain = "http://192.168.252.218:3000";
-//  static const mainDomain = "http://192.168.252.156:3000";
+  // static const mainDomain = "http://192.168.43.1:3000";
+  static const mainDomain = "http://192.168.252.218:3000";
+  // static const mainDomain = "http://192.168.252.156:3000";
 
   //Auth
   static const String connexion = "$mainDomain/auth/mobile/connexion";
   static const String inscription = "$mainDomain/auth/mobile/inscription";
   static const String verificationEmail = "$mainDomain/auth/mobile/checkemail";
   static const String motdePasseoublie = "$mainDomain/auth/mobile/motdepasseoublie";
+  static const String getInfos = "$mainDomain/api/auth/mobile/getLangueAndRecompenseForUser/{apprenantId}/{langueId}";
 
   //Langues
   static const String langues = "$mainDomain/api/langues/mobile/getallLangues";
@@ -43,9 +44,12 @@ class ApiEndpoint {
   
   //chapitre
 
-  static const String chapitre = "$mainDomain/api/chapitres/cours/2/1";
+  static const String chapitre = "$mainDomain/api/chapitres/cours/38/5";
 
   //niveau
 
   static const String niveauE = "$mainDomain/api/cours/getNiveauByPointsOrRecompenses";
+
+  // home
+
 }

@@ -1,8 +1,8 @@
 import 'package:app/services/ui/apiLoder.dart';
 
 import 'step1_selectLangue.dart';
-import 'step4_email.dart';
-import 'step5_OTP.dart';
+import 'step5_email.dart';
+import 'step6_OTP.dart';
 import 'package:flutter/material.dart';
 
 class InscriptionView extends StatefulWidget {

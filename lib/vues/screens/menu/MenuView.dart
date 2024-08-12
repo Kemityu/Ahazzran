@@ -1,5 +1,7 @@
 import 'package:app/models/chapitre_output_model.dart';
+import 'package:app/services/dataServices/auth_api_service.dart';
 import 'package:app/services/dataServices/chapitre_api_service.dart';
+import 'package:app/services/dataServices/local_storage.dart';
 import 'package:app/services/ui/apiLoder.dart';
 import 'package:app/vues/screens/menu/allChapiter.dart';
 import 'package:app/vues/screens/menu/cours/cours.dart';
@@ -15,14 +17,36 @@ class MenuView extends StatefulWidget {
   _MenuView createState() => _MenuView();
 }
 
-class _MenuView extends State<MenuView> with ChapitreApiService {
+class _MenuView extends State<MenuView>
+    with AuthApiService, ChapitreApiService {
   late bool isLoading = false;
-  late List<ChapitreOutputModel> listeChapitreCours;
-
+  late List<ChapitreOutputModel> listeChapitreCours = [];
+  late int indexChapCurrent = 0;
+  late String langue = "langue";
+  late int cauris = -1;
+  late ChapitreOutputModel chapCurrent = ChapitreOutputModel(
+    nomChapitre: "nomChapitre",
+    codeChapitre: '654',
+    estTermine: false,
+    enCours: false,
+    cours: [
+      Cour(
+        coursId: 1,
+        nomCours: "nomCours",
+        estTermine: false,
+        enCours: false,
+      ),
+      Cour(
+        coursId: 5,
+        nomCours: "nomCours",
+        estTermine: false,
+        enCours: false,
+      ),
+    ],
+  );
   @override
   void initState() {
     super.initState();
-    listeChapitreCours = [];
     onInit();
   }
 
@@ -30,189 +54,168 @@ class _MenuView extends State<MenuView> with ChapitreApiService {
     setState(() {
       isLoading = true;
     });
-    await listechapitre()
-        .then(
-      (value) => () {
-        setState(() {
-          listeChapitreCours = value;
-        });
-      },
-    )
-        .whenComplete(() {
+
+    try {
+      var infos = await getInfos({
+        "langueId": LocalStorage.getLangueId().toString(),
+        "apprenantId": LocalStorage.getUserId().toString()
+      });
+      var value = await listechapitre();
+      setState(() {
+        listeChapitreCours = value;
+        langue = infos.langue;
+        cauris = infos.recompense;
+      });
+      // print(listeChapitreCours.length + 1);
+    } catch (error) {
+      print("error: $error");
+    } finally {
       setState(() {
         isLoading = false;
       });
-    });
+    }
+  }
+
+  Widget buildVue(int index, Cour cour) {
+    if (index == 0) {
+      return Align(
+          alignment: Alignment.center, child: Cours(index % 2 == 0, cour));
+    } else if (index == listeChapitreCours.length - 1) {
+      return Row(
+        children: [
+          Container(
+            width: 50,
+            height: 5,
+            color: UtilsColors.myOrange,
+          ),
+          Expanded(
+              child: Align(
+                  alignment: Alignment.center,
+                  child: Cours(index % 2 == 0, cour))),
+          Container(
+            width: 50,
+            height: 5,
+            color: UtilsColors.myOrange,
+          ),
+        ],
+      );
+    } else {
+      if (index % 2 == 0) {
+        return Row(
+          children: [
+            Image.asset(
+              'assets/imgs/case1.png',
+              width: 80,
+            ),
+            Expanded(child: SizedBox()),
+            Align(
+                alignment: Alignment.centerRight,
+                child: Cours(index % 2 == 0, cour)),
+          ],
+        );
+      } else {
+        return Row(
+          children: [
+            Align(
+                alignment: Alignment.centerLeft,
+                child: Cours(index % 2 == 0, cour)),
+            Expanded(child: SizedBox()),
+            Image.asset(
+              'assets/imgs/case1.png',
+              width: 80,
+            ),
+          ],
+        );
+      }
+    }
   }
 
   @override
   Widget build(BuildContext context) {
-    var chapCurrent = listeChapitreCours
-        .firstWhere((chapitre) => chapitre.estTermine == false, orElse: () => new ChapitreOutputModel(nomChapitre: "nomChapitre", codeChapitre: '654', estTermine: false, enCours: false, cours: [Cour(coursId: 1, nomCours: "nomCours", estTermine: false, enCours: false), Cour(coursId: 5, nomCours: "nomCours", estTermine: false, enCours: false)]));
-    var indexChapCurrent = listeChapitreCours
-        .indexWhere((chapitre) => chapitre.estTermine == false);
+    ChapitreOutputModel chapCurrentx = listeChapitreCours
+            .where(
+              (ChapitreOutputModel e) => e.enCours && !e.estTermine,
+            )
+            .firstOrNull ??
+        ChapitreOutputModel(
+          nomChapitre: "nomChapitre",
+          codeChapitre: '654',
+          estTermine: false,
+          enCours: false,
+          cours: [
+            Cour(
+              coursId: 1,
+              nomCours: "nomCours",
+              estTermine: false,
+              enCours: false,
+            ),
+            Cour(
+              coursId: 5,
+              nomCours: "nomCours",
+              estTermine: false,
+              enCours: false,
+            ),
+          ],
+        );
+    var indexChapCurrentx = listeChapitreCours.indexWhere(
+        (chapitre) => chapitre.estTermine == false && chapitre.enCours == true);
+    setState(() {
+      chapCurrent = chapCurrentx;
+      indexChapCurrent = indexChapCurrentx;
+    });
 
-        print(chapCurrent.nomChapitre);
-        print(indexChapCurrent + 1);
+    // print(chapCurrent.nomChapitre);
+    // print(indexChapCurrent);
 
-    return isLoading
-        ? ApiLoaderUI()
-        : Expanded(
-            child:
-                Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+    return Expanded(
+      child: isLoading
+          ? Center(
+              child: ApiLoaderUI(
+                text: "Chargement des cours...",
+              ),
+            )
+          : Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
               Container(
                 width: MediaQuery.of(context).size.width,
                 height: 50,
-                child: topTitle(),
+                child: topTitle(listeChapitreCours),
               ),
               Expanded(
                 child: SingleChildScrollView(
                   child: Column(
                     children: [
                       SizedBox(height: 30),
-                      Align(
-                        alignment: Alignment.center,
-                        child: 
-                        Container(
-                            width: MediaQuery.of(context).size.width / 1.5,
-                            margin: EdgeInsets.symmetric(horizontal: 15),
-                            decoration: BoxDecoration(
-                              // color: UtilsColors.green,
-                              borderRadius: BorderRadius.circular(10),
-                            ),
-                            child:
-                            //  ListView.builder(
-                            //   itemCount: 1,
-                            //     itemBuilder: (BuildContext context, index) {
-                            //   return Chapitres(chapitres: chapCurrent);
-                            // })
-
-                            Column(
-                              children: [
-                                Align(
-                                    alignment: Alignment.center,
-                                    child: Cours(
-                                      false,
-                                      'f',
-                                    )),
-                                SizedBox(
-                                  height: 30,
-                                ),
-                                Row(
-                                  children: [
-                                    Image.asset(
-                                      'assets/imgs/case1.png',
-                                      width: 80,
-                                    ),
-                                    Expanded(child: SizedBox()),
-                                    Align(
-                                        alignment: Alignment.centerRight,
-                                        child: Cours(true, 'f')),
-                                  ],
-                                ),
-                                SizedBox(
-                                  height: 30,
-                                ),
-                                Row(
-                                  children: [
-                                    Align(
-                                        alignment: Alignment.centerLeft,
-                                        child: Cours(false, 'ec')),
-                                    Expanded(child: SizedBox()),
-                                    Image.asset(
-                                      'assets/imgs/case1.png',
-                                      width: 80,
-                                    ),
-                                  ],
-                                ),
-                                SizedBox(
-                                  height: 30,
-                                ),
-                                Row(
-                                  children: [
-                                    Image.asset(
-                                      'assets/imgs/case1.png',
-                                      width: 80,
-                                    ),
-                                    Expanded(child: SizedBox()),
-                                    Align(
-                                        alignment: Alignment.centerRight,
-                                        child: Cours(true, 'af')),
-                                  ],
-                                ),
-                                SizedBox(
-                                  height: 30,
-                                ),
-                                Row(
-                                  children: [
-                                    Align(
-                                        alignment: Alignment.centerLeft,
-                                        child: Cours(false, 'af')),
-                                    Expanded(child: SizedBox()),
-                                    Image.asset(
-                                      'assets/imgs/case1.png',
-                                      width: 80,
-                                    ),
-                                  ],
-                                ),
-                                SizedBox(
-                                  height: 50,
-                                ),
-                                Row(
-                                  children: [
-                                    Container(
-                                      width: 50,
-                                      height: 5,
-                                      color: UtilsColors.myOrange,
-                                    ),
-                                    Expanded(
-                                        child: Align(
-                                            alignment: Alignment.center,
-                                            child: Cours(true, 'af'))),
-                                    Container(
-                                      width: 50,
-                                      height: 5,
-                                      color: UtilsColors.myOrange,
-                                    ),
-                                  ],
-                                ),
-                              ],
-                            
-
-                            // LayoutBuilder(builder: (context, constraints) {
-                            //   return ListView.separated(
-                            //       itemBuilder: (context, index) {
-                            //         return Align(
-                            //             alignment: index % 2 == 0
-                            //                 ? Alignment.centerRight
-                            //                 : Alignment.centerLeft,
-                            //             child: Cours(true));
-                            //       },
-                            //       separatorBuilder: (context, index) {
-                            //         return SizedBox(height: 10);
-                            //       },
-                            //       itemCount: 5);
-                            // }
-
-                            //  [
-                            //   Align(
-                            //     child: Cours(false),
-                            //     alignment: Alignment.centerLeft,
-                            //   )
-                            // ]
-                            // children: chapitres
-                            //     .map((chapitre) => buildChapitreWidget(chapitre))
-                            //     .toList(),
-
-                            )),
-                      ),
-                      //SizedBox(height: 50,),
                       Container(
-                        margin:
-                            EdgeInsets.symmetric(vertical: 50, horizontal: 30),
+                          alignment: Alignment.center,
+                          width: MediaQuery.of(context).size.width / 1.5,
+                          margin: EdgeInsets.symmetric(horizontal: 15),
+                          decoration: BoxDecoration(
+                            // color: UtilsColors.green,
+                            borderRadius: BorderRadius.circular(10),
+                          ),
+                          child: ListView.separated(
+                            shrinkWrap: true,
+                            physics: NeverScrollableScrollPhysics(),
+                            padding: EdgeInsets.only(top: 10),
+                            itemCount: chapCurrent.cours.length,
+                            itemBuilder: (BuildContext context, index) {
+                              return buildVue(index, chapCurrent.cours[index]);
+                              // Container(
+                              //   color: UtilsColors.black,
+                              //   width: 10,
+                              //   height: 10,
+                              // );
+                            },
+                            separatorBuilder: (context, index) => SizedBox(
+                              height: 30,
+                            ),
+                          )),
+                      Container(
+                        margin: EdgeInsets.only(
+                            top: 50, left: 30, right: 30, bottom: 20),
                         padding: EdgeInsets.all(15),
                         width: MediaQuery.of(context).size.width,
-                        height: 150,
+                        height: 126,
                         decoration: BoxDecoration(
                           borderRadius: BorderRadius.all(Radius.circular(16)),
                           color: UtilsColors.myBlue,
@@ -234,15 +237,13 @@ class _MenuView extends State<MenuView> with ChapitreApiService {
                                 ),
                               ),
                             ),
-                            SizedBox(
-                              height: 5,
-                            ),
                             Container(
                               width: MediaQuery.of(context).size.width,
                               //color: UtilsColors.black,
                               child: Text(
-                                //listeChapitreCours[indexChapCurrent + 1].nomChapitre,
-                                'Les pronoms personnels',
+                                listeChapitreCours[indexChapCurrent + 1]
+                                    .nomChapitre,
+                                //'Les pronoms personnels',
                                 textAlign: TextAlign.left,
                                 style: TextStyle(
                                   fontFamily: 'MontserratA',
@@ -253,7 +254,7 @@ class _MenuView extends State<MenuView> with ChapitreApiService {
                               ),
                             ),
                             SizedBox(
-                              height: 15,
+                              height: 5,
                             ),
                             Container(
                               width: MediaQuery.of(context).size.width,
@@ -261,14 +262,14 @@ class _MenuView extends State<MenuView> with ChapitreApiService {
                               color: UtilsColors.white,
                             ),
                             SizedBox(
-                              height: 10,
+                              height: 5,
                             ),
                             Container(
                               width: MediaQuery.of(context).size.width,
                               //color: UtilsColors.black,
                               child: Text(
-                                //listeChapitreCours[indexChapCurrent + 1].cours.length.toString(),
-                                '10 leçons',
+                                '${listeChapitreCours[indexChapCurrent + 1].cours.length.toString()} leçons',
+                                // '10 leçons',
                                 textAlign: TextAlign.right,
                                 style: TextStyle(
                                   fontFamily: 'MontserratA',
@@ -286,10 +287,10 @@ class _MenuView extends State<MenuView> with ChapitreApiService {
                 ),
               )
             ]),
-          );
+    );
   }
 
-  Widget topTitle() {
+  Widget topTitle(List<ChapitreOutputModel> liste) {
     return Stack(
       children: [
         Container(
@@ -309,7 +310,7 @@ class _MenuView extends State<MenuView> with ChapitreApiService {
             children: [
               GestureDetector(
                   onTap: () {
-                    showCustomModalBottomSheet(context);
+                    showCustomModalBottomSheet(context, liste);
                   },
                   child: Container(
                     width: 25,
@@ -347,7 +348,7 @@ class _MenuView extends State<MenuView> with ChapitreApiService {
                 width: 5,
               ),
               Text(
-                'Les salutations',
+                chapCurrent.nomChapitre,
                 textAlign: TextAlign.center,
                 style: TextStyle(
                     fontFamily: 'MontserratA',
@@ -367,9 +368,28 @@ class _MenuView extends State<MenuView> with ChapitreApiService {
     );
   }
 
-  Widget Cours(bool pair, String etat) {
+  Widget Cours(bool pair, Cour cour) {
+    var etat;
+    if (cour.enCours) {
+      etat = 'ec';
+    } else if (cour.estTermine) {
+      etat = 'f';
+    } else {
+      etat = 'af';
+    }
     Color contour;
     Color fond;
+    if (etat == 'ec') {
+      contour = UtilsColors.white;
+      fond = UtilsColors.myOrange;
+    } else if (etat == 'f') {
+      contour = UtilsColors.myOrange;
+      fond = UtilsColors.myOrange;
+    } else {
+      contour = UtilsColors.myOrange;
+      fond = UtilsColors.black40.withOpacity(0.2);
+    }
+
     if (etat == 'ec') {
       contour = UtilsColors.white;
       fond = UtilsColors.myOrange;
@@ -384,7 +404,7 @@ class _MenuView extends State<MenuView> with ChapitreApiService {
         //color: UtilsColors.black,
         child: GestureDetector(
       onTap: () {
-        popupCours(context, etat);
+        popupCours(context, etat, cour);
       },
       child: Stack(
         children: [
@@ -443,10 +463,11 @@ class _MenuView extends State<MenuView> with ChapitreApiService {
     ));
   }
 
-  void showCustomModalBottomSheet(BuildContext context) {
+  void showCustomModalBottomSheet(
+      BuildContext context, List<ChapitreOutputModel> liste) {
     showCupertinoModalBottomSheet(
       context: context,
-      builder: (context) => CustomModalBottomSheet(),
+      builder: (context) => CustomModalBottomSheet(liste: liste),
     );
   }
 }

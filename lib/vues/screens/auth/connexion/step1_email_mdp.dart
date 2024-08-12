@@ -1,10 +1,9 @@
+import 'package:app/services/dataServices/local_storage.dart';
 import 'package:app/vues/screens/home.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-import 'package:shared_preferences/shared_preferences.dart';
 import '../../../../services/dataServices/auth_api_service.dart';
 import '../../../components/input/inputComponent.dart';
-import '../inscription/step5_OTP.dart';
 import '../../../stateManagement/changeNotifier.dart';
 import '../../../utils/color.dart';
 
@@ -19,6 +18,7 @@ class _Step1_Email_MDP extends State<Step1_Email_MDP> with AuthApiService {
   final TextEditingController _controller1 = TextEditingController();
   final TextEditingController _controller2 = TextEditingController();
   final GlobalKey<FormState> _formKey = GlobalKey<FormState>();
+  late bool error = false;
 
   final RegExp emailRegExp =
       RegExp(r'^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$');
@@ -47,12 +47,19 @@ class _Step1_Email_MDP extends State<Step1_Email_MDP> with AuthApiService {
   void _goToHomeView(Map<String, String> input) async {
     var res = await connexion(input);
     if (res.status == 'Succes') {
-      final prefs = await SharedPreferences.getInstance();
-      await prefs.setString('langueId', res.token);
+      // final prefs = await SharedPreferences.getInstance();
+      // await prefs.setString('token', res.token);
+      LocalStorage.saveToken(res.token!);
+      LocalStorage.saveLangueId(res.langueId!);
+      LocalStorage.saveUserId(res.apprenantId!);
       Navigator.push(
         context,
         MaterialPageRoute(builder: (context) => Homeview()),
       );
+    } else {
+      setState(() {
+        error = true;
+      });
     }
   }
 
@@ -99,7 +106,7 @@ class _Step1_Email_MDP extends State<Step1_Email_MDP> with AuthApiService {
                   child: Column(
                     children: [
                       Text(
-                        'Renseigne ton mail',
+                        'Renseigne ton mail et ton mot de passe',
                         textAlign: TextAlign.center,
                         style: TextStyle(
                           fontFamily: 'Montserrat',
@@ -108,7 +115,7 @@ class _Step1_Email_MDP extends State<Step1_Email_MDP> with AuthApiService {
                           fontSize: 14,
                         ),
                       ),
-                      SizedBox(height: 70),
+                      SizedBox(height: 40),
                       Expanded(
                         child: Form(
                           key: _formKey,
@@ -123,7 +130,21 @@ class _Step1_Email_MDP extends State<Step1_Email_MDP> with AuthApiService {
                               ),
                               InputComponent(
                                   controller: _controller2,
-                                  name: "Mot de passe")
+                                  name: "Mot de passe"),
+                              SizedBox(
+                                height: 10,
+                              ),
+                              if (this.error)
+                                Text(
+                                  'E-mail ou mot de passe incorrect',
+                                  textAlign: TextAlign.center,
+                                  style: TextStyle(
+                                    fontFamily: 'Montserrat',
+                                    fontWeight: FontWeight.w300,
+                                    color: UtilsColors.red,
+                                    fontSize: 14,
+                                  ),
+                                ),
                             ],
                           ),
                         ),
@@ -135,7 +156,7 @@ class _Step1_Email_MDP extends State<Step1_Email_MDP> with AuthApiService {
               Align(
                 alignment: Alignment.bottomCenter,
                 child: Padding(
-                  padding: EdgeInsets.symmetric(vertical: 20),
+                  padding: EdgeInsets.only(bottom: 20),
                   child: ElevatedButton(
                     style: ElevatedButton.styleFrom(
                       shadowColor: const Color.fromARGB(0, 173, 22, 22),
@@ -148,8 +169,10 @@ class _Step1_Email_MDP extends State<Step1_Email_MDP> with AuthApiService {
                     onPressed: () {
                       if (emailRegExp.hasMatch(_controller1.text) &&
                           passwordRegExp.hasMatch(_controller2.text)) {
-                        _goToHomeView(
-                            {"email": _controller1.text, "password": _controller2.text});
+                        _goToHomeView({
+                          "email": _controller1.text,
+                          "password": _controller2.text
+                        });
                       }
                     },
                     child: Text(
@@ -172,15 +195,5 @@ class _Step1_Email_MDP extends State<Step1_Email_MDP> with AuthApiService {
         ),
       ),
     );
-  }
-
-  void e_goToStep5(Map<String, dynamic> input) async {
-    var res = await checkemail(input);
-    if (res != null) {
-      Navigator.push(
-        context,
-        MaterialPageRoute(builder: (context) => Step5_OTP()),
-      );
-    }
   }
 }

@@ -9,7 +9,7 @@ mixin EvaluationApiService {
     List<EvaluationOutputModel>? result;
 
     try {
-      String? response = await ApiMethod(isBasic: true)
+      String? response = await ApiMethod(isBasic: false)
           .get(ApiEndpoint.evaluation, showResult: true);
       if (response != null) {
         // Décoder la réponse UTF-8 avant de l'utiliser

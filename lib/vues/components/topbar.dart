@@ -1,3 +1,7 @@
+import 'package:app/models/chapitre_output_model.dart';
+import 'package:app/services/dataServices/auth_api_service.dart';
+import 'package:app/services/dataServices/chapitre_api_service.dart';
+import 'package:app/services/dataServices/local_storage.dart';
 import 'package:water_drop_nav_bar/water_drop_nav_bar.dart';
 
 import '../screens/menu/MenuView.dart';
@@ -12,7 +16,44 @@ class TopbarComponent extends StatefulWidget {
   _TopbarComponent createState() => _TopbarComponent();
 }
 
-class _TopbarComponent extends State<TopbarComponent> {
+class _TopbarComponent extends State<TopbarComponent>
+    with AuthApiService, ChapitreApiService {
+  bool isLoading = false;
+  String? langue;
+  int? cauris;
+  late List<ChapitreOutputModel> listeChapitreCours = [];
+  @override
+  void initState() {
+    super.initState();
+    onInit();
+  }
+
+  onInit() async {
+    setState(() {
+      isLoading = true;
+    });
+
+    try {
+      var infos = await getInfos({
+        "langueId": LocalStorage.getLangueId().toString(),
+        "apprenantId": LocalStorage.getUserId().toString()
+      });
+      var value = await listechapitre();
+      setState(() {
+        listeChapitreCours = value;
+        langue = infos.langue;
+        cauris = infos.recompense;
+      });
+      // print(listeChapitreCours.length + 1);
+    } catch (error) {
+      print("error: $error");
+    } finally {
+      setState(() {
+        isLoading = false;
+      });
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     return Container(
@@ -25,7 +66,7 @@ class _TopbarComponent extends State<TopbarComponent> {
       child: Row(
         children: [
           Text(
-            'Baoulé',
+            'Dioula',
             textAlign: TextAlign.center,
             style: TextStyle(
                 fontFamily: 'MontserratA',

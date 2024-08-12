@@ -1,4 +1,5 @@
 import 'package:app/vues/components/topbar.dart';
+import 'package:app/vues/screens/profil/ProfileView.dart';
 
 import '../components/navbar.dart';
 import 'menu/MenuView.dart';
@@ -35,7 +36,7 @@ class _Homeview extends State<Homeview> {
           NavbarComponent(currentWidget: (value) => _toggleWidget(value)),
       body: Column(
         children: [
-          TopbarComponent(
+          if(currentWidget!= ProfileView) TopbarComponent(
             currentWidget: currentWidget,
           ),
           currentWidget,

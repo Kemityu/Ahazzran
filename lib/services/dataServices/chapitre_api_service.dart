@@ -9,17 +9,13 @@ mixin ChapitreApiService {
     try {
       String? response = await ApiMethod(isBasic: true)
           .get(ApiEndpoint.chapitre, showResult: true);
-      print(response);
+      //print(response);
       if (response != null) {
         // Décodez la réponse JSON
-        List<dynamic> decodedResponse = jsonDecode(response);
-        
-        // Convertissez chaque élément de la liste en ChapitreOutputModel
-        List<ChapitreOutputModel> result = decodedResponse
-            .map((e) => ChapitreOutputModel.fromJson(e as Map<String, dynamic>))
-            .toList();
+        var decodedResponse = jsonDecode(response);
 
-        //print(result);
+        // Convertissez chaque élément de la liste en ChapitreOutputModel
+        List<ChapitreOutputModel> result = chapitreCoursFromJson(response);
         return result;
       } else {
         throw Exception('Response is null');

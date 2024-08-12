@@ -1,4 +1,5 @@
-import 'package:app/services/dataServices/outPutStandard.dart';
+import 'package:app/models/infosOutputModel.dart';
+import 'package:app/models/outPutStandard.dart';
 
 import '../../models/checkMailOutputModel.dart';
 import '../../models/connexion_output_model.dart';
@@ -17,6 +18,18 @@ mixin AuthApiService {
       }
     } catch (e) {}
     return OutPutStandard(status: 'null', message: 'null');
+  }
+
+  Future<InfosOutPutModel> getInfos(Map<String, String> input) async {
+    try {
+      String? response = await ApiMethod(isBasic: true)
+          .post(ApiEndpoint.getInfos, input, showResult: true);
+      if (response != null) {
+        // Convertir la réponse JSON en objet ConnexionOutputModel
+        return infosOutPutModelFromJson(response);
+      }
+    } catch (e) {}
+    return InfosOutPutModel(recompense: 0, langue: 'null');
   }
 
   Future<OutPutStandard> inscription(Map<String, dynamic> input) async {
@@ -47,35 +60,11 @@ mixin AuthApiService {
     try {
       String? response = await ApiMethod(isBasic: true)
           .post(ApiEndpoint.verificationEmail, input, showResult: true);
+        print(response);
       if (response != null) {
-        OutPutStandard res = outPutStandardFromJson(response);
-        return res;
+        return outPutStandardFromJson(response);
       }
     } catch (e) {}
     return OutPutStandard(status: 'null', message: 'null');
   }
 }
-
-// Future<bool> inscription(Map<String, String> input) async {
-//   try {
-//     String? response = await ApiMethod(isBasic: true)
-//         .post(ApiEndpoint.inscription, input, showResult: true);
-//     if (response != null) {
-//       return true;
-//     }
-//   } catch (e) {}
-//   return false;
-// }
-
-// Future<bool> motDePasseOublie(
-//   Map<String, String> input,
-// ) async {
-//   try {
-//     String? response = await ApiMethod(isBasic: true)
-//         .post(ApiEndpoint.motdePasseoublie, input, showResult: true);
-//     if (response != null) {
-//       return true;
-//     }
-//   } catch (e) {}
-//   return false;
-// }

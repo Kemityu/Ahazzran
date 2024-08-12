@@ -1,8 +1,9 @@
+import 'package:app/vues/screens/auth/connexion/ConnexionView.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import '../../../../services/dataServices/auth_api_service.dart';
 import '../../../components/input/inputComponent.dart';
-import '../inscription/step5_OTP.dart';
+import '../inscription/step6_OTP.dart';
 import '../../../stateManagement/changeNotifier.dart';
 import '../../../utils/color.dart';
 
@@ -51,7 +52,7 @@ class _Step3_Email_MDP extends State<Step3_Email_MDP> with AuthApiService {
     if (res != null) {
       Navigator.push(
         context,
-        MaterialPageRoute(builder: (context) => Step5_OTP()),
+        MaterialPageRoute(builder: (context) => ConnexionView()),
       );
     }
   }
@@ -172,15 +173,5 @@ class _Step3_Email_MDP extends State<Step3_Email_MDP> with AuthApiService {
         ),
       ),
     );
-  }
-
-  void e_goToStep5(Map<String, dynamic> input) async {
-    var res = await checkemail(input);
-    if (res != null) {
-      Navigator.push(
-        context,
-        MaterialPageRoute(builder: (context) => Step5_OTP()),
-      );
-    }
   }
 }

@@ -28,6 +28,26 @@ class _Template1 extends State<Template1> {
     print('Error: $message');
   }
 
+    _playPause(String audio) async {
+    print('$audio');
+    if (_isPlaying) {
+      _player.pause();
+    } else {
+      String encodedUrl = Uri.encodeFull(audio);
+      await _player.play(UrlSource(encodedUrl));
+    }
+    setState(() {
+      _isPlaying = !_isPlaying;
+    });
+    print("isplaying $_isPlaying");
+  }
+
+  @override
+  void dispose() {
+    _player.dispose();
+    super.dispose();
+  }
+
   @override
   Widget build(BuildContext context) {
     return Expanded(
@@ -78,24 +98,7 @@ class _Template1 extends State<Template1> {
                       color: Colors.white,
                       size: 23,
                     ),
-                    onPressed: () async {
-                      try {
-                        if (_isPlaying) {
-                          await _player.stop();
-                          setState(() {
-                            _isPlaying = false;
-                          });
-                        } else {
-                          await _player.play(UrlSource(widget.correctAudio));
-                          setState(() {
-                            _isPlaying = true;
-                          });
-                        }
-                      } catch (e) {
-                        _logError(
-                            'Erreur lors du chargement de la source audio : $e');
-                      }
-                    },
+                    onPressed: () => _playPause(widget.correctAudio)
                   ),
                 const SizedBox(width: 8),
                 Expanded(

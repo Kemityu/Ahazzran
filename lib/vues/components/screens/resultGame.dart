@@ -3,12 +3,19 @@ import '../../stateManagement/changeNotifier.dart';
 import '../../utils/color.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import 'package:lottie/lottie.dart';
 
 class ResultGame extends StatelessWidget {
   final String niveau;
+  final String cauris;
   final VoidCallback onPressed;
   final int temps;
-  ResultGame({super.key, this.niveau = "null", required this.onPressed,required this.temps});
+  ResultGame(
+      {super.key,
+      this.niveau = "null",
+      required this.cauris,
+      required this.onPressed,
+      required this.temps});
 
   String formatTime(int seconds) {
     int minutes = seconds ~/ 60;
@@ -25,28 +32,35 @@ class ResultGame extends StatelessWidget {
         child: Scaffold(
             body: Container(
                 color: UtilsColors.backgroundColor,
-                child: Column(children: [
-                  Container(
-                    margin: EdgeInsets.only(top: 50),
-                    color: UtilsColors.black,
-                    width: 180,
-                    height: 180,
-                  ),
-                  SizedBox(
-                    height: 70,
-                  ),
-                  Container(
-                    width: MediaQuery.of(context).size.width,
-                    child: Text(
-                      niveau, //'${evaluations!.length}',
-                      style: TextStyle(
-                        fontFamily: 'MontserratA',
-                        fontWeight: FontWeight.w900,
-                        fontSize: 28,
-                        color: UtilsColors.green,
-                      ),
-                      textAlign: TextAlign.center,
+                child: Center(
+                    child: Column(children: [
+                  Stack(alignment: AlignmentDirectional.center, children: [
+                    SizedBox(
+                      height: 70,
                     ),
+                    Lottie.asset('assets/animations/resultAnimation.json',
+                        height: 220),
+                    Container(
+                      width: MediaQuery.of(context).size.width,
+                      child: Text(
+                        niveau, //'${evaluations!.length}',
+                        style: TextStyle(
+                          fontFamily: 'MontserratA',
+                          fontWeight: FontWeight.w900,
+                          fontSize: 28,
+                          color: UtilsColors.green,
+                        ),
+                        textAlign: TextAlign.center,
+                      ),
+                    ),
+                  ]),
+                  SizedBox(
+                    height: 20,
+                  ),
+                  Container(
+                    color: UtilsColors.black,
+                    width: 120,
+                    height: 120,
                   ),
                   Expanded(
                       child: Container(
@@ -54,9 +68,6 @@ class ResultGame extends StatelessWidget {
                     // color: Colors.red,
                     child: Column(
                       children: [
-                        SizedBox(
-                          height: 70,
-                        ),
                         Text(
                           "Statistiques",
                           style: TextStyle(
@@ -111,6 +122,7 @@ class ResultGame extends StatelessWidget {
                           height: 15,
                         ),
                         Result(
+                          content: cauris,
                           width: 120,
                           height: 100,
                         )
@@ -142,6 +154,6 @@ class ResultGame extends StatelessWidget {
                       ),
                     ),
                   )
-                ]))));
+                ])))));
   }
 }

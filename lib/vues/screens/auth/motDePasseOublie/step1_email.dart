@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import '../../../../services/dataServices/auth_api_service.dart';
 import '../../../components/input/inputComponent.dart';
-import '../inscription/step5_OTP.dart';
+import '../inscription/step6_OTP.dart';
 import '../../../stateManagement/changeNotifier.dart';
 import '../../../utils/color.dart';
 
@@ -158,15 +158,5 @@ class _Step1_Email extends State<Step1_Email> with AuthApiService {
         ),
       ),
     );
-  }
-
-  void e_goToStep5(Map<String, dynamic> input) async {
-    var res = await checkemail(input);
-    if (res != null) {
-      Navigator.push(
-        context,
-        MaterialPageRoute(builder: (context) => Step5_OTP()),
-      );
-    }
   }
 }

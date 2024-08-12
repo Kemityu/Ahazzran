@@ -1,5 +1,6 @@
 import 'package:app/vues/screens/classement/ClassementView.dart';
 import 'package:app/vues/screens/contes/ContesView.dart';
+import 'package:app/vues/screens/profil/ProfileView.dart';
 import 'package:water_drop_nav_bar/water_drop_nav_bar.dart';
 
 import '../screens/menu/MenuView.dart';
@@ -16,7 +17,7 @@ class NavbarComponent extends StatefulWidget {
 }
 
 class _NavbarComponent extends State<NavbarComponent> {
-  List<Widget> views = [MenuView(), ContesView(), ClassementView(), MenuView()];
+  List<Widget> views = [MenuView(), ContesView(), ClassementView(), ProfileView()];
   int _selectedItemPosition = 0;
 
   // SnakeShape snakeShape = SnakeShape.circle;

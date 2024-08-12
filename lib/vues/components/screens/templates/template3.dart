@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:convert';
 import 'dart:io';
 import '../../../../services/dataServices/niveau_api_service.dart';
 import '../../../stateManagement/changeNotifier.dart';
@@ -77,7 +78,7 @@ class _Template3 extends State<Template3> with NiveauApiService {
   void _startRecording() async {
     try {
       if (await recorderController.checkPermission()) {
-        //await recorderController.record();
+        await recorderController.record();
         await _audioRecorder.start();
         setState(() {
           _isRecording = true;
@@ -92,42 +93,26 @@ class _Template3 extends State<Template3> with NiveauApiService {
     }
   }
 
-  // static Future<void> _uploadAudio(
-  //     File audioFile, String storedVoiceUrl) async {
-  //   var url = Uri.parse(
-  //       'http://192.168.252.156:3000/api/voice/compare'); // Remplacez par l'URL de votre API
-
-  //   try {
-  //     var request = http.MultipartRequest('POST', url);
-
-  //     // Ajouter le fichier audio
-  //     request.files
-  //         .add(await http.MultipartFile.fromPath('inputVoice', audioFile.path));
-
-  //     // Ajouter le champ storedVoiceUrl
-  //     request.fields['storedVoiceUrl'] = storedVoiceUrl;
-
-  //     var response = await request.send();
-
-  //     if (response.statusCode == 200) {
-  //       print('Fichier audio envoyé avec succès');
-  //       // Gérer la réponse de l'API en cas de succès
-  //     } else {
-  //       print(
-  //           'Échec de l\'envoi du fichier audio dans try ${response.statusCode}');
-  //       // Gérer l'échec de l'envoi de l'API
-  //     }
-  //   } catch (e) {
-  //     print('Erreur lors de l\'envoi du fichier audio: $e');
-  //     // Gérer les erreurs d'envoi
-  //   }
-  // }
+  _playPause(String audio) async {
+    print('$audio');
+    if (_isPlaying) {
+      _player.pause();
+    } else {
+      String encodedUrl = Uri.encodeFull(audio);
+      await _player.play(UrlSource(encodedUrl));
+    }
+    setState(() {
+      _isPlaying = !_isPlaying;
+    });
+    print("isplaying $_isPlaying");
+  }
 
   void _stopRecording() async {
     try {
       _updateTimer?.cancel();
       //_recordingPath = await recorderController.stop();
       _filePathh = await _audioRecorder.stop();
+      await recorderController.stop();
       //testApi();
       setState(() {
         _isRecording = false;
@@ -213,43 +198,7 @@ class _Template3 extends State<Template3> with NiveauApiService {
                         color: Colors.white,
                         size: 167,
                       ),
-                      onPressed: () async {
-                        try {
-                          setState(() {
-                            isLoading = true;
-                          });
-                            print("audio ${widget.audio}");
-                          if (_isPlaying) {
-                            await _player.stop();
-                            setState(() {
-                              _isPlaying = false;
-                            });
-                            print("is palying ${_isPlaying}");
-                          } else {
-                            String encodeUrl = Uri.encodeFull(widget.audio);
-                            print("encode ${encodeUrl}");
-                            
-
-                            await _player.play(UrlSource(encodeUrl));
-
-                            //if(result != null && result == 1){
-
-                            setState(() {
-                              _isPlaying = true;
-                            });
-                            //}
-                            print("is palying ${_isPlaying}");
-                          }
-                        } catch (e) {
-                          _logError(
-                              'Erreur lors du chargement de la source audio : $e');
-                        } finally {
-                          setState(() {
-                            isLoading = false;
-                          });
-                        }
-                      },
-
+                      onPressed: () => _playPause(widget.audio),
                     ),
                   ),
                 ),
@@ -275,11 +224,11 @@ class _Template3 extends State<Template3> with NiveauApiService {
                       Expanded(
                         child: AudioWaveforms(
                           enableGesture: true,
-                          size: const Size(245, 40),
+                          size: const Size(250, 40),
                           recorderController: recorderController,
                           waveStyle: WaveStyle(
-                            waveColor: UtilsColors.black,
-                            extendWaveform: false,
+                            waveColor: UtilsColors.white,
+                            extendWaveform: true,
                             showDurationLabel: false,
                             spacing: 5,
                             waveThickness: 2,
@@ -288,7 +237,7 @@ class _Template3 extends State<Template3> with NiveauApiService {
                             scaleFactor: 80,
                           ),
                           padding: const EdgeInsets.only(left: 18),
-                          margin: const EdgeInsets.symmetric(horizontal: 10),
+                          margin: const EdgeInsets.symmetric(horizontal: 15),
                         ),
                       ),
                       Container(

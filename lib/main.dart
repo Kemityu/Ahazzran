@@ -1,16 +1,13 @@
-import 'vues/components/screens/resultGame.dart';
-import 'vues/screens/auth/connexion/ConnexionView.dart';
-import 'vues/screens/auth/inscription/step4_email.dart';
-import 'vues/screens/auth/inscription/step5_OTP.dart';
-import 'vues/screens/auth/motDePasseOublie/MotDePasseOuublieView.dart';
+import 'package:app/services/dataServices/local_storage.dart';
+import 'package:app/vues/screens/home.dart';
+import 'package:get_storage/get_storage.dart';
 import 'vues/screens/auth/welcomeToAuth.dart';
-import 'vues/screens/home.dart';
-import 'vues/screens/menu/MenuView.dart';
 import 'vues/stateManagement/changeNotifier.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
-void main() {
+void main() async {
+  await GetStorage.init();
   runApp(
     ChangeNotifierProvider(
       create: (context) => Notifier(),
@@ -21,15 +18,17 @@ void main() {
 
 class MyApp extends StatelessWidget {
 
-  // late isLoading = 
 
   @override
   Widget build(BuildContext context) {
+    String? token = LocalStorage.getToken();
+   Widget homePage = token != null ? Homeview() : WelcomeToAuth();
     return MaterialApp(
       home: Scaffold(
-          // appBar: AppBar(title: Text('Dessiner des formes')),
-          body: WelcomeToAuth(),//Homeview() //
-    ),
-    debugShowCheckedModeBanner: false,);
+        
+        body: homePage, //Homeview() //
+      ),
+      debugShowCheckedModeBanner: false,
+    );
   }
 }

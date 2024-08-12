@@ -1,8 +1,9 @@
+import 'package:app/models/chapitre_output_model.dart';
 import 'package:app/vues/screens/menu/cours/cours.dart';
 import 'package:app/vues/utils/color.dart';
 import 'package:flutter/material.dart';
 
-void popupCours(BuildContext context, String etat) {
+void popupCours(BuildContext context, String etat, Cour cour) {
   showDialog(
     context: context,
     builder: (BuildContext context) {
@@ -13,8 +14,8 @@ void popupCours(BuildContext context, String etat) {
         backgroundColor: UtilsColors.myOrange,
         contentPadding: EdgeInsets.all(15),
         content: Container(
-          width: 148,
-          height: 200,
+          width: 100,
+          height: 160,
           // color: UtilsColors.black,
           child: Column(
             mainAxisSize: MainAxisSize.min,
@@ -25,17 +26,17 @@ void popupCours(BuildContext context, String etat) {
                   Icon(
                     Icons.book,
                     color: UtilsColors.white,
-                    size: 30,
+                    size: 26,
                   ),
                   SizedBox(width: 5),
                   Text(
-                    'Chapitre 2',
+                    'Chapitre 1',
                     textAlign: TextAlign.left,
                     style: TextStyle(
                       fontFamily: 'Montserrat',
                       fontWeight: FontWeight.w700,
                       color: UtilsColors.white,
-                      fontSize: 28,
+                      fontSize: 18,
                     ),
                   ),
                 ],
@@ -48,7 +49,7 @@ void popupCours(BuildContext context, String etat) {
               ),
               SizedBox(height: 20),
               if (etat != 'af')
-                Center(
+                Expanded(child: Center(
                     child: Text(
                   'Leçon 1',
                   textAlign: TextAlign.left,
@@ -56,9 +57,9 @@ void popupCours(BuildContext context, String etat) {
                     fontFamily: 'Montserrat',
                     fontWeight: FontWeight.w700,
                     color: UtilsColors.white,
-                    fontSize: 22,
+                    fontSize: 16,
                   ),
-                )),
+                ))),
               if (etat == 'af')
                 Expanded(
                     child: Center(
@@ -69,7 +70,7 @@ void popupCours(BuildContext context, String etat) {
                     fontFamily: 'Montserrat',
                     fontWeight: FontWeight.w700,
                     color: UtilsColors.white,
-                    fontSize: 18,
+                    fontSize: 16,
                   ),
                 ))),
               SizedBox(height: 5),
@@ -77,10 +78,10 @@ void popupCours(BuildContext context, String etat) {
                 Expanded(
                     child: Center(
                   child: Container(
-                    // margin: EdgeInsets.only(top: 30),
+                    margin: EdgeInsets.only(bottom: 5),
                     height: 200, // Ajustez cette hauteur selon vos besoins
                     child: Text(
-                      'Les Salutations',
+                      cour.nomCours,
                       textAlign: TextAlign.left,
                       style: TextStyle(
                         fontFamily: 'Montserrat',
@@ -98,7 +99,7 @@ void popupCours(BuildContext context, String etat) {
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(10),
                     ),
-                    minimumSize: const Size(250, 50),
+                    minimumSize: const Size(220, 40),
                   ),
                   onPressed: () {
                     if (etat == 'af') {

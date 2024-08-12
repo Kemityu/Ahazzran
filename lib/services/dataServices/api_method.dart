@@ -2,6 +2,9 @@ import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 
+import 'package:app/vues/utils/token.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+
 import 'local_storage.dart';
 import 'logger.dart';
 import 'package:flutter/widgets.dart';
@@ -17,8 +20,11 @@ Map<String, String> basicHeaderInfo() {
 }
 
 Future<Map<String, String>> bearerHeaderInfo() async {
-  String accessToken = LocalStorage.getToken()!;
-
+  String accessToken = LocalStorage.getToken() ?? "aucune valeur";
+  // SharedPreferences prefs = await SharedPreferences.getInstance();
+  // String accessToken = prefs.getString('token') ?? "aucune valeur";
+  // String accessToken = await getToken() ?? "aucune valeur";
+  print('token: $accessToken');
   return {
     HttpHeaders.acceptHeader: "application/json",
     HttpHeaders.contentTypeHeader: "application/json",
@@ -49,7 +55,7 @@ class ApiMethod {
       final response = await http
           .get(
             Uri.parse(url),
-            headers: isBasic ? basicHeaderInfo() : await bearerHeaderInfo(),
+            headers: !isBasic ? basicHeaderInfo() : await bearerHeaderInfo(),
           )
           .timeout(Duration(seconds: duration));
 
@@ -229,7 +235,7 @@ class ApiMethod {
 
     try {
       Map<String, String> headers =
-          isBasic ? basicHeaderInfo() : await bearerHeaderInfo();
+          !isBasic ? basicHeaderInfo() : await bearerHeaderInfo();
       final response = await http
           .get(
             Uri.parse(url).replace(queryParameters: body),
@@ -493,7 +499,7 @@ class ApiMethod {
         '|📍📍📍|-----------------[[ DELETE ]] method details end ------------------|📍📍📍|');
 
     try {
-      var headers = isBasic ? basicHeaderInfo() : await bearerHeaderInfo();
+      var headers = !isBasic ? basicHeaderInfo() : await bearerHeaderInfo();
 
       if (isLogout) {
 // headers
@@ -587,7 +593,7 @@ class ApiMethod {
           .put(
             Uri.parse(url),
             body: jsonEncode(body),
-            headers: isBasic ? basicHeaderInfo() : await bearerHeaderInfo(),
+            headers: !isBasic ? basicHeaderInfo() : await bearerHeaderInfo(),
           )
           .timeout(Duration(seconds: duration));
 
@@ -648,6 +654,4 @@ class ApiMethod {
     }
     return null;
   }
-
-  
 }

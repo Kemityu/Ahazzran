@@ -1,0 +1,82 @@
+import 'package:app/vues/screens/auth/inscription/step3_evaluation.dart';
+import 'package:app/vues/utils/color.dart';
+
+import 'package:flutter/material.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+
+class Step2_Description extends StatefulWidget {
+  Step2_Description({
+    super.key,
+  });
+
+  _Step2_Description createState() => _Step2_Description();
+}
+
+class _Step2_Description extends State<Step2_Description> {
+  late String langue;
+  @override
+  void initState() {
+    super.initState();
+    getLangue();
+  }
+
+  getLangue() async {
+    final prefs = await SharedPreferences.getInstance();
+    setState(() {
+      langue = prefs.getString('selected_language') ?? 'default_language';
+    });
+  }
+
+  goToStep3() async {
+    Navigator.push(
+        context,
+        MaterialPageRoute(
+            builder: (context) => Step3_evaluation(
+                  langue: langue,
+                )));
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+        backgroundColor: UtilsColors.backgroundColor,
+        body: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
+          Expanded(child: Container(
+              margin: EdgeInsets.symmetric(horizontal: 30),
+              child: Center(child: Text(
+                "Faisons un test pour évaluer ton niveau en ${langue} ",
+                textAlign: TextAlign.center,
+                style: TextStyle(
+                    fontFamily: 'Montserrat',
+                    fontWeight: FontWeight.w700,
+                    color: UtilsColors.black,
+                    fontSize: 18),
+              )))),
+          Align(
+            alignment: Alignment.bottomCenter,
+            child: Padding(
+              padding: EdgeInsets.symmetric(vertical: 20),
+              child: ElevatedButton(
+                style: ElevatedButton.styleFrom(
+                  shadowColor: const Color.fromARGB(0, 173, 22, 22),
+                  backgroundColor: UtilsColors.green,
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(10),
+                  ),
+                  minimumSize: const Size(250, 50),
+                ),
+                onPressed: goToStep3,
+                child: Text(
+                  "Continuer",
+                  style: TextStyle(
+                      fontFamily: 'Montserrat',
+                      fontWeight: FontWeight.w700,
+                      color: UtilsColors.white,
+                      fontSize: 18),
+                ),
+              ),
+            ),
+          )
+        ]));
+  }
+}

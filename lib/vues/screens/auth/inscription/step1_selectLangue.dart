@@ -2,11 +2,12 @@ import 'dart:convert';
 import 'dart:typed_data';
 
 import 'package:app/services/ui/apiLoder.dart';
+import 'package:app/vues/screens/auth/inscription/step2_descrption.dart';
 
 import '../../../../models/langue_output_model.dart';
 import '../../../../services/dataServices/langue_api_service.dart';
-import 'step2_evaluation copy.dart';
-import 'step3_niveau.dart';
+import 'step3_evaluation.dart';
+import 'step4_niveau.dart';
 import '../../../stateManagement/changeNotifier.dart';
 import '../../../utils/color.dart';
 import 'package:flutter/material.dart';
@@ -80,7 +81,7 @@ class _Step1_SelectLangue extends State<Step1_SelectLangue>
     Navigator.push(
         context,
         MaterialPageRoute(
-            builder: (context) => Step2_evaluation(langue: 'Baoulé')));
+            builder: (context) => Step2_Description()));
   }
 
   @override
@@ -90,7 +91,7 @@ class _Step1_SelectLangue extends State<Step1_SelectLangue>
         child: Scaffold(
             backgroundColor: UtilsColors.backgroundColor,
             body: isLoading
-                ? ApiLoaderUI()
+                ? ApiLoaderUI(text: "Chargement en cours...")
                 : Container(
                     color: UtilsColors.backgroundColor,
                     child: Column(children: [
