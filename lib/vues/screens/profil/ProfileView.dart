@@ -1,3 +1,5 @@
+import 'package:app/services/dataServices/local_storage.dart';
+import 'package:app/vues/screens/auth/welcomeToAuth.dart';
 import 'package:app/vues/utils/color.dart';
 import 'package:flutter/material.dart';
 
@@ -33,8 +35,40 @@ class _ProfileView extends State<ProfileView> {
                 ),
                 width: MediaQuery.of(context).size.width,
                 height: MediaQuery.of(context).size.height / 1.5,
+                child: Align(
+                  alignment: Alignment.bottomCenter,
+                  child: Padding(
+                    padding: EdgeInsets.symmetric(vertical: 20),
+                    child: ElevatedButton(
+                      style: ElevatedButton.styleFrom(
+                        shadowColor: const Color.fromARGB(0, 173, 22, 22),
+                        backgroundColor: UtilsColors.green,
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(10),
+                        ),
+                        minimumSize: const Size(250, 50),
+                      ),
+                      onPressed: () async {
+                        await LocalStorage.logout();
+                        Navigator.of(context).pushAndRemoveUntil(
+                          MaterialPageRoute(
+                              builder: (context) => WelcomeToAuth()),
+                          (Route<dynamic> route) => false,
+                        );
+                      },
+                      child: Text(
+                        "Deconnexion",
+                        style: TextStyle(
+                            fontFamily: 'Montserrat',
+                            fontWeight: FontWeight.w700,
+                            color: UtilsColors.white,
+                            fontSize: 18),
+                      ),
+                    ),
+                  ),
+                ),
               ),
-            )
+            ),
           ],
         ),
       ),
