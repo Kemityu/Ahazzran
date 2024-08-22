@@ -88,23 +88,28 @@ Future<void> requestPermissions() async {
             // color: Colors.red,
             child: Column(
               children: [
-                Container(
-                  width: 150,
-                  height: 150,
-                  color: Colors.black,
-                ),
-                SizedBox(
-                  height: 50,
-                ),
-                Text(
-                  'Heyy ! Nous sommes heureux de te compter parmis nos membres...',
-                  textAlign: TextAlign.center,
-                  style: TextStyle(
-                      fontFamily: 'Montserrat',
-                      fontWeight: FontWeight.w300,
-                      color: UtilsColors.black,
-                      fontSize: 14),
-                ),
+                Expanded(
+                  
+                    child:Container(
+                      //width: 150,
+                      //height: 150,
+                      //color: Colors.black,
+                      child: Image.asset('assets/imgs/jeunegarcon.png'),
+                    )),
+                    SizedBox(
+                      height: 50,
+                    ),
+                    Text(
+                      'Heyy ! Nous sommes heureux de te compter parmis nos membres...',
+                      textAlign: TextAlign.center,
+                      style: TextStyle(
+                          fontFamily: 'Montserrat',
+                          fontWeight: FontWeight.w300,
+                          color: UtilsColors.black,
+                          fontSize: 14),
+                    ),
+                  
+                
               ],
             ),
           )),

@@ -19,20 +19,15 @@ class _Step6_OTP extends State<Step6_OTP> with AuthApiService {
   final GlobalKey<FormState> _formKey = GlobalKey<FormState>();
   bool isFinish = false;
   String myOTP = '';
-  var prefs;
 
   @override
   void initState() {
     super.initState();
-    onInit();
     _controller.addListener(() {
       setState(() {}); // Met à jour l'UI lorsque le texte du contrôleur change
     });
   }
 
-  onInit() async {
-    prefs = await SharedPreferences.getInstance();
-  }
 
   @override
   void dispose() {
@@ -42,6 +37,7 @@ class _Step6_OTP extends State<Step6_OTP> with AuthApiService {
   }
 
   void _goToStep7() async {
+        final prefs = await SharedPreferences.getInstance();
     if (prefs.getString('otp') != '' && isFinish) {
       await prefs.setString('otp', myOTP);
       Navigator.push(

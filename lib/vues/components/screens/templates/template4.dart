@@ -108,7 +108,7 @@ class Template4State extends State<Template4> {
           mainAxisAlignment: MainAxisAlignment.start,
                   children: [
                     Container(
-                      color: Colors.black,
+                      //color: Colors.black,
                       width: 100,
                       height: 100,
                     ),

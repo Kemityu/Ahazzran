@@ -114,7 +114,7 @@ class Template5State extends State<Template5> {
                 child: Column(
                   children: [
                     Container(
-                      color: Colors.black,
+                      //color: Colors.black,
                       width: 100,
                       height: 100,
                     ),

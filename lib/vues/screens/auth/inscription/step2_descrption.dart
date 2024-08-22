@@ -41,17 +41,29 @@ class _Step2_Description extends State<Step2_Description> {
     return Scaffold(
         backgroundColor: UtilsColors.backgroundColor,
         body: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
-          Expanded(child: Container(
-              margin: EdgeInsets.symmetric(horizontal: 30),
-              child: Center(child: Text(
-                "Faisons un test pour évaluer ton niveau en ${langue} ",
-                textAlign: TextAlign.center,
-                style: TextStyle(
-                    fontFamily: 'Montserrat',
-                    fontWeight: FontWeight.w700,
-                    color: UtilsColors.black,
-                    fontSize: 18),
-              )))),
+          Expanded(
+              child: Column(children: [
+                Expanded(
+                  
+                    child:Container(
+                      //width: 150,
+                      //height: 150,
+                      //color: Colors.black,
+                      child: Image.asset('assets/imgs/jeunegarcon.png'),
+                    )),
+            Container(
+                margin: EdgeInsets.only(left: 30 ,right: 30, bottom: 20),
+                child: Center(
+                    child: Text(
+                  "Faisons un test pour évaluer ton niveau en ${langue} ",
+                  textAlign: TextAlign.center,
+                  style: TextStyle(
+                      fontFamily: 'Montserrat',
+                      fontWeight: FontWeight.w300,
+                      color: UtilsColors.black,
+                      fontSize: 18),
+                )))
+          ])),
           Align(
             alignment: Alignment.bottomCenter,
             child: Padding(

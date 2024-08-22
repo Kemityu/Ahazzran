@@ -172,7 +172,7 @@ class _Template3 extends State<Template3> with NiveauApiService {
                 const SizedBox(height: 30),
                 Container(
                   decoration: BoxDecoration(
-                    color: Color.fromARGB(255, 0, 0, 0),
+                    //color: Color.fromARGB(255, 0, 0, 0),
                   ),
                   width: 150,
                   height: 150,

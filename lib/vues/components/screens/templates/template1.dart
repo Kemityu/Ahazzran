@@ -65,14 +65,7 @@ class _Template1 extends State<Template1> {
           const SizedBox(
             height: 30,
           ),
-          Container(
-            color: UtilsColors.black,
-            width: 120,
-            height: 120,
-          ),
-          const SizedBox(
-            height: 20,
-          ),
+          
           Container(
             decoration: BoxDecoration(
               border: Border.all(color: UtilsColors.myBlue, width: 2),
@@ -117,6 +110,15 @@ class _Template1 extends State<Template1> {
               ],
             ),
           ),
+          const SizedBox(
+            height: 20,
+          ),
+          Container(
+            //color: UtilsColors.black,
+            width: 120,
+            height: 120,
+          ),
+          
           // Expanded(child: SizedBox()),
           // const SizedBox(height: 0),
           Expanded(

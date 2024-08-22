@@ -54,17 +54,18 @@ class ResultGame extends StatelessWidget {
                       ),
                     ),
                   ]),
-                  SizedBox(
-                    height: 20,
-                  ),
-                  Container(
-                    color: UtilsColors.black,
-                    width: 120,
-                    height: 120,
-                  ),
+                  
+                  
+                  
+                    Container(
+                      width: 150,
+                      //height: 150,
+                      //color: Colors.black,
+                      child: Image.asset('assets/imgs/jeunegarcon.png'),
+                    ),
                   Expanded(
                       child: Container(
-                    padding: EdgeInsets.symmetric(vertical: 50, horizontal: 30),
+                    padding: EdgeInsets.symmetric(vertical: 30, horizontal: 30),
                     // color: Colors.red,
                     child: Column(
                       children: [
@@ -95,6 +96,7 @@ class ResultGame extends StatelessWidget {
                                 Result(
                                   titre: "Corrects",
                                   color: UtilsColors.green,
+                                  content: "02",
                                 ),
                                 SizedBox(
                                   width: 10,
@@ -102,6 +104,7 @@ class ResultGame extends StatelessWidget {
                                 Result(
                                   titre: "Incorrects",
                                   color: UtilsColors.red,
+                                  content: "03",
                                 ),
                               ],
                             ),
