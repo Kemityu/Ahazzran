@@ -8,59 +8,53 @@ class InputComponent extends StatefulWidget {
   final String name;
   final bool space;
   final String text;
+  final bool obscureText;
+  final IconButton? suffix;
 
-  const InputComponent(
-      {super.key,
-      required this.controller,
-      required this.name,
-      this.space = false, this.text = ''});
+  const InputComponent({
+    super.key,
+    required this.controller,
+    required this.name,
+    this.space = false,
+    this.text = '',
+    this.obscureText = false,
+    this.suffix,
+  });
 
   _InputComponent createState() => _InputComponent();
 }
 
 class _InputComponent extends State<InputComponent> {
-  late bool error = false;
-  
+  bool error = false;
 
   @override
   Widget build(BuildContext context) {
     List<TextInputFormatter> inputFormatters = [];
 
-    // if (widget.type == 'numTel') {
-    //   inputFormatters.add(FilteringTextInputFormatter.allow(RegExp(r'[0-9]')));
-    //   inputFormatters.add(LengthLimitingTextInputFormatter(10));
-    // } else if (widget.type == 'text') {
-    //   widget.space ? inputFormatters.add(FilteringTextInputFormatter.allow(RegExp(r'[a-zA-Z ]'))) : inputFormatters.add(FilteringTextInputFormatter.allow(RegExp(r'[a-zA-Z]')));
-    //   inputFormatters.add(FilteringTextInputFormatter.singleLineFormatter);
-    // }
+    
     return Column(
       children: [
         Container(
           decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(10.0),
-              border: Border.all(
-                color: UtilsColors.black40,
-              )),
+            borderRadius: BorderRadius.circular(10.0),
+            border: Border.all(
+              color: UtilsColors.black40,
+            ),
+          ),
           child: TextFormField(
             cursorColor: UtilsColors.black,
             controller: widget.controller,
+            obscureText: widget.obscureText,
             inputFormatters: inputFormatters,
-            onChanged: (value) => {
+            onChanged: (value) {
               setState(() {
-                widget.controller.text = value;
-              })
+                error = value.isEmpty;
+              });
             },
             validator: (value) {
-              if (value!.isEmpty) {
-                setState(() {
-                  error = true;
-                });
-              }
-              else {
-                setState(() {
-                  error = false;
-                });
-              } 
+              setState(() {
+                error = value!.isEmpty;
+              });
               return null;
             },
             style: TextStyle(
@@ -78,14 +72,15 @@ class _InputComponent extends State<InputComponent> {
                 color: UtilsColors.black40,
               ),
               border: InputBorder.none,
-              contentPadding:
-                  EdgeInsets.symmetric(vertical: 14.0, horizontal: 16.0),
+              contentPadding: EdgeInsets.symmetric(vertical: 14.0, horizontal: 16.0),
+              suffixIcon: widget.suffix,
             ),
           ),
         ),
         if (error)
           Container(
-            width: 500,
+            width: double.infinity,
+            padding: EdgeInsets.only(top: 4),
             child: Text(
               'Saisissez un ${widget.name} correct',
               style: TextStyle(
@@ -94,7 +89,7 @@ class _InputComponent extends State<InputComponent> {
               ),
               textAlign: TextAlign.right,
             ),
-          )
+          ),
       ],
     );
   }

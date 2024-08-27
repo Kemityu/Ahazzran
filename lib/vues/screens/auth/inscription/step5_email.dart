@@ -132,7 +132,7 @@ class _Step5_Email extends State<Step5_Email> with AuthApiService {
                                     children: [
                                       InputComponent(
                                         controller: _controller,
-                                        name: "E-mail",
+                                        name: "E-mail", obscureText: false, suffix: null,
                                       ),
                                     ],
                                   ),

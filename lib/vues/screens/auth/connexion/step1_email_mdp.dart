@@ -19,11 +19,10 @@ class _Step1_Email_MDP extends State<Step1_Email_MDP> with AuthApiService {
   final TextEditingController _controller2 = TextEditingController();
   final GlobalKey<FormState> _formKey = GlobalKey<FormState>();
   late bool error = false;
+  late bool _PasswordIsVisible = false;
 
   final RegExp emailRegExp =
       RegExp(r'^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$');
-  final RegExp passwordRegExp = RegExp(
-      r'^(?=.*[A-Z])(?=.*[a-z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{8,}$');
 
   @override
   void initState() {
@@ -124,13 +123,28 @@ class _Step1_Email_MDP extends State<Step1_Email_MDP> with AuthApiService {
                               InputComponent(
                                 controller: _controller1,
                                 name: "E-mail",
+                                obscureText: false,
                               ),
                               SizedBox(
                                 height: 10,
                               ),
                               InputComponent(
-                                  controller: _controller2,
-                                  name: "Mot de passe"),
+                                controller: _controller2,
+                                name: "Mot de passe",
+                                obscureText: !_PasswordIsVisible,
+                                suffix: IconButton(
+                                  icon: Icon(
+                                    _PasswordIsVisible
+                                        ? Icons.visibility
+                                        : Icons.visibility_off,
+                                  ),
+                                  onPressed: () {
+                                    setState(() {
+                                      _PasswordIsVisible = !_PasswordIsVisible;
+                                    });
+                                  },
+                                ),
+                              ),
                               SizedBox(
                                 height: 10,
                               ),
@@ -168,7 +182,7 @@ class _Step1_Email_MDP extends State<Step1_Email_MDP> with AuthApiService {
                     ),
                     onPressed: () {
                       if (emailRegExp.hasMatch(_controller1.text) &&
-                          passwordRegExp.hasMatch(_controller2.text)) {
+                          _controller2.text.isNotEmpty) {
                         _goToHomeView({
                           "email": _controller1.text,
                           "password": _controller2.text
@@ -181,7 +195,7 @@ class _Step1_Email_MDP extends State<Step1_Email_MDP> with AuthApiService {
                         fontFamily: 'Montserrat',
                         fontWeight: FontWeight.w700,
                         color: emailRegExp.hasMatch(_controller1.text) &&
-                                passwordRegExp.hasMatch(_controller2.text)
+                                _controller2.text.isNotEmpty
                             ? UtilsColors.white
                             : UtilsColors.white40,
                         fontSize: 18,

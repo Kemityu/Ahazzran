@@ -18,13 +18,12 @@ class Step7_MDP extends StatefulWidget {
 class _Step7_MDP extends State<Step7_MDP> with AuthApiService {
   final TextEditingController _controller1 = TextEditingController();
   final TextEditingController _controller2 = TextEditingController();
+  final TextEditingController _controller3 = TextEditingController();
   final GlobalKey<FormState> _formKey = GlobalKey<FormState>();
   late bool error = false;
+  late bool _PasswordIsVisible = false;
+  late bool _ConfirmPasswordIsVisible = false;
   var prefs;
-  final RegExp emailRegExp =
-      RegExp(r'^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$');
-  final RegExp passwordRegExp = RegExp(
-      r'^(?=.*[A-Z])(?=.*[a-z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{8,}$');
 
   @override
   void initState() {
@@ -34,6 +33,9 @@ class _Step7_MDP extends State<Step7_MDP> with AuthApiService {
       setState(() {}); // Met à jour l'UI lorsque le texte du contrôleur change
     });
     _controller2.addListener(() {
+      setState(() {}); // Met à jour l'UI lorsque le texte du contrôleur change
+    });
+    _controller3.addListener(() {
       setState(() {}); // Met à jour l'UI lorsque le texte du contrôleur change
     });
   }
@@ -47,6 +49,8 @@ class _Step7_MDP extends State<Step7_MDP> with AuthApiService {
     _controller1
         .dispose(); // Libère les ressources lorsqu'elles ne sont plus nécessaires
     _controller2.dispose();
+    super.dispose();
+    _controller3.dispose();
     super.dispose();
   }
 
@@ -125,14 +129,49 @@ class _Step7_MDP extends State<Step7_MDP> with AuthApiService {
                           child: Column(
                             children: [
                               InputComponent(
-                                  controller: _controller1,
-                                  name: "Mot de passe"),
+                                controller: _controller1,
+                                name: "Mot de passe",
+                                obscureText: !_PasswordIsVisible,
+                                suffix: IconButton(
+                                  icon: Icon(
+                                    _PasswordIsVisible
+                                        ? Icons.visibility
+                                        : Icons.visibility_off,
+                                  ),
+                                  onPressed: () {
+                                    setState(() {
+                                      _PasswordIsVisible = !_PasswordIsVisible;
+                                    });
+                                  },
+                                ),
+                              ),
+                              const SizedBox(
+                                height: 10,
+                              ),
+                              InputComponent(
+                                controller: _controller2,
+                                name: "Confirmez votre Mot de passe",
+                                obscureText: !_ConfirmPasswordIsVisible,
+                                suffix: IconButton(
+                                  icon: Icon(
+                                    _ConfirmPasswordIsVisible
+                                        ? Icons.visibility
+                                        : Icons.visibility_off,
+                                  ),
+                                  onPressed: () {
+                                    setState(() {
+                                      _ConfirmPasswordIsVisible = !_ConfirmPasswordIsVisible;
+                                    });
+                                  },
+                                ),
+                              ),
                               SizedBox(
                                 height: 10,
                               ),
                               InputComponent(
-                                  controller: _controller2,
-                                  name: "Confirmez le mot de passe"),
+                                  controller: _controller3,
+                                  name: "Saisissez votre pseudo",
+                                  obscureText: false, suffix: null,),
                               if (this.error)
                                 Text(
                                   "L'OTP saisi incorrect",
@@ -166,9 +205,7 @@ class _Step7_MDP extends State<Step7_MDP> with AuthApiService {
                       minimumSize: const Size(250, 50),
                     ),
                     onPressed: () {
-                      if (passwordRegExp.hasMatch(_controller2.text) &&
-                          passwordRegExp.hasMatch(_controller2.text) &&
-                          _controller1.text == _controller2.text) {
+                      if (_controller1.text == _controller2.text) {
                         var email;
                         var langueId;
                         var niveauId;
@@ -198,9 +235,7 @@ class _Step7_MDP extends State<Step7_MDP> with AuthApiService {
                       style: TextStyle(
                         fontFamily: 'Montserrat',
                         fontWeight: FontWeight.w700,
-                        color: passwordRegExp.hasMatch(_controller2.text) &&
-                                passwordRegExp.hasMatch(_controller2.text) &&
-                                _controller1.text == _controller2.text
+                        color: _controller1.text == _controller2.text
                             ? UtilsColors.white
                             : UtilsColors.white40,
                         fontSize: 18,
