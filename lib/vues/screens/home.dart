@@ -32,13 +32,14 @@ class _Homeview extends State<Homeview> {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: UtilsColors.backgroundColor,
-      bottomNavigationBar:
-          NavbarComponent(currentWidget: (value) => _toggleWidget(value)),
+      bottomNavigationBar: currentWidget is ProfileView 
+          ? null 
+          : NavbarComponent(currentWidget: (value) => _toggleWidget(value)),
       body: Column(
         children: [
-          if(currentWidget!= ProfileView) TopbarComponent(
-            currentWidget: currentWidget,
-          ),
+          if (currentWidget is! ProfileView)
+            TopbarComponent(currentWidget: currentWidget),
+          
           currentWidget,
         ],
       ),

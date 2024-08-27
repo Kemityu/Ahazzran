@@ -96,7 +96,7 @@ class _ClassementView extends State<ClassementView> with ClassementApiService {
                       bottom: 16,
                       top: 75,
                       child: Text(
-                        'Contes',
+                        'Classement',
                         style: TextStyle(
                             fontFamily: 'MontserratA',
                             fontWeight: FontWeight.w700,

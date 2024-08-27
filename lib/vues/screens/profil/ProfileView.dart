@@ -12,12 +12,34 @@ class _ProfileView extends State<ProfileView> {
   @override
   Widget build(BuildContext context) {
     return Expanded(
-      child: Center(
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            Expanded(child: Container()),
-            Align(
+      child: Column(
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: [
+          Container(
+            width: MediaQuery.of(context).size.width,
+            child: Text(
+              'Profil',
+              style: TextStyle(
+                  fontFamily: 'MontserratA',
+                  fontWeight: FontWeight.w700,
+                  color: Color(0xFFE5E5E5),
+                  fontSize: 32),
+                  textAlign: TextAlign.center,
+            ),
+          )
+
+          //Expanded(child: Container()),
+        ],
+      ),
+    );
+  }
+}
+
+
+
+/*
+
+Align(
               alignment: Alignment.bottomCenter,
               child: Container(
                 decoration: BoxDecoration(
@@ -69,9 +91,5 @@ class _ProfileView extends State<ProfileView> {
                 ),
               ),
             ),
-          ],
-        ),
-      ),
-    );
-  }
-}
+
+            */
