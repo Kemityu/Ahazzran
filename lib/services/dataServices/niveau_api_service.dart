@@ -18,14 +18,16 @@ mixin NiveauApiService {
   }
 
   Future<NiveauOutputModel> getNiveauTestEvaluation(data, filePath) async {
-    NiveauOutputModel result = NiveauOutputModel();
     try {
-      String? response = await ApiMethod(isBasic: true).multipart('${ApiEndpoint.niveauE}/evaluation', data, filePath,
+      String? response = await ApiMethod(isBasic: true).multipart(
+          '${ApiEndpoint.niveauE}/evaluation', data, filePath,
           showResult: true);
       if (response != null) {
-        result = NiveauOutputModel.fromMap(json.decode(response));
+        NiveauOutputModel result = niveauOutputModelFromJson(response!);
+        return result;
+      } else {
+        throw Exception('Response is null');
       }
-    } catch (e) {}
-    return result;
+    } catch (e) {throw e;}
   }
 }

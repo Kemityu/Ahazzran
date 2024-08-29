@@ -10,12 +10,15 @@ class ResultGame extends StatelessWidget {
   final String cauris;
   final VoidCallback onPressed;
   final int temps;
+  final int CorrectAnswer;
+  final int InCorrectAnswer;
   ResultGame(
       {super.key,
-      this.niveau = "null",
+      required this.niveau ,
       required this.cauris,
       required this.onPressed,
-      required this.temps});
+      required this.temps, required this.CorrectAnswer, 
+      required this.InCorrectAnswer});
 
   String formatTime(int seconds) {
     int minutes = seconds ~/ 60;
@@ -54,15 +57,12 @@ class ResultGame extends StatelessWidget {
                       ),
                     ),
                   ]),
-                  
-                  
-                  
-                    Container(
-                      width: 150,
-                      //height: 150,
-                      //color: Colors.black,
-                      child: Image.asset('assets/imgs/jeunegarcon.png'),
-                    ),
+                  Container(
+                    width: 150,
+                    //height: 150,
+                    //color: Colors.black,
+                    child: Image.asset('assets/imgs/jeunegarcon.png'),
+                  ),
                   Expanded(
                       child: Container(
                     padding: EdgeInsets.symmetric(vertical: 30, horizontal: 30),
@@ -96,7 +96,7 @@ class ResultGame extends StatelessWidget {
                                 Result(
                                   titre: "Corrects",
                                   color: UtilsColors.green,
-                                  content: "02",
+                                  content: CorrectAnswer.toString(),
                                 ),
                                 SizedBox(
                                   width: 10,
@@ -104,7 +104,7 @@ class ResultGame extends StatelessWidget {
                                 Result(
                                   titre: "Incorrects",
                                   color: UtilsColors.red,
-                                  content: "03",
+                                  content: InCorrectAnswer.toString(),
                                 ),
                               ],
                             ),
