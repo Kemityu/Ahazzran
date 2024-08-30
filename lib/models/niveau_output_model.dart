@@ -27,8 +27,8 @@ class NiveauOutputModel {
   factory NiveauOutputModel.fromMap(Map<String, dynamic> json) =>
       NiveauOutputModel(
         niveauId: json["niveauId"],
-        estTermine: json["estTermine"],
-        isaReprendre: json["isaReprendre"],
+        estTermine: json["estTermine"] ?? true,
+        isaReprendre: json["isaReprendre"] ?? true,
         points: json["points"],
         nom: json["nom"],
         correctAnswers: json["correctAnswers"],

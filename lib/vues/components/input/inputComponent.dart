@@ -26,13 +26,7 @@ class _InputComponent extends State<InputComponent> {
   Widget build(BuildContext context) {
     List<TextInputFormatter> inputFormatters = [];
 
-    // if (widget.type == 'numTel') {
-    //   inputFormatters.add(FilteringTextInputFormatter.allow(RegExp(r'[0-9]')));
-    //   inputFormatters.add(LengthLimitingTextInputFormatter(10));
-    // } else if (widget.type == 'text') {
-    //   widget.space ? inputFormatters.add(FilteringTextInputFormatter.allow(RegExp(r'[a-zA-Z ]'))) : inputFormatters.add(FilteringTextInputFormatter.allow(RegExp(r'[a-zA-Z]')));
-    //   inputFormatters.add(FilteringTextInputFormatter.singleLineFormatter);
-    // }
+   
     return Column(
       children: [
         Container(
