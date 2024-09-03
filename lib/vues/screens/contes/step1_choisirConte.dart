@@ -5,6 +5,7 @@
 
 import 'package:app/models/conte_output_model.dart';
 import 'package:app/services/dataServices/conte_api_service.dart';
+import 'package:app/services/ui/apiLoder.dart';
 import 'package:app/vues/components/conte.dart';
 import 'package:app/vues/screens/contes/ContesView.dart';
 import 'package:app/vues/utils/color.dart';
@@ -18,7 +19,8 @@ class Step1_ChoisirConte extends StatefulWidget {
   _Step1_ChoisirConte createState() => _Step1_ChoisirConte();
 }
 
-class _Step1_ChoisirConte extends State<Step1_ChoisirConte> with ConteApiService {
+class _Step1_ChoisirConte extends State<Step1_ChoisirConte>
+    with ConteApiService {
   List<ContesOutputModel> contes = [];
   int? selectedContainerIndex;
 
@@ -46,6 +48,7 @@ class _Step1_ChoisirConte extends State<Step1_ChoisirConte> with ConteApiService
     final prefs = await SharedPreferences.getInstance();
     await prefs.setString('selected_conte', conte ?? '');
   }
+
   @override
   Widget build(BuildContext context) {
     return Container(
@@ -68,14 +71,22 @@ class _Step1_ChoisirConte extends State<Step1_ChoisirConte> with ConteApiService
                             mainAxisExtent: 210),
                         itemCount: contes.length,
                         itemBuilder: (context, index) {
-                          return GestureDetector(onTap: (){ widget.nextStep(contes[index].nom, contes[index].contenuConte, contes[index].audioConte, contes[index].active);}, child: Conte(titre: contes[index].nom, like: contes[index].active));
+                          return GestureDetector(
+                              onTap: () {
+                                widget.nextStep(
+                                    contes[index].nom,
+                                    contes[index].contenuConte,
+                                    contes[index].audioConte,
+                                    contes[index].active);
+                              },
+                              child: Conte(
+                                  titre: contes[index].nom,
+                                  like: contes[index].active));
                         })))
           ],
         ));
   }
 }
-
-
 
 class ContesWidget extends StatelessWidget {
   @override

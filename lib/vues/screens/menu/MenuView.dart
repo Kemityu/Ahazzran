@@ -218,7 +218,7 @@ class _MenuView extends State<MenuView>
                         height: 126,
                         decoration: BoxDecoration(
                           borderRadius: BorderRadius.all(Radius.circular(16)),
-                          color: UtilsColors.myBlue,
+                          color: UtilsColors.myOrange,
                         ),
                         child: Column(
                           children: [

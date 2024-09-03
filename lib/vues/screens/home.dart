@@ -1,6 +1,5 @@
 import 'package:app/vues/components/topbar.dart';
 import 'package:app/vues/screens/profil/ProfileView.dart';
-
 import '../components/navbar.dart';
 import 'menu/MenuView.dart';
 import '../utils/color.dart';
@@ -30,16 +29,20 @@ class _Homeview extends State<Homeview> {
 
   @override
   Widget build(BuildContext context) {
+    bool isProfileView = currentWidget is ProfileView;
+
     return Scaffold(
       backgroundColor: UtilsColors.backgroundColor,
-      bottomNavigationBar:
-          NavbarComponent(currentWidget: (value) => _toggleWidget(value)),
+      bottomNavigationBar: isProfileView
+          ? null
+          : NavbarComponent(currentWidget: (value) => _toggleWidget(value)),
       body: Column(
         children: [
-          if(currentWidget!= ProfileView) TopbarComponent(
-            currentWidget: currentWidget,
-          ),
-          currentWidget,
+          if (!isProfileView)
+            TopbarComponent(
+              currentWidget: currentWidget,
+            ),
+          Expanded(child: currentWidget),
         ],
       ),
     );

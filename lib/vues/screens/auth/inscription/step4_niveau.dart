@@ -24,6 +24,8 @@ class Step4_Niveau extends StatefulWidget {
 
 class _Step4_Niveau extends State<Step4_Niveau> {
   goToStep4() async {
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setString('points', widget.points.toString() ?? '');
     Navigator.push(
         context, MaterialPageRoute(builder: (context) => Step5_Email()));
   }

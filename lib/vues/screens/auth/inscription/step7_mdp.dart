@@ -1,9 +1,9 @@
-import 'package:app/vues/screens/auth/connexion/ConnexionView.dart';
-import 'package:app/vues/screens/auth/inscription/step8_description.dart';
+import 'package:app/services/dataServices/local_storage.dart';
+import '../../../../services/dataServices/auth_api_service.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import '../../../../services/dataServices/auth_api_service.dart';
+import 'package:app/vues/screens/home.dart';
 import '../../../components/input/inputComponent.dart';
 import '../../../stateManagement/changeNotifier.dart';
 import '../../../utils/color.dart';
@@ -18,13 +18,12 @@ class Step7_MDP extends StatefulWidget {
 class _Step7_MDP extends State<Step7_MDP> with AuthApiService {
   final TextEditingController _controller1 = TextEditingController();
   final TextEditingController _controller2 = TextEditingController();
+  final TextEditingController _controller3 = TextEditingController();
   final GlobalKey<FormState> _formKey = GlobalKey<FormState>();
   late bool error = false;
   var prefs;
   final RegExp emailRegExp =
       RegExp(r'^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$');
-  final RegExp passwordRegExp = RegExp(
-      r'^(?=.*[A-Z])(?=.*[a-z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{8,}$');
 
   @override
   void initState() {
@@ -34,6 +33,9 @@ class _Step7_MDP extends State<Step7_MDP> with AuthApiService {
       setState(() {}); // Met à jour l'UI lorsque le texte du contrôleur change
     });
     _controller2.addListener(() {
+      setState(() {}); // Met à jour l'UI lorsque le texte du contrôleur change
+    });
+    _controller3.addListener(() {
       setState(() {}); // Met à jour l'UI lorsque le texte du contrôleur change
     });
   }
@@ -50,15 +52,19 @@ class _Step7_MDP extends State<Step7_MDP> with AuthApiService {
     super.dispose();
   }
 
-  void _goToConnexion(Map<String, dynamic> input) async {
+  void _goToHomeView(Map<String, dynamic> input) async {
     print(input);
     var res = await inscription(input);
-    print(res);
+    print(res.message);
     if (res.status == 'Succes') {
+      LocalStorage.saveToken(res.token!);
+      LocalStorage.saveLangueId(res.langueId!);
+      LocalStorage.saveUserId(res.apprenantId!);
       Navigator.push(
         context,
-        MaterialPageRoute(builder: (context) => Step8_description()),
+        MaterialPageRoute(builder: (context) => Homeview()),
       );
+      ;
     } else {
       setState(() {
         error = true;
@@ -125,6 +131,12 @@ class _Step7_MDP extends State<Step7_MDP> with AuthApiService {
                           child: Column(
                             children: [
                               InputComponent(
+                                  controller: _controller3,
+                                  name: "Entrez un pseudo"),
+                              SizedBox(
+                                height: 10,
+                              ),
+                              InputComponent(
                                   controller: _controller1,
                                   name: "Mot de passe"),
                               SizedBox(
@@ -166,30 +178,34 @@ class _Step7_MDP extends State<Step7_MDP> with AuthApiService {
                       minimumSize: const Size(250, 50),
                     ),
                     onPressed: () {
-                      if (passwordRegExp.hasMatch(_controller2.text) &&
-                          passwordRegExp.hasMatch(_controller2.text) &&
-                          _controller1.text == _controller2.text) {
+                      if (_controller1.text == _controller2.text &&
+                          _controller3.text != '') {
                         var email;
                         var langueId;
                         var niveauId;
                         var otp;
+                        var points;
 
                         try {
                           email = prefs.getString('email');
                           langueId = int.parse(prefs.getString('langueId'));
                           niveauId = int.parse(prefs.getString('niveauId'));
                           otp = prefs.getString('otp');
+                          points =
+                              int.parse(prefs.getString('points')) ?? 0;
                         } catch (e) {
                           print(e);
                         }
 
-                        _goToConnexion({
+                        _goToHomeView({
                           "email": email,
                           "password": _controller1.text,
                           "confirmPassword": _controller2.text,
                           "langueId": langueId,
                           "niveauId": niveauId,
-                          "otp": otp
+                          "otp": otp,
+                          "pseudo": _controller3.text,
+                          "xp": points
                         });
                       }
                     },
@@ -198,9 +214,8 @@ class _Step7_MDP extends State<Step7_MDP> with AuthApiService {
                       style: TextStyle(
                         fontFamily: 'Montserrat',
                         fontWeight: FontWeight.w700,
-                        color: passwordRegExp.hasMatch(_controller2.text) &&
-                                passwordRegExp.hasMatch(_controller2.text) &&
-                                _controller1.text == _controller2.text
+                        color: _controller1.text == _controller2.text &&
+                                _controller3.text != ''
                             ? UtilsColors.white
                             : UtilsColors.white40,
                         fontSize: 18,
