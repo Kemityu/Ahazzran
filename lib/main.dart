@@ -22,7 +22,7 @@ class MyApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     String? token = LocalStorage.getToken();
-   Widget homePage = token != null ? Homeview() : WelcomeToAuth();
+   Widget homePage = token != null ? Homeview() : Homeview();
     return MaterialApp(
       home: Scaffold(
         

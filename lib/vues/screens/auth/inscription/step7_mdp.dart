@@ -26,8 +26,6 @@ class _Step7_MDP extends State<Step7_MDP> with AuthApiService {
   var prefs;
   final RegExp emailRegExp =
       RegExp(r'^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$');
-  final RegExp passwordRegExp = RegExp(
-      r'^(?=.*[A-Z])(?=.*[a-z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{8,}$');
 
   @override
   void initState() {
@@ -53,8 +51,6 @@ class _Step7_MDP extends State<Step7_MDP> with AuthApiService {
     _controller1
         .dispose(); // Libère les ressources lorsqu'elles ne sont plus nécessaires
     _controller2.dispose();
-    super.dispose();
-    _controller3.dispose();
     super.dispose();
   }
 
@@ -137,15 +133,42 @@ class _Step7_MDP extends State<Step7_MDP> with AuthApiService {
                           child: Column(
                             children: [
                               InputComponent(
-                                  controller: _controller1,
-                                  name: "Mot de passe"),
+                                  controller: _controller3,
+                                  name: "Entrez un pseudo"),
                               SizedBox(
                                 height: 10,
                               ),
                               InputComponent(
-                                  controller: _controller3,
-                                  name: "Saisissez votre pseudo",
-                                  obscureText: false, suffix: null,),
+                                controller: _controller1,
+                                name: "Mot de passe",
+                                obscureText: !_PasswordIsVisible,
+                                suffix: IconButton(
+                                    onPressed: () {
+                                      setState(() {
+                                        _PasswordIsVisible =
+                                            !_PasswordIsVisible;
+                                      });
+                                    },
+                                    icon: Icon(_PasswordIsVisible
+                                        ? Icons.visibility
+                                        : Icons.visibility_off),),
+                              ),
+                              SizedBox(
+                                height: 10,
+                              ),
+                              InputComponent(
+                                  controller: _controller2,
+                                  name: "Confirmez le mot de passe",obscureText: !_ConfirmPasswordIsVisible,
+                                suffix: IconButton(
+                                    onPressed: () {
+                                      setState(() {
+                                        _ConfirmPasswordIsVisible =
+                                            !_ConfirmPasswordIsVisible;
+                                      });
+                                    },
+                                    icon: Icon(_ConfirmPasswordIsVisible
+                                        ? Icons.visibility
+                                        : Icons.visibility_off),),),
                               if (this.error)
                                 Text(
                                   "L'OTP saisi incorrect",
@@ -179,9 +202,8 @@ class _Step7_MDP extends State<Step7_MDP> with AuthApiService {
                       minimumSize: const Size(250, 50),
                     ),
                     onPressed: () {
-                      if (passwordRegExp.hasMatch(_controller2.text) &&
-                          passwordRegExp.hasMatch(_controller2.text) &&
-                          _controller1.text == _controller2.text) {
+                      if (_controller1.text == _controller2.text &&
+                          _controller3.text != '') {
                         var email;
                         var langueId;
                         var niveauId;
@@ -193,8 +215,7 @@ class _Step7_MDP extends State<Step7_MDP> with AuthApiService {
                           langueId = int.parse(prefs.getString('langueId'));
                           niveauId = int.parse(prefs.getString('niveauId'));
                           otp = prefs.getString('otp');
-                          points =
-                              int.parse(prefs.getString('points')) ?? 0;
+                          points = int.parse(prefs.getString('points')) ?? 0;
                         } catch (e) {
                           print(e);
                         }
@@ -216,9 +237,8 @@ class _Step7_MDP extends State<Step7_MDP> with AuthApiService {
                       style: TextStyle(
                         fontFamily: 'Montserrat',
                         fontWeight: FontWeight.w700,
-                        color: passwordRegExp.hasMatch(_controller2.text) &&
-                                passwordRegExp.hasMatch(_controller2.text) &&
-                                _controller1.text == _controller2.text
+                        color: _controller1.text == _controller2.text &&
+                                _controller3.text != ''
                             ? UtilsColors.white
                             : UtilsColors.white40,
                         fontSize: 18,

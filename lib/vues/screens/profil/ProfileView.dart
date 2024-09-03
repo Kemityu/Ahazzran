@@ -17,6 +17,7 @@ class _ProfileView extends State<ProfileView> with ProfilApiService {
   ProfilOutputModel? profils;
   String? profilId;
   bool isLoading = true;
+
   @override
   void initState() {
     super.initState();
@@ -36,6 +37,70 @@ class _ProfileView extends State<ProfileView> with ProfilApiService {
       print('Erreur lors de la récupération des profils : $e');
     }
   }
+
+  void _showEditDialog(
+      {required String title,
+      required String currentValue,
+      required Function(String) onConfirm}) {
+    showDialog(
+      context: context,
+      builder: (BuildContext context) {
+        String inputValue = currentValue;
+        return AlertDialog(
+          title: Text(
+            title,
+            style:
+                GoogleFonts.basic(fontSize: 14, fontWeight: FontWeight.normal),
+          ),
+          content: TextField(
+            onChanged: (value) {
+              inputValue = value;
+            },
+            decoration: InputDecoration(hintText: currentValue),
+          ),
+          actions: <Widget>[
+            TextButton(
+              child: Text("Annuler", style: GoogleFonts.basic(fontSize: 14, fontWeight: FontWeight.normal),),
+              onPressed: () {
+                Navigator.of(context).pop();
+              },
+            ),
+            TextButton(
+              child: Text("Confirmer", style: GoogleFonts.basic(fontSize: 14, fontWeight: FontWeight.normal),),
+              onPressed: () {
+                onConfirm(inputValue);
+                Navigator.of(context).pop();
+              },
+            ),
+          ],
+        );
+      },
+    );
+  }
+  /*void _updateUserProfile(String field, String newValue) async {
+  try {
+    // Appel à l'API pour mettre à jour la donnée dans la base de données
+    bool success = await updateProfileData(field, newValue);
+
+    if (success) {
+      // Mise à jour locale des données si l'appel API a réussi
+      setState(() {
+        if (field == 'email') {
+          profils?.email = newValue;
+        } else if (field == 'telephone') {
+          profils?.telephone = newValue;
+        } else if (field == 'pseudo') {
+          profils?.pseudo = newValue;
+        }
+      });
+    } else {
+      // Gérer l'échec de l'API
+      print('Échec de la mise à jour du profil');
+    }
+  } catch (e) {
+    print('Erreur lors de la mise à jour du profil : $e');
+  }
+}*/
 
   @override
   Widget build(BuildContext context) {
@@ -149,6 +214,7 @@ class _ProfileView extends State<ProfileView> with ProfilApiService {
                                   indent: 40,
                                 ),
                                 const SizedBox(height: 10),
+                                // Email Section
                                 Text(
                                   'E-mail',
                                   style: GoogleFonts.basic(
@@ -157,41 +223,13 @@ class _ProfileView extends State<ProfileView> with ProfilApiService {
                                 ),
                                 GestureDetector(
                                   onTap: () {
-                                    showDialog(
-                                      context: context,
-                                      builder: (BuildContext context) {
-                                        String inputValue = "";
-                                        return AlertDialog(
-                                          title: Text('Saisir votre mail'),
-                                          content: Column(
-                                            children: [
-                                              TextField(
-                                                onChanged: (value) {
-                                                  inputValue = value;
-                                                },
-                                                decoration: InputDecoration(
-                                                    hintText: profils?.email ??
-                                                        'mail non disponible'),
-                                              ),
-                                            ],
-                                          ),
-                                          actions: <Widget>[
-                                            TextButton(
-                                              child: Text("Annuler"),
-                                              onPressed: () {
-                                                Navigator.of(context).pop();
-                                              },
-                                            ),
-                                            TextButton(
-                                              child: Text("OK"),
-                                              onPressed: () {
-                                                // Vous pouvez utiliser `inputValue` ici si nécessaire
-                                                Navigator.of(context)
-                                                    .pop(); // Ferme la boîte de dialogue
-                                              },
-                                            ),
-                                          ],
-                                        );
+                                    _showEditDialog(
+                                      title: 'Saisir votre mail',
+                                      currentValue: profils?.email ??
+                                          'mail non disponible',
+                                      onConfirm: (newValue) {
+                                        // Logic to update email
+                                        print('Nouveau mail : $newValue');
                                       },
                                     );
                                   },
@@ -206,37 +244,63 @@ class _ProfileView extends State<ProfileView> with ProfilApiService {
                                 const SizedBox(
                                   height: 10,
                                 ),
-                                const SizedBox(
-                                  height: 10,
-                                ),
+                                // Phone Section
                                 Text(
                                   'Téléphone',
                                   style: GoogleFonts.basic(
                                       fontSize: 14,
                                       fontWeight: FontWeight.normal),
                                 ),
-                                Container(
-                                  height: 35,
-                                  child: Text(
-                                    profils?.telephone ??
-                                        'Numéro non disponible',
-                                    style: TextStyle(fontSize: 18),
+                                GestureDetector(
+                                  onTap: () {
+                                    _showEditDialog(
+                                      title: 'Saisir votre numéro de téléphone',
+                                      currentValue: profils?.telephone ??
+                                          'Numéro non disponible',
+                                      onConfirm: (newValue) {
+                                        // Logic to update phone number
+                                        print('Nouveau numéro : $newValue');
+                                      },
+                                    );
+                                  },
+                                  child: Container(
+                                    height: 35,
+                                    child: Text(
+                                      profils?.telephone ??
+                                          'Numéro non disponible',
+                                      style: TextStyle(fontSize: 18),
+                                    ),
                                   ),
                                 ),
                                 const SizedBox(
                                   height: 10,
                                 ),
+                                // Pseudo Section
                                 Text(
                                   'Pseudo',
                                   style: GoogleFonts.basic(
                                       fontSize: 14,
                                       fontWeight: FontWeight.normal),
                                 ),
-                                Container(
-                                  height: 35,
-                                  child: Text(
-                                    profils?.pseudo ?? 'pseudo non disponible',
-                                    style: TextStyle(fontSize: 18),
+                                GestureDetector(
+                                  onTap: () {
+                                    _showEditDialog(
+                                      title: 'Saisir votre pseudo',
+                                      currentValue: profils?.pseudo ??
+                                          'pseudo non disponible',
+                                      onConfirm: (newValue) {
+                                        // Logic to update pseudo
+                                        print('Nouveau pseudo : $newValue');
+                                      },
+                                    );
+                                  },
+                                  child: Container(
+                                    height: 35,
+                                    child: Text(
+                                      profils?.pseudo ??
+                                          'pseudo non disponible',
+                                      style: TextStyle(fontSize: 18),
+                                    ),
                                   ),
                                 ),
                                 const SizedBox(
@@ -303,5 +367,3 @@ class _ProfileView extends State<ProfileView> with ProfilApiService {
           );
   }
 }
-
-            */

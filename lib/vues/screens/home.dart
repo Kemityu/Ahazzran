@@ -38,10 +38,11 @@ class _Homeview extends State<Homeview> {
           : NavbarComponent(currentWidget: (value) => _toggleWidget(value)),
       body: Column(
         children: [
-          if(currentWidget!= ProfileView) TopbarComponent(
-            currentWidget: currentWidget,
-          ),
-          currentWidget,
+          if (!isProfileView)
+            TopbarComponent(
+              currentWidget: currentWidget,
+            ),
+          Expanded(child: currentWidget),
         ],
       ),
     );
