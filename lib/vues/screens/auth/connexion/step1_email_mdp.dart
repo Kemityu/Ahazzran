@@ -23,6 +23,8 @@ class _Step1_Email_MDP extends State<Step1_Email_MDP> with AuthApiService {
 
   final RegExp emailRegExp =
       RegExp(r'^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$');
+  // final RegExp passwordRegExp = RegExp(
+  //     r'^(?=.*[A-Z])(?=.*[a-z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{8,}$');
 
   @override
   void initState() {
@@ -182,7 +184,7 @@ class _Step1_Email_MDP extends State<Step1_Email_MDP> with AuthApiService {
                     ),
                     onPressed: () {
                       if (emailRegExp.hasMatch(_controller1.text) &&
-                          _controller2.text.isNotEmpty) {
+                          _controller2.text != '') {
                         _goToHomeView({
                           "email": _controller1.text,
                           "password": _controller2.text
@@ -194,8 +196,7 @@ class _Step1_Email_MDP extends State<Step1_Email_MDP> with AuthApiService {
                       style: TextStyle(
                         fontFamily: 'Montserrat',
                         fontWeight: FontWeight.w700,
-                        color: emailRegExp.hasMatch(_controller1.text) &&
-                                _controller2.text.isNotEmpty
+                        color: emailRegExp.hasMatch(_controller1.text) &&_controller2.text != ''
                             ? UtilsColors.white
                             : UtilsColors.white40,
                         fontSize: 18,

@@ -39,7 +39,9 @@ mixin AuthApiService {
       if (response != null) {
         return outPutStandardFromJson(response);
       }
-    } catch (e) {}
+    } catch (e) {
+      print(e);
+    }
     return OutPutStandard(status: 'null', message: 'null');
   }
 
@@ -60,7 +62,7 @@ mixin AuthApiService {
     try {
       String? response = await ApiMethod(isBasic: true)
           .post(ApiEndpoint.verificationEmail, input, showResult: true);
-        print(response);
+      print(response);
       if (response != null) {
         return outPutStandardFromJson(response);
       }

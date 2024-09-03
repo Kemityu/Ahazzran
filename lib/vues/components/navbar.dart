@@ -31,7 +31,7 @@ class _NavbarComponent extends State<NavbarComponent> {
   @override
   Widget build(BuildContext context) {
     return WaterDropNavBar(
-        backgroundColor: UtilsColors.myBlueS,
+        backgroundColor: UtilsColors.myBlue,
         waterDropColor: UtilsColors.backgroundColor,
         bottomPadding: 10,
         onItemSelected: (index) {

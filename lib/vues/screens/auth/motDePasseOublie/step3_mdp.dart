@@ -22,9 +22,9 @@ class _Step3_Email_MDP extends State<Step3_Email_MDP> with AuthApiService {
   final RegExp emailRegExp = RegExp(
     r'^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$'
   );
-  final RegExp passwordRegExp = RegExp(
-  r'^(?=.*[A-Z])(?=.*[a-z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{8,}$'
-);
+  // final RegExp passwordRegExp = RegExp(
+  // r'^(?=.*[A-Z])(?=.*[a-z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{8,}$'
+// );
 
 
   @override
@@ -146,7 +146,7 @@ class _Step3_Email_MDP extends State<Step3_Email_MDP> with AuthApiService {
                       minimumSize: const Size(250, 50),
                     ),
                     onPressed: () {
-                      if (emailRegExp.hasMatch(_controller1.text) && passwordRegExp.hasMatch(_controller2.text)) {
+                      if (emailRegExp.hasMatch(_controller1.text) && _controller2.text != '') {
                         // _goToStep5({
                         //   "email": _controller1.text,
                         //   "inscription": true,
@@ -159,7 +159,7 @@ class _Step3_Email_MDP extends State<Step3_Email_MDP> with AuthApiService {
                       style: TextStyle(
                         fontFamily: 'Montserrat',
                         fontWeight: FontWeight.w700,
-                        color: emailRegExp.hasMatch(_controller1.text) && passwordRegExp.hasMatch(_controller2.text)
+                        color: emailRegExp.hasMatch(_controller1.text) && _controller2.text != ''
                             ? UtilsColors.white
                             : UtilsColors.white40,
                         fontSize: 18,

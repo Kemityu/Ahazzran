@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 
 class UtilsColors {
   //static Color backgroundColor = Color(0xFFE0E0E0); //Color.fromARGB(255, 243, 238, 233)
-  static Color backgroundColor = Color.fromARGB(255, 238, 235, 235); //Color.fromARGB(255, 243, 238, 233)
+  static Color backgroundColor = Color(0xFFF7FAFC); //Color.fromARGB(255, 243, 238, 233)
   static Color backgroundColor1 = Color.fromARGB(255, 222, 222, 222);
 
 
@@ -10,6 +10,7 @@ class UtilsColors {
   static Color white = Color.fromARGB(255, 255, 255, 255);
   static Color black = Color.fromARGB(255, 0, 0, 0);
   static Color red = Color.fromRGBO(146, 7, 7, 1);
+  static Color whiteProfile = Color.fromRGBO(247, 250, 252, 1);
 
   // Arc Colors
   static Color green = Color.fromARGB(255, 15, 121, 37);

@@ -7,8 +7,10 @@ class ApiEndpoint {
   static const String connexion = "$mainDomain/auth/mobile/connexion";
   static const String inscription = "$mainDomain/auth/mobile/inscription";
   static const String verificationEmail = "$mainDomain/auth/mobile/checkemail";
-  static const String motdePasseoublie = "$mainDomain/auth/mobile/motdepasseoublie";
-  static const String getInfos = "$mainDomain/api/auth/mobile/getLangueAndRecompenseForUser/{apprenantId}/{langueId}";
+  static const String motdePasseoublie =
+      "$mainDomain/auth/mobile/motdepasseoublie";
+  static const String getInfos =
+      "$mainDomain/api/auth/mobile/getLangueAndRecompenseForUser/";
 
   //Langues
   static const String langues = "$mainDomain/api/langues/mobile/getallLangues";
@@ -25,15 +27,23 @@ class ApiEndpoint {
 
   //classement
 
-  static const String classement = "$mainDomain/api/progressions/listeapprenants/1";
+  static const String classement =
+      "$mainDomain/api/progressions/listeapprenants/";
+  //classement de l'apprenant
+  static const String apprenantClassement =
+      "$mainDomain/api/progressions/rang-apprenant/";
+
+  //recompense
 
   //quiz sur les mots corrects
 
-  static const String evaluation = "$mainDomain/api/cours/getcours/5/1/evaluation";
+  static const String evaluation =
+      "$mainDomain/api/cours/getcours/5/1/evaluation";
 
   //profil
 
-  static const String profil = "$mainDomain/api/progressions/2/1";
+  static const String profil =
+      "$mainDomain/api/progressions/getWeeklyProgression/";
   //Editer profil
 
   static const String editerp = "$mainDomain/auth/editerprofil";
@@ -41,15 +51,15 @@ class ApiEndpoint {
   //Modifier mdp
 
   static const String modifiermdp = "$mainDomain/auth/changermotdepasse";
-  
+
   //chapitre
 
-  static const String chapitre = "$mainDomain/api/chapitres/cours/38/5";
+  static const String chapitre = "$mainDomain/api/chapitres/cours/";
 
   //niveau
 
-  static const String niveauE = "$mainDomain/api/cours/getNiveauByPointsOrRecompenses";
+  static const String niveauE =
+      "$mainDomain/api/cours/getNiveauByPointsOrRecompenses";
 
   // home
-
 }

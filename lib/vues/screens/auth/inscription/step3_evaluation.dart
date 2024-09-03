@@ -339,24 +339,26 @@ class _Step3_evaluation extends State<Step3_evaluation>
       await getNiveauTestEvaluation(jsonEncode(Data), filePath)
           .then((res) async {
         _timer = Timer.periodic(Duration(seconds: 1), (timer) {
+          if (mounted) {
           setState(() {
             _secondsSendData++;
           });
+          }
         });
         final prefs = await SharedPreferences.getInstance();
         niveau = res;
-        print(niveau.nom);
         prefs.setString('niveauId', niveau.niveauId.toString());
         await Future.delayed(const Duration(milliseconds: 500));
         if (niveau != null) {
-          var des = niveau.nom;
+          var des  = niveau.nom?? '';
           Navigator.of(context).pushReplacement(
             MaterialPageRoute(
                 builder: (context) => Step4_Niveau(
-                    niveau: des, temps: _seconds - _secondsSendData)),
+                    niveau: des, temps: _seconds - _secondsSendData, points: niveau.points, correctAnswers: niveau.correctAnswers, incorrectAnswers: niveau.incorrectAnswers,)),
           );
         }
       }).whenComplete(() {
+
         setState(() {
           isLoading = false;
         });
@@ -364,19 +366,15 @@ class _Step3_evaluation extends State<Step3_evaluation>
     }
   }
 
-  // Methods
 
-  // nextStepp() {
-  //   setState(() {
-  //     currentEIndex++;
-  //   });
-  // }
 
   void _startTimer() {
     _timer = Timer.periodic(Duration(seconds: 1), (timer) {
-      setState(() {
-        _seconds++;
-      });
+      if (mounted) {
+        setState(() {
+          _seconds++;
+        });
+      }
     });
   }
 

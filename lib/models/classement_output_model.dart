@@ -11,19 +11,19 @@ String classementOutputModelToMap(ClassementOutputModel data) =>
     json.encode(data.toMap());
 
 class ClassementOutputModel {
-  String email;
+  String? pseudo;
   int rang;
   int xp;
 
   ClassementOutputModel({
-    required this.email,
+     this.pseudo,
     required this.rang,
     required this.xp,
   });
 
   factory ClassementOutputModel.fromMap(Map<String, dynamic> json) =>
       ClassementOutputModel(
-        email: json["email"],
+        pseudo: json["pseudo"],
         rang: json["rang"],
         xp: json["xp"],
       );
@@ -31,7 +31,7 @@ class ClassementOutputModel {
   String? get nom => null;
 
   Map<String, dynamic> toMap() => {
-        "email": email,
+        "pseudo": pseudo,
         "rang": rang,
         "xp": xp,
       };

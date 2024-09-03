@@ -58,7 +58,7 @@ class _TopbarComponent extends State<TopbarComponent>
   Widget build(BuildContext context) {
     return Container(
       padding: EdgeInsets.symmetric(horizontal: 15),
-      decoration: BoxDecoration(color: UtilsColors.myBlueS, boxShadow: [
+      decoration: BoxDecoration(color: UtilsColors.myBlue, boxShadow: [
         BoxShadow(color: UtilsColors.black, blurRadius: 5, offset: Offset(0, 3))
       ]),
       width: MediaQuery.of(context).size.width,
@@ -66,7 +66,7 @@ class _TopbarComponent extends State<TopbarComponent>
       child: Row(
         children: [
           Text(
-            'Dioula',
+            langue ?? "langue",
             textAlign: TextAlign.center,
             style: TextStyle(
                 fontFamily: 'MontserratA',

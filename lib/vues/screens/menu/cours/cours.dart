@@ -348,15 +348,13 @@ class _Cours extends State<Cours> with EvaluationApiService, NiveauApiService {
         print(niveau.nom);
         prefs.setString('niveauId', niveau.niveauId.toString());
         await Future.delayed(const Duration(milliseconds: 500));
-        if (niveau != null) {
-          var des = niveau.nom;
-          Navigator.of(context).pushReplacement(
-            MaterialPageRoute(
-                builder: (context) =>
-                    Step4_Niveau(niveau: des, temps: _seconds)),
-          );
-        }
-      }).whenComplete(() {
+        var des = niveau.nom ?? '';
+        Navigator.of(context).pushReplacement(
+          MaterialPageRoute(
+              builder: (context) =>
+                  Step4_Niveau(niveau: des, temps: _seconds, points: niveau.points, correctAnswers: niveau.correctAnswers, incorrectAnswers: niveau.incorrectAnswers,)),
+        );
+            }).whenComplete(() {
         setState(() {
           isLoading = false;
         });
