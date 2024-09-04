@@ -1,7 +1,9 @@
 import 'package:app/models/chapitre_output_model.dart';
+import 'package:app/models/topbarOutput.dart';
 import 'package:app/services/dataServices/auth_api_service.dart';
 import 'package:app/services/dataServices/chapitre_api_service.dart';
 import 'package:app/services/dataServices/local_storage.dart';
+import 'package:app/services/dataServices/topbarApiService.dart';
 import 'package:water_drop_nav_bar/water_drop_nav_bar.dart';
 
 import '../screens/menu/MenuView.dart';
@@ -17,10 +19,10 @@ class TopbarComponent extends StatefulWidget {
 }
 
 class _TopbarComponent extends State<TopbarComponent>
-    with AuthApiService, ChapitreApiService {
+    with AuthApiService, ChapitreApiService, Topbarapiservice {
   bool isLoading = false;
-  String? langue;
-  int? cauris;
+  late String langue ='';
+  late int recompense =0;
   late List<ChapitreOutputModel> listeChapitreCours = [];
   @override
   void initState() {
@@ -28,31 +30,37 @@ class _TopbarComponent extends State<TopbarComponent>
     onInit();
   }
 
-  onInit() async {
-    setState(() {
-      isLoading = true;
-    });
+onInit() async {
+  setState(() {
+    isLoading = true;
+  });
 
-    try {
-      var infos = await getInfos({
-        "langueId": LocalStorage.getLangueId().toString(),
-        "apprenantId": LocalStorage.getUserId().toString()
-      });
+  try {
+
+    Topbaroutputmodel? topBarInfo = await getTopBar();
+
+    if (topBarInfo != null) {
+      // Utilise directement le topBarInfo
+      Topbaroutputmodel info = topBarInfo;
+
       var value = await listechapitre();
+
       setState(() {
         listeChapitreCours = value;
-        langue = infos.langue;
-        cauris = infos.recompense;
+        langue = info.langue;
+        recompense = info.recompense;
       });
-      // print(listeChapitreCours.length + 1);
-    } catch (error) {
-      print("error: $error");
-    } finally {
-      setState(() {
-        isLoading = false;
-      });
+    } else {
+      print("Aucune information de barre supérieure n'a été récupérée.");
     }
+  } catch (error) {
+    print("error: $error");
+  } finally {
+    setState(() {
+      isLoading = false;
+    });
   }
+}//
 
   @override
   Widget build(BuildContext context) {
@@ -66,7 +74,7 @@ class _TopbarComponent extends State<TopbarComponent>
       child: Row(
         children: [
           Text(
-            langue ?? "langue",
+            langue,
             textAlign: TextAlign.center,
             style: TextStyle(
                 fontFamily: 'MontserratA',
@@ -95,7 +103,7 @@ class _TopbarComponent extends State<TopbarComponent>
             crossAxisAlignment: CrossAxisAlignment.center,
             children: [
               Text(
-                '150',
+                recompense.toString(),
                 textAlign: TextAlign.center,
                 style: TextStyle(
                     fontFamily: 'MontserratA',

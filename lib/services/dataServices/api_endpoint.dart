@@ -40,6 +40,11 @@ class ApiEndpoint {
   static const String evaluation =
       "$mainDomain/api/cours/getcours/5/1/evaluation";
 
+  //topbar component
+
+  static const String topbar =
+      "$mainDomain/auth/mobile/getLangueAndRecompenseForUser/";
+
   //profil
 
   static const String profil =

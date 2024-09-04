@@ -1,4 +1,6 @@
+import 'package:app/models/editerp_output_model.dart';
 import 'package:app/models/profil_output_model.dart';
+import 'package:app/services/dataServices/Editerp_api_service.dart';
 import 'package:app/services/dataServices/local_storage.dart';
 import 'package:app/services/dataServices/profil_api_service.dart';
 import 'package:app/services/ui/apiLoder.dart';
@@ -13,7 +15,8 @@ class ProfileView extends StatefulWidget {
   _ProfileView createState() => _ProfileView();
 }
 
-class _ProfileView extends State<ProfileView> with ProfilApiService {
+class _ProfileView extends State<ProfileView>
+    with ProfilApiService, EditerpApiService {
   ProfilOutputModel? profils;
   String? profilId;
   bool isLoading = true;
@@ -38,10 +41,11 @@ class _ProfileView extends State<ProfileView> with ProfilApiService {
     }
   }
 
-  void _showEditDialog(
-      {required String title,
-      required String currentValue,
-      required Function(String) onConfirm}) {
+  void _showEditDialog({
+    required String title,
+    required String currentValue,
+    required String field,
+  }) {
     showDialog(
       context: context,
       builder: (BuildContext context) {
@@ -60,15 +64,19 @@ class _ProfileView extends State<ProfileView> with ProfilApiService {
           ),
           actions: <Widget>[
             TextButton(
-              child: Text("Annuler", style: GoogleFonts.basic(fontSize: 14, fontWeight: FontWeight.normal),),
+              child: Text("Annuler",
+                  style: GoogleFonts.basic(
+                      fontSize: 14, fontWeight: FontWeight.normal)),
               onPressed: () {
                 Navigator.of(context).pop();
               },
             ),
             TextButton(
-              child: Text("Confirmer", style: GoogleFonts.basic(fontSize: 14, fontWeight: FontWeight.normal),),
+              child: Text("Confirmer",
+                  style: GoogleFonts.basic(
+                      fontSize: 14, fontWeight: FontWeight.normal)),
               onPressed: () {
-                onConfirm(inputValue);
+                _updateUserProfile(field, inputValue);
                 Navigator.of(context).pop();
               },
             ),
@@ -77,30 +85,39 @@ class _ProfileView extends State<ProfileView> with ProfilApiService {
       },
     );
   }
-  /*void _updateUserProfile(String field, String newValue) async {
-  try {
-    // Appel à l'API pour mettre à jour la donnée dans la base de données
-    bool success = await updateProfileData(field, newValue);
 
-    if (success) {
-      // Mise à jour locale des données si l'appel API a réussi
-      setState(() {
-        if (field == 'email') {
-          profils?.email = newValue;
-        } else if (field == 'telephone') {
-          profils?.telephone = newValue;
-        } else if (field == 'pseudo') {
-          profils?.pseudo = newValue;
-        }
-      });
-    } else {
-      // Gérer l'échec de l'API
-      print('Échec de la mise à jour du profil');
+  void _updateUserProfile(String field, String newValue) async {
+    try {
+      EditerpOutputModel dataToSend = EditerpOutputModel();
+
+      if (field == 'email') {
+        dataToSend.email = newValue;
+      } else if (field == 'telephone') {
+        dataToSend.telephone = int.tryParse(newValue);
+      } else if (field == 'pseudo') {
+        dataToSend.pseudo = newValue;
+      }
+
+      EditerpOutputModel? response = await editerP(dataToSend);
+
+      if (response != null) {
+        setState(() {
+          if (field == 'email') {
+            profils?.email = response.email;
+          } else if (field == 'telephone') {
+            profils?.telephone = response.telephone?.toString();
+          } else if (field == 'pseudo') {
+            profils?.pseudo = response.pseudo;
+          }
+        });
+        print('Mise à jour du profil réussie');
+      } else {
+        print('Échec de la mise à jour du profil');
+      }
+    } catch (e) {
+      print('Erreur lors de la mise à jour du profil : $e');
     }
-  } catch (e) {
-    print('Erreur lors de la mise à jour du profil : $e');
   }
-}*/
 
   @override
   Widget build(BuildContext context) {
@@ -227,10 +244,7 @@ class _ProfileView extends State<ProfileView> with ProfilApiService {
                                       title: 'Saisir votre mail',
                                       currentValue: profils?.email ??
                                           'mail non disponible',
-                                      onConfirm: (newValue) {
-                                        // Logic to update email
-                                        print('Nouveau mail : $newValue');
-                                      },
+                                      field: 'email',
                                     );
                                   },
                                   child: Container(
@@ -257,10 +271,7 @@ class _ProfileView extends State<ProfileView> with ProfilApiService {
                                       title: 'Saisir votre numéro de téléphone',
                                       currentValue: profils?.telephone ??
                                           'Numéro non disponible',
-                                      onConfirm: (newValue) {
-                                        // Logic to update phone number
-                                        print('Nouveau numéro : $newValue');
-                                      },
+                                      field: 'telephone',
                                     );
                                   },
                                   child: Container(
@@ -288,10 +299,7 @@ class _ProfileView extends State<ProfileView> with ProfilApiService {
                                       title: 'Saisir votre pseudo',
                                       currentValue: profils?.pseudo ??
                                           'pseudo non disponible',
-                                      onConfirm: (newValue) {
-                                        // Logic to update pseudo
-                                        print('Nouveau pseudo : $newValue');
-                                      },
+                                      field: 'pseudo',
                                     );
                                   },
                                   child: Container(
