@@ -86,7 +86,87 @@ class _ProfileView extends State<ProfileView>
     );
   }
 
-  void _updateUserProfile(String field, String newValue) async {
+  void _showEditDialogAll({
+    required String title,
+    required String email,
+    required String telephone,
+    required String pseudo,
+  }) {
+    showDialog(
+      context: context,
+      builder: (BuildContext context) {
+        String inputEmail = email;
+        String inputTelephone = telephone;
+        String inputPseudo = pseudo;
+        return AlertDialog(
+          title: Text(
+            title,
+            style:
+                GoogleFonts.basic(fontSize: 14, fontWeight: FontWeight.normal),
+          ),
+          content: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              // Champ pour email
+              TextField(
+                onChanged: (value) {
+                  inputEmail = value;
+                },
+                decoration: InputDecoration(
+                  labelText: 'Email',
+                  hintText: email,
+                ),
+              ),
+              SizedBox(height: 10),
+              // Champ pour téléphone
+              TextField(
+                onChanged: (value) {
+                  inputTelephone = value;
+                },
+                decoration: InputDecoration(
+                  labelText: 'Téléphone',
+                  hintText: telephone,
+                ),
+              ),
+              SizedBox(height: 10),
+              // Champ pour pseudo
+              TextField(
+                onChanged: (value) {
+                  inputPseudo = value;
+                },
+                decoration: InputDecoration(
+                  labelText: 'Pseudo',
+                  hintText: pseudo,
+                ),
+              ),
+            ],
+          ),
+          actions: <Widget>[
+            TextButton(
+              child: Text("Annuler",
+                  style: GoogleFonts.basic(
+                      fontSize: 14, fontWeight: FontWeight.normal)),
+              onPressed: () {
+                Navigator.of(context).pop();
+              },
+            ),
+            TextButton(
+              child: Text("Confirmer",
+                  style: GoogleFonts.basic(
+                      fontSize: 14, fontWeight: FontWeight.normal)),
+              onPressed: () {
+                // Mettre à jour le profil avec les nouvelles données
+                _updateUserProfile(inputEmail, inputTelephone, inputPseudo);
+                Navigator.of(context).pop();
+              },
+            ),
+          ],
+        );
+      },
+    );
+  }
+
+  void _updateUserProfile(String field, String newValue, [ String ? inputPseudo]) async {
     try {
       EditerpOutputModel dataToSend = EditerpOutputModel();
 
@@ -141,7 +221,7 @@ class _ProfileView extends State<ProfileView>
                         MaterialPageRoute(builder: (context) => Homeview()));
                   },
                   icon: const Icon(Icons.arrow_back_ios),
-                  iconSize: 45,
+                  iconSize: 35,
                 ),
               ),
               const SizedBox(
@@ -159,17 +239,33 @@ class _ProfileView extends State<ProfileView>
                         Positioned(
                           left: 60,
                           top: 66,
-                          child: Container(
-                            decoration: BoxDecoration(
-                              shape: BoxShape.circle,
-                              border: Border.all(
-                                color: UtilsColors.black,
-                                width: 2.0,
+                          child: GestureDetector(
+                            onTap: () {
+                              _showEditDialogAll(
+                                title: 'Modifier vos données',
+                                email:profils?.email ??
+                                          'mail non disponible',
+                                telephone: profils?.telephone ?? 'Telephone non disponible',
+                                pseudo: profils?.pseudo ??
+                                          'pseudo non disponible',
+                              );
+                            },
+                            child: Container(
+                              decoration: BoxDecoration(
+                                shape: BoxShape.circle,
+                                border: Border.all(
+                                  color: UtilsColors.black,
+                                  width: 2.0,
+                                ),
                               ),
-                            ),
-                            child: CircleAvatar(
-                              backgroundColor: UtilsColors.white,
-                              radius: 15,
+                              child: CircleAvatar(
+                                backgroundColor: UtilsColors.white,
+                                radius: 15,
+                                child: Icon(
+                                  Icons.edit,
+                                  color: UtilsColors.black40,
+                                ),
+                              ),
                             ),
                           ),
                         ),
