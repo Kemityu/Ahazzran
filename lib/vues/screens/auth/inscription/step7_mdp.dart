@@ -203,7 +203,7 @@ class _Step7_MDP extends State<Step7_MDP> with AuthApiService {
                     ),
                     onPressed: () {
                       if (_controller1.text == _controller2.text &&
-                          _controller3.text != '') {
+                          _controller3.text != '' && _controller2.text != '' && _controller2.text != '') {
                         var email;
                         var langueId;
                         var niveauId;
