@@ -13,7 +13,7 @@ import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 class Step1_ChoisirConte extends StatefulWidget {
-  final void Function(String a, String b, String c, bool d) nextStep;
+  final void Function(String a, String b, String c, bool d, String e) nextStep;
   Step1_ChoisirConte({super.key, required this.nextStep});
 
   _Step1_ChoisirConte createState() => _Step1_ChoisirConte();
@@ -23,6 +23,7 @@ class _Step1_ChoisirConte extends State<Step1_ChoisirConte>
     with ConteApiService {
   List<ContesOutputModel> contes = [];
   int? selectedContainerIndex;
+  bool isLoading = true;
 
   @override
   void initState() {
@@ -34,6 +35,7 @@ class _Step1_ChoisirConte extends State<Step1_ChoisirConte>
     List<ContesOutputModel> fetchedContes = await listeconte();
     setState(() {
       contes = fetchedContes;
+      isLoading = false;
     });
   }
 
@@ -51,40 +53,50 @@ class _Step1_ChoisirConte extends State<Step1_ChoisirConte>
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-        padding: EdgeInsets.all(15),
-        width: MediaQuery.of(context).size.width,
-        height: 10,
-        //color: UtilsColors.red,
-        child: Column(
-          children: [
-            ContesWidget(), // Ajout du nouveau widget ici
-            SizedBox(height: 25),
-            Expanded(
-                child: Container(
-                    margin: EdgeInsets.symmetric(horizontal: 20),
-                    child: GridView.builder(
-                        gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-                            crossAxisCount: 2,
-                            //crossAxisSpacing: 10,
-                            mainAxisSpacing: 10,
-                            mainAxisExtent: 210),
-                        itemCount: contes.length,
-                        itemBuilder: (context, index) {
-                          return GestureDetector(
-                              onTap: () {
-                                widget.nextStep(
-                                    contes[index].nom,
-                                    contes[index].contenuConte,
-                                    contes[index].audioConte,
-                                    contes[index].active);
-                              },
-                              child: Conte(
-                                  titre: contes[index].nom,
-                                  like: contes[index].active));
-                        })))
-          ],
-        ));
+    return isLoading
+        ? Center(
+            child: ApiLoaderUI(
+              text: "Chargement des contes...",
+            ),
+          )
+        : Container(
+            padding: EdgeInsets.all(15),
+            width: MediaQuery.of(context).size.width,
+            height: 10,
+            //color: UtilsColors.red,
+            child: Column(
+              children: [
+                ContesWidget(), // Ajout du nouveau widget ici
+                SizedBox(height: 25),
+                Expanded(
+                    child: Container(
+                        margin: EdgeInsets.symmetric(horizontal: 20),
+                        child: GridView.builder(
+                            gridDelegate:
+                                SliverGridDelegateWithFixedCrossAxisCount(
+                                    crossAxisCount: 2,
+                                    //crossAxisSpacing: 10,
+                                    mainAxisSpacing: 10,
+                                    mainAxisExtent: 210),
+                            itemCount: contes.length,
+                            itemBuilder: (context, index) {
+                              return GestureDetector(
+                                  onTap: () {
+                                    widget.nextStep(
+                                        contes[index].nom,
+                                        contes[index].contenuConte,
+                                        contes[index].audioConte,
+                                        contes[index].active,
+                                        contes[index].image);
+                                  },
+                                  child: Conte(
+                                    titre: contes[index].nom,
+                                    like: contes[index].active,
+                                    image: contes[index].image,
+                                  ));
+                            })))
+              ],
+            ));
   }
 }
 

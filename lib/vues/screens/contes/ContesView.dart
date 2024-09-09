@@ -20,6 +20,7 @@ class _ContesView extends State<ContesView> with ConteApiService {
   String nom = "";
   String contenu = "";
   String audio = "";
+  String image = "";
   bool like = true;
 
   @override
@@ -38,8 +39,10 @@ class _ContesView extends State<ContesView> with ConteApiService {
         nom = "Nom du Conte";
         contenu = "Contenu du Conte";
         audio = "Audio du Conte";
+        image = "Image du Conte"; 
         like = true;
-        isLoading = false; // Mettez isLoading à false une fois les données chargées
+        isLoading =
+            false; // Mettez isLoading à false une fois les données chargées
       });
     } catch (e) {
       print('Erreur lors du chargement des données : $e');
@@ -47,7 +50,7 @@ class _ContesView extends State<ContesView> with ConteApiService {
     }
   }
 
-  void _toggleWidget(String a, String b, String c, bool d) {
+  void _toggleWidget(String a, String b, String c, bool d, String e) {
     setState(() {
       if (currentIndexWidget == 0) {
         currentIndexWidget++;
@@ -55,6 +58,7 @@ class _ContesView extends State<ContesView> with ConteApiService {
         contenu = b;
         audio = c;
         like = d;
+        image = e;
         isLoading = false;
       } else {
         currentIndexWidget--;
@@ -72,6 +76,7 @@ class _ContesView extends State<ContesView> with ConteApiService {
         contenu: contenu,
         audio: audio,
         like: like,
+        image: image,
       ),
     ];
     return isLoading

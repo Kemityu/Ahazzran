@@ -3,11 +3,12 @@ import 'package:flutter/material.dart';
 import 'package:flutter_tts/flutter_tts.dart';
 
 class Step2_LireConte extends StatefulWidget {
-  final Function(String, String, String, bool) comeBackStep;
+  final Function(String, String, String, bool, String) comeBackStep;
   final String nom;
   final String contenu;
   final String audio;
   final bool like;
+  final String image;
 
   Step2_LireConte({
     super.key,
@@ -15,7 +16,7 @@ class Step2_LireConte extends StatefulWidget {
     required this.nom,
     required this.contenu,
     required this.audio,
-    required this.like,
+    required this.like,  required this.image,
   });
 
   @override
@@ -27,13 +28,12 @@ class _Step2_LireConte extends State<Step2_LireConte> {
   final FlutterTts _flutterTts = FlutterTts();
   bool _isSpeaking = false;
   bool _isBegin = false;
-    String _textToSpeak = "";
-
+  String _textToSpeak = "";
 
   @override
   void initState() {
     super.initState();
-    _flutterTts.setLanguage("en-FR");
+    _flutterTts.setLanguage("fr-FR");
     _flutterTts.setSpeechRate(0.5);
     _flutterTts.setStartHandler(() {
       setState(() {
@@ -78,32 +78,31 @@ class _Step2_LireConte extends State<Step2_LireConte> {
     return Container(
       padding: EdgeInsets.all(15),
       width: MediaQuery.of(context).size.width,
-      height: MediaQuery.of(context).size.height - 100, // Ajustez selon vos besoins
+      height:
+          MediaQuery.of(context).size.height - 100, // Ajustez selon vos besoins
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           SizedBox(height: 20),
-          
           Row(
             children: [
               Container(
-            width: 300,
-            child: Text(
-                widget.nom,
-                textAlign: TextAlign.left,
-                style: TextStyle(
-                  fontFamily: 'MontserratA',
-                  fontWeight: FontWeight.w700,
-                  color: UtilsColors.black,
-                  fontSize: 24,
+                width: 300,
+                child: Text(
+                  widget.nom,
+                  textAlign: TextAlign.left,
+                  style: TextStyle(
+                    fontFamily: 'MontserratA',
+                    fontWeight: FontWeight.w700,
+                    color: UtilsColors.black,
+                    fontSize: 24,
+                  ),
                 ),
               ),
-          ),
-              
               Expanded(child: SizedBox()),
               Image.asset(
                 'assets/imgs/case1.png',
-                width: 80,
+                width: 62,
               ),
             ],
           ),
@@ -158,7 +157,7 @@ class _Step2_LireConte extends State<Step2_LireConte> {
             child: Row(
               children: [
                 IconButton(
-                  onPressed: () => widget.comeBackStep('', '', '', true),
+                  onPressed: () => widget.comeBackStep('', '', '', true, ''),
                   icon: Align(
                     alignment: Alignment.centerLeft,
                     child: Icon(
@@ -169,33 +168,23 @@ class _Step2_LireConte extends State<Step2_LireConte> {
                   ),
                 ),
                 Expanded(child: SizedBox()),
-                IconButton(
-                  onPressed: () {},
-                  icon: Align(
-                    alignment: Alignment.center,
-                    child: Icon(
-                      Icons.play_arrow_rounded,
-                      color: UtilsColors.myBlueS,
-                      size: 50,
-                    ),
-                  ),
-                ),
+               
                 Expanded(child: SizedBox()),
                 IconButton(
                   onPressed: () {
-                    if(!_isBegin && !_isSpeaking){
+                    if (!_isBegin && !_isSpeaking) {
                       setState(() {
                         _isSpeaking = true;
                         _isBegin = true;
                       });
                       _speak(widget.contenu);
-                    } else if (_isBegin && _isSpeaking){
+                    } else if (_isBegin && _isSpeaking) {
                       setState(() {
                         _isSpeaking = false;
                         _isBegin = true;
                       });
                       _pause();
-                    } else if (_isBegin && !_isSpeaking){
+                    } else if (_isBegin && !_isSpeaking) {
                       setState(() {
                         _isSpeaking = true;
                         _isBegin = true;
@@ -206,9 +195,11 @@ class _Step2_LireConte extends State<Step2_LireConte> {
                   icon: Align(
                     alignment: Alignment.centerRight,
                     child: Icon(
-                      widget.like ? Icons.favorite : Icons.favorite_border,
+                      widget.like
+                          ? Icons.play_arrow_outlined
+                          : Icons.play_arrow,
                       color: UtilsColors.myBlueS,
-                      size: 40,
+                      size: 50,
                     ),
                   ),
                 ),

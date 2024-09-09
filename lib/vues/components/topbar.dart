@@ -21,8 +21,8 @@ class TopbarComponent extends StatefulWidget {
 class _TopbarComponent extends State<TopbarComponent>
     with AuthApiService, ChapitreApiService, Topbarapiservice {
   bool isLoading = false;
-  late String langue ='';
-  late int recompense =0;
+  late String langue = '';
+  late int recompense = 0;
   late List<ChapitreOutputModel> listeChapitreCours = [];
   @override
   void initState() {
@@ -30,43 +30,42 @@ class _TopbarComponent extends State<TopbarComponent>
     onInit();
   }
 
-onInit() async {
-  setState(() {
-    isLoading = true;
-  });
-
-  try {
-
-    Topbaroutputmodel? topBarInfo = await getTopBar();
-
-    if (topBarInfo != null) {
-      // Utilise directement le topBarInfo
-      Topbaroutputmodel info = topBarInfo;
-
-      var value = await listechapitre();
-
-      setState(() {
-        listeChapitreCours = value;
-        langue = info.langue;
-        recompense = info.recompense;
-      });
-    } else {
-      print("Aucune information de barre supérieure n'a été récupérée.");
-    }
-  } catch (error) {
-    print("error: $error");
-  } finally {
+  onInit() async {
     setState(() {
-      isLoading = false;
+      isLoading = true;
     });
-  }
-}//
+
+    try {
+      Topbaroutputmodel? topBarInfo = await getTopBar();
+
+      if (topBarInfo != null) {
+        // Utilise directement le topBarInfo
+        Topbaroutputmodel info = topBarInfo;
+
+        var value = await listechapitre();
+
+        setState(() {
+          listeChapitreCours = value;
+          langue = info.langue;
+          recompense = info.recompense;
+        });
+      } else {
+        print("Aucune information de barre supérieure n'a été récupérée.");
+      }
+    } catch (error) {
+      print("error: $error");
+    } finally {
+      setState(() {
+        isLoading = false;
+      });
+    }
+  } //
 
   @override
   Widget build(BuildContext context) {
     return Container(
       padding: EdgeInsets.symmetric(horizontal: 15),
-      decoration: BoxDecoration(color: UtilsColors.myBlue, boxShadow: [
+      decoration: BoxDecoration(color: UtilsColors.green, boxShadow: [
         BoxShadow(color: UtilsColors.black, blurRadius: 5, offset: Offset(0, 3))
       ]),
       width: MediaQuery.of(context).size.width,
@@ -84,22 +83,6 @@ onInit() async {
           ),
           Expanded(child: SizedBox()),
           Row(
-            children: [
-              Text(
-                '5',
-                textAlign: TextAlign.center,
-                style: TextStyle(
-                    fontFamily: 'MontserratA',
-                    fontWeight: FontWeight.w500,
-                    color: UtilsColors.white,
-                    fontSize: 20),
-              ),
-              SizedBox(width: 5),
-              Icon(Icons.favorite, color: Colors.white),
-            ],
-          ),
-          SizedBox(width: 20),
-          Row(
             crossAxisAlignment: CrossAxisAlignment.center,
             children: [
               Text(
@@ -111,8 +94,13 @@ onInit() async {
                     color: UtilsColors.white,
                     fontSize: 20),
               ),
-              Icon(Icons.whatshot, color: Colors.white),
-              SizedBox(width: 5),
+              SizedBox(width: 2),
+              Image.asset(
+                "assets/imgs/cauri.png",
+                height: 30,
+                width: 30,
+              ),
+              const SizedBox(width: 5),
             ],
           )
         ],

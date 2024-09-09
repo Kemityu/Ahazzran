@@ -51,16 +51,34 @@ class _ProfileView extends State<ProfileView>
       builder: (BuildContext context) {
         String inputValue = currentValue;
         return AlertDialog(
+          shape:
+              RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
           title: Text(
             title,
             style:
                 GoogleFonts.basic(fontSize: 14, fontWeight: FontWeight.normal),
           ),
-          content: TextField(
-            onChanged: (value) {
-              inputValue = value;
-            },
-            decoration: InputDecoration(hintText: currentValue),
+          content: Container(
+            width: 100,
+            height: 110,
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Container(
+                  width: double.infinity,
+                  height: 3,
+                  color: UtilsColors.backgroundColor,
+                ),
+                SizedBox(height: 20),
+                TextField(
+                  onChanged: (value) {
+                    inputValue = value;
+                  },
+                  decoration: InputDecoration(hintText: currentValue),
+                ),
+              ],
+            ),
           ),
           actions: <Widget>[
             TextButton(
@@ -166,7 +184,8 @@ class _ProfileView extends State<ProfileView>
     );
   }
 
-  void _updateUserProfile(String field, String newValue, [ String ? inputPseudo]) async {
+  void _updateUserProfile(String field, String newValue,
+      [String? inputPseudo]) async {
     try {
       EditerpOutputModel dataToSend = EditerpOutputModel();
 
@@ -232,30 +251,41 @@ class _ProfileView extends State<ProfileView>
                   children: [
                     Stack(
                       children: [
-                        CircleAvatar(
-                          backgroundColor: UtilsColors.black,
-                          radius: 50,
+                        Container(
+                          width: 100, // Largeur de l'image
+                          height: 100, // Hauteur de l'image
+                          decoration: BoxDecoration(
+                            color: UtilsColors.white,
+                           shape: BoxShape.circle,
+                           border: Border.all(
+                                  color: UtilsColors.myBlue,
+                                  width: 1.0,
+                                ),
+                           image: DecorationImage(image: AssetImage("assets/imgs/logo.png"))
+                          ),
                         ),
                         Positioned(
-                          left: 60,
-                          top: 66,
+                          left: 70,
+                          top: 70,
                           child: GestureDetector(
                             onTap: () {
                               _showEditDialogAll(
                                 title: 'Modifier vos données',
-                                email:profils?.email ??
-                                          'mail non disponible',
-                                telephone: profils?.telephone ?? 'Telephone non disponible',
-                                pseudo: profils?.pseudo ??
-                                          'pseudo non disponible',
+                                email: profils?.email ?? 'mail non disponible',
+                                telephone: profils?.telephone ??
+                                    'Telephone non disponible',
+                                pseudo:
+                                    profils?.pseudo ?? 'pseudo non disponible',
                               );
                             },
                             child: Container(
+                              height: 30,
+                              width: 30,
                               decoration: BoxDecoration(
                                 shape: BoxShape.circle,
                                 border: Border.all(
                                   color: UtilsColors.black,
-                                  width: 2.0,
+                                  width: 1.0,
                                 ),
                               ),
                               child: CircleAvatar(
@@ -337,7 +367,7 @@ class _ProfileView extends State<ProfileView>
                                 GestureDetector(
                                   onTap: () {
                                     _showEditDialog(
-                                      title: 'Saisir votre mail',
+                                      title: 'E-mail',
                                       currentValue: profils?.email ??
                                           'mail non disponible',
                                       field: 'email',
@@ -364,7 +394,7 @@ class _ProfileView extends State<ProfileView>
                                 GestureDetector(
                                   onTap: () {
                                     _showEditDialog(
-                                      title: 'Saisir votre numéro de téléphone',
+                                      title: 'Téléphone',
                                       currentValue: profils?.telephone ??
                                           'Numéro non disponible',
                                       field: 'telephone',
@@ -392,7 +422,7 @@ class _ProfileView extends State<ProfileView>
                                 GestureDetector(
                                   onTap: () {
                                     _showEditDialog(
-                                      title: 'Saisir votre pseudo',
+                                      title: 'PSeudo',
                                       currentValue: profils?.pseudo ??
                                           'pseudo non disponible',
                                       field: 'pseudo',
