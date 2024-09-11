@@ -157,9 +157,10 @@ class _ClassementView extends State<ClassementView>
                                   padding: const EdgeInsets.symmetric(
                                       vertical: 5, horizontal: 12),
                                   decoration: BoxDecoration(
+                                    color: index+1 ==learnerRank ? UtilsColors.myOrange : Colors.transparent ,
                                     border: Border.all(
-                                      color: UtilsColors.myBlueS,
-                                      width: 2.0,
+                                      color: index+1 ==learnerRank ? UtilsColors.myOrange : UtilsColors.myBlueS,
+                                      width: index+1 ==learnerRank ? 4.0 : 2.0,
                                     ),
                                     borderRadius: BorderRadius.circular(10),
                                   ),
@@ -175,7 +176,7 @@ class _ClassementView extends State<ClassementView>
                                           style: TextStyle(
                                             fontFamily: 'Montserrat',
                                             fontWeight: FontWeight.w500,
-                                            color: UtilsColors.black,
+                                            color: index+1 ==learnerRank ? UtilsColors.white :UtilsColors.black,
                                             fontSize: 17,
                                           ),
                                         ),
@@ -189,7 +190,7 @@ class _ClassementView extends State<ClassementView>
                                           style: TextStyle(
                                             fontFamily: 'Montserrat',
                                             fontWeight: FontWeight.w500,
-                                            color: UtilsColors.black,
+                                            color:index+1 ==learnerRank ? UtilsColors.white : UtilsColors.black,
                                             fontSize: 17,
                                           ),
                                         ),
@@ -203,7 +204,7 @@ class _ClassementView extends State<ClassementView>
                                           style: TextStyle(
                                             fontFamily: 'Montserrat',
                                             fontWeight: FontWeight.w500,
-                                            color: UtilsColors.black,
+                                            color: index+1 ==learnerRank ? UtilsColors.white :UtilsColors.black,
                                             fontSize: 17,
                                           ),
                                         ),
