@@ -1,6 +1,9 @@
 import 'dart:convert';
 import 'dart:ui';
 
+import 'package:app/models/cours_output_model.dart';
+
+
 List<EvaluationOutputModel> evaluationOutputModelFromMap(String str) =>
     List<EvaluationOutputModel>.from(
         json.decode(str).map((x) => EvaluationOutputModel.fromMap(x)));
@@ -35,10 +38,10 @@ class Evaluation {
   String? correctAudio;
   List<Mot>? propositionFr;
   List<Mot>? motLangues;
-  List<Picture>? picture;
+  List<Pictures>? picture;
   String? motFrancais;
   List<Mot>? propositionLang;
-  List<Audio>? audios;
+  List<Audios>? audios;
   String? audio;
   String? enonce;
 
@@ -84,15 +87,15 @@ class Evaluation {
             : List<Mot>.from(json["motLangues"]!.map((x) => Mot.fromMap(x))),
         picture: json["pictures"] == null
             ? []
-            : List<Picture>.from(
-                json["pictures"]!.map((x) => Picture.fromMap(x))),
+            : List<Pictures>.from(
+                json["pictures"]!.map((x) => Pictures.fromMap(x))),
         propositionLang: json["propositionLang"] == null
             ? []
             : List<Mot>.from(
                 json["propositionLang"]!.map((x) => Mot.fromMap(x))),
         audios: json["audios"] == null
             ? []
-            : List<Audio>.from(json["audios"]!.map((x) => Audio.fromMap(x))),
+            : List<Audios>.from(json["audios"]!.map((x) => Audios.fromMap(x))),
       );
 
   Map<String, dynamic> toMap() => {
@@ -124,53 +127,53 @@ class Evaluation {
       };
 }
 
-class Audio {
-  String audio;
-  int id;
+// class Audio {
+//   String audio;
+//   int id;
 
-  Audio({
-    required this.audio,
-    required this.id,
-  });
+//   Audio({
+//     required this.audio,
+//     required this.id,
+//   });
 
-  factory Audio.fromJson(String str) => Audio.fromMap(json.decode(str));
+//   factory Audio.fromJson(String str) => Audio.fromMap(json.decode(str));
 
-  String toJson() => json.encode(toMap());
+//   String toJson() => json.encode(toMap());
 
-  factory Audio.fromMap(Map<String, dynamic> json) => Audio(
-        audio: json["audio"],
-        id: json["id"],
-      );
+//   factory Audio.fromMap(Map<String, dynamic> json) => Audio(
+//         audio: json["audio"],
+//         id: json["id"],
+//       );
 
-  Map<String, dynamic> toMap() => {
-        "audio": audio,
-        "id": id,
-      };
-}
+//   Map<String, dynamic> toMap() => {
+//         "audio": audio,
+//         "id": id,
+//       };
+// }
 
-class Picture {
-  String picture;
-  int id;
+// class Picture {
+//   String picture;
+//   int id;
 
-  Picture({
-    required this.picture,
-    required this.id,
-  });
+//   Picture({
+//     required this.picture,
+//     required this.id,
+//   });
 
-  factory Picture.fromJson(String str) => Picture.fromMap(json.decode(str));
+//   factory Picture.fromJson(String str) => Picture.fromMap(json.decode(str));
 
-  String toJson() => json.encode(toMap());
+//   String toJson() => json.encode(toMap());
 
-  factory Picture.fromMap(Map<String, dynamic> json) => Picture(
-        picture: json["picture"],
-        id: json["id"],
-      );
+//   factory Picture.fromMap(Map<String, dynamic> json) => Picture(
+//         picture: json["picture"],
+//         id: json["id"],
+//       );
 
-  Map<String, dynamic> toMap() => {
-        "picture": picture,
-        "id": id,
-      };
-}
+//   Map<String, dynamic> toMap() => {
+//         "picture": picture,
+//         "id": id,
+//       };
+// }
 
 class Mot {
   String mot;

@@ -186,7 +186,7 @@ class _ResponseAfterCheckAnswerState extends State<ResponseAfterCheckAnswer> {
                     ])))
         : Positioned(
             width: screenWidth,
-            height: 120,
+            height: MediaQuery.of(context).size.height * 0.16,
             bottom: 0,
             child: Container(
                 decoration: BoxDecoration(
@@ -259,6 +259,7 @@ class _ResponseAfterCheckAnswerState extends State<ResponseAfterCheckAnswer> {
                           ),
                         ),
                         onPressed: () {
+                          
                           Provider.of<Notifier>(context, listen: false)
                               .setAnswer(false);
 

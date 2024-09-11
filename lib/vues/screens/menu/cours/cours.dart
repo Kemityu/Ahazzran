@@ -2,8 +2,8 @@ import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 
+import 'package:app/models/cours_output_model.dart';
 import 'package:app/vues/screens/auth/inscription/step4_niveau.dart';
-import 'package:app/vues/screens/menu/allChapiter.dart';
 import 'package:app/vues/screens/menu/cours/response.dart';
 import 'package:modal_bottom_sheet/modal_bottom_sheet.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -21,7 +21,6 @@ import '../../../components/screens/templates/template5.dart';
 import '../../../utils/color.dart';
 import 'package:flutter/material.dart';
 import 'package:percent_indicator/linear_percent_indicator.dart';
-import 'package:permission_handler/permission_handler.dart';
 import 'package:provider/provider.dart';
 
 class Cours extends StatefulWidget {
@@ -32,9 +31,10 @@ class Cours extends StatefulWidget {
 }
 
 class _Cours extends State<Cours> with EvaluationApiService, NiveauApiService {
-  List<EvaluationOutputModel>? evaluations;
+  List<CoursOutputModel>? cours;
   late NiveauOutputModel niveau;
-  Evaluation? currentEvaluation;
+  Coursss? currentEvaluation;
+
   bool isLoading = true;
   int currentEvaluationIndex = 0;
   int etapes = 0;
@@ -72,18 +72,20 @@ class _Cours extends State<Cours> with EvaluationApiService, NiveauApiService {
     setState(() {
       isLoading = true;
     });
-    //await requestPermissions();
-    await getEvaluation(widget.langue).then((res) async {
-      evaluations = res;
-      //print(res);
+
+    await getCours(widget.langue).then((res) async {
+      cours = res; // cours est maintenant une liste de ChapitreOutputModel
+      
       await Future.delayed(const Duration(milliseconds: 500));
-      if (evaluations != null && evaluations!.isNotEmpty) {
+
+      if (cours != null && cours!.isNotEmpty) {
         setState(() {
-          etapes = evaluations!.length;
+          etapes = cours!.length;
           currentEvaluationIndex = 0;
-          currentEvaluation = evaluations![currentEvaluationIndex].response;
+          currentEvaluation = cours![currentEvaluationIndex].response;
         });
-      }
+      }      
+
     }).whenComplete(() {
       setState(() {
         isLoading = false;
@@ -111,7 +113,7 @@ class _Cours extends State<Cours> with EvaluationApiService, NiveauApiService {
     String filePath = Provider.of<Notifier>(context, listen: false).filePath;
     File audioFile = File("");
 
-    if (currentEvaluationIndex + 1 != evaluations!.length) {
+    if (currentEvaluationIndex + 1 != cours!.length) {
       switch (currentEvaluation!.codeTemplate) {
         case "TEMP1":
           if (selectedBoxIndex != 100) {
@@ -126,9 +128,9 @@ class _Cours extends State<Cours> with EvaluationApiService, NiveauApiService {
               }
             };
             setState(() {
-              result = "echec";
+              // result = "echec";
               currentEvaluationIndex++;
-              currentEvaluation = evaluations![currentEvaluationIndex].response;
+              currentEvaluation = cours![currentEvaluationIndex].response;
               dataToSend.add(temp1Data);
             });
           } else {
@@ -151,7 +153,7 @@ class _Cours extends State<Cours> with EvaluationApiService, NiveauApiService {
             print("dictionnaireId: ${currentEvaluation!.dictionnaireId}");
             setState(() {
               currentEvaluationIndex++;
-              currentEvaluation = evaluations![currentEvaluationIndex].response;
+              currentEvaluation = cours![currentEvaluationIndex].response;
               dataToSend.add(temp2Data);
             });
           }
@@ -170,7 +172,7 @@ class _Cours extends State<Cours> with EvaluationApiService, NiveauApiService {
             };
             setState(() {
               currentEvaluationIndex++;
-              currentEvaluation = evaluations![currentEvaluationIndex].response;
+              currentEvaluation = cours![currentEvaluationIndex].response;
               //dataToSend.add(temp3Data);
             });
           }
@@ -188,7 +190,7 @@ class _Cours extends State<Cours> with EvaluationApiService, NiveauApiService {
             };
             setState(() {
               currentEvaluationIndex++;
-              currentEvaluation = evaluations![currentEvaluationIndex].response;
+              currentEvaluation = cours![currentEvaluationIndex].response;
               dataToSend.add(temp4Data);
             });
           } else if (oneIsSelcted == true && allIsSelcted == false) {
@@ -212,7 +214,7 @@ class _Cours extends State<Cours> with EvaluationApiService, NiveauApiService {
             };
             setState(() {
               currentEvaluationIndex++;
-              currentEvaluation = evaluations![currentEvaluationIndex].response;
+              currentEvaluation = cours![currentEvaluationIndex].response;
               dataToSend.add(temp5Data);
             });
           } else if (oneIsSelcted == true && allIsSelcted == false) {
@@ -341,7 +343,7 @@ class _Cours extends State<Cours> with EvaluationApiService, NiveauApiService {
       setState(() {
         isLoading = true;
       });
-      await getNiveauTestEvaluation(jsonEncode(Data), filePath)
+      await getNiveauTestEvaluation(jsonEncode(Data), filePath, "cours")
           .then((res) async {
         final prefs = await SharedPreferences.getInstance();
         niveau = res;
@@ -351,10 +353,16 @@ class _Cours extends State<Cours> with EvaluationApiService, NiveauApiService {
         var des = niveau.nom ?? '';
         Navigator.of(context).pushReplacement(
           MaterialPageRoute(
-              builder: (context) =>
-                  Step4_Niveau(niveau: des, temps: _seconds, points: niveau.points, correctAnswers: niveau.correctAnswers, incorrectAnswers: niveau.incorrectAnswers,)),
+              builder: (context) => Step4_Niveau(
+                    niveau: des,
+                    temps: _seconds,
+                    points: niveau.points,
+                    correctAnswers: niveau.correctAnswers,
+                    incorrectAnswers: niveau.incorrectAnswers,
+                    type: "cours",
+                  )),
         );
-            }).whenComplete(() {
+      }).whenComplete(() {
         setState(() {
           isLoading = false;
         });
@@ -407,7 +415,7 @@ class _Cours extends State<Cours> with EvaluationApiService, NiveauApiService {
                               width: 300,
                               lineHeight: 14.0,
                               percent:
-                                  currentEvaluationIndex / evaluations!.length,
+                                  currentEvaluationIndex / cours!.length,
                               backgroundColor: Colors.grey,
                               progressColor: UtilsColors.green,
                               barRadius: Radius.circular(5),
@@ -457,10 +465,12 @@ class _Cours extends State<Cours> with EvaluationApiService, NiveauApiService {
                                       ),
                                       minimumSize: const Size(250, 50),
                                     ),
-                                    onPressed: (){notifier.setAnswer(true);},
+                                    onPressed: () {
+                                      notifier.setAnswer(true);
+                                    },
                                     child: Text(
                                       (currentEvaluationIndex + 1) !=
-                                              evaluations!.length
+                                              cours!.length
                                           ? 'Continuer'
                                           : 'Terminer',
                                       style: TextStyle(
@@ -485,10 +495,10 @@ class _Cours extends State<Cours> with EvaluationApiService, NiveauApiService {
                         ],
                       ),
                       if (notifier.answer)
-                      ResponseAfterCheckAnswer(
-                          isCorrect: result,
-                          correctAnswer: notifier.correctAnswer,
-                          toContinue: nextStep),
+                        ResponseAfterCheckAnswer(
+                            isCorrect: result,
+                            correctAnswer: notifier.correctAnswer,
+                            toContinue: nextStep),
                     ],
                   ),
                 ));
@@ -496,31 +506,35 @@ class _Cours extends State<Cours> with EvaluationApiService, NiveauApiService {
   }
 
   Widget _buildQuizComponent() {
-    if (currentEvaluation?.codeTemplate == "TEMP1" ||
-        currentEvaluation?.codeTemplate == "TEMP2") {
-      List<Mot> propositions = currentEvaluation!.propositionFr ?? [];
+    if (currentEvaluation!.codeTemplate == "TEMP1" ||
+        currentEvaluation!.codeTemplate == "TEMP2") {
+      List<MotsForCour> propositions =
+          currentEvaluation!.motsFrDtosForCours ?? [];
       if (propositions.isEmpty) {
-        propositions = currentEvaluation!.propositionLang ?? [];
+        propositions = currentEvaluation!.motLanguesForCours ?? [];
       }
+      print(currentEvaluation!.codeTemplate);
       return Template1(
         correctAudio: currentEvaluation!.correctAudio ?? '',
-        propositions: propositions,
-        correctMotLangue: currentEvaluation!.correctMotLangue ??
-            currentEvaluation!.motFrancais ??
-            '',
+        propositions: [],
+        correctMotLangue: currentEvaluation!.correctAudio == "" ?currentEvaluation!.motFrancais! : currentEvaluation!.correctMotLangue!,
+        proposition1: propositions,
       );
-    } else if (currentEvaluation?.codeTemplate == "TEMP3") {
+    } else if (currentEvaluation!.codeTemplate == "TEMP3") {
+
       return Template3(
         enonce: currentEvaluation!.enonce ?? '',
         audio: currentEvaluation!.audio ?? '',
       );
-    } else if (currentEvaluation?.codeTemplate == "TEMP4") {
+    } else if (currentEvaluation!.codeTemplate == "TEMP4") {
+
       return Template4(
         key: secondComponentKey,
         motLangues: currentEvaluation!.motLangues ?? [],
         picture: currentEvaluation!.picture ?? [],
       );
-    } else if (currentEvaluation?.codeTemplate == "TEMP5") {
+    } else if (currentEvaluation!.codeTemplate == "TEMP5") {
+
       return Template5(
         key: tertiaryComponentKey,
         motLangues: currentEvaluation!.motLangues ?? [],

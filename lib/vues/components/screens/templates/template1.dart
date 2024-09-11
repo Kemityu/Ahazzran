@@ -1,3 +1,5 @@
+import 'package:app/models/cours_output_model.dart';
+
 import '../../../../models/evaluation_output_model.dart';
 import '../../../stateManagement/changeNotifier.dart';
 import '../../../utils/color.dart';
@@ -9,11 +11,13 @@ class Template1 extends StatefulWidget {
   List<Mot> propositions;
   String correctAudio;
   String correctMotLangue;
+  List<MotsForCour> proposition1;
 
   Template1({
     required this.correctMotLangue,
     required this.correctAudio,
     required this.propositions,
+    required this.proposition1,
   });
 
   @override
@@ -28,7 +32,7 @@ class _Template1 extends State<Template1> {
     print('Error: $message');
   }
 
-    _playPause(String audio) async {
+  _playPause(String audio) async {
     print('$audio');
     if (_isPlaying) {
       _player.pause();
@@ -50,6 +54,8 @@ class _Template1 extends State<Template1> {
 
   @override
   Widget build(BuildContext context) {
+    print('Correct Mot Langue: ${widget.correctMotLangue}');
+  print('Correct Audio: ${widget.correctAudio}');
     return Expanded(
       child: Container(
         decoration: const BoxDecoration(
@@ -65,7 +71,7 @@ class _Template1 extends State<Template1> {
           const SizedBox(
             height: 30,
           ),
-          
+
           Container(
             decoration: BoxDecoration(
               border: Border.all(color: UtilsColors.myBlue, width: 2),
@@ -80,23 +86,22 @@ class _Template1 extends State<Template1> {
               children: [
                 if (widget.correctAudio != '')
                   IconButton(
-                    style: IconButton.styleFrom(
-                      backgroundColor: UtilsColors.myBlue,
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(7),
+                      style: IconButton.styleFrom(
+                        backgroundColor: UtilsColors.myBlue,
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(7),
+                        ),
                       ),
-                    ),
-                    icon: const Icon(
-                      Icons.volume_up,
-                      color: Colors.white,
-                      size: 23,
-                    ),
-                    onPressed: () => _playPause(widget.correctAudio)
-                  ),
+                      icon: const Icon(
+                        Icons.volume_up,
+                        color: Colors.white,
+                        size: 23,
+                      ),
+                      onPressed: () => _playPause(widget.correctAudio)),
                 const SizedBox(width: 8),
                 Expanded(
                   child: Text(
-                    widget.correctMotLangue,
+                    widget.correctMotLangue ?? "rien",
                     style: TextStyle(
                         fontFamily: 'Montserrat',
                         fontWeight: FontWeight.w500,
@@ -118,19 +123,22 @@ class _Template1 extends State<Template1> {
             width: 120,
             height: 120,
           ),
-          
+
           // Expanded(child: SizedBox()),
           // const SizedBox(height: 0),
           Expanded(
               child: ListView.builder(
-                  itemCount: widget.propositions.length,
+                  itemCount:  widget.propositions.isEmpty? widget.proposition1.length:widget.propositions.length,
                   itemBuilder: (context, index) {
                     return GestureDetector(onTap: () {
                       setState(() {
                         print("index: ${index}");
-                        Provider.of<Notifier>(context, listen: false).actived(index);
-                        print(Provider.of<Notifier>(context, listen: false).selectedBoxIndex);
-                        Provider.of<Notifier>(context, listen: false).selectedBoxIdChange(widget.propositions[index].id);
+                        Provider.of<Notifier>(context, listen: false)
+                            .actived(index);
+                        print(Provider.of<Notifier>(context, listen: false)
+                            .selectedBoxIndex);
+                        Provider.of<Notifier>(context, listen: false)
+                            .selectedBoxIdChange(widget.propositions==[]? widget.proposition1[index].id:widget.propositions[index].id);
                       });
                     }, child:
                         Consumer<Notifier>(builder: (context, notifier, child) {
@@ -154,12 +162,12 @@ class _Template1 extends State<Template1> {
                         alignment: Alignment.center,
                         padding: const EdgeInsets.all(12),
                         child: Text(
-                          widget.propositions[index].mot,
+                         widget.propositions.isEmpty? widget.proposition1[index].mot:widget.propositions[index].mot,
                           style: TextStyle(
                               fontFamily: 'Montserrat',
-                              fontWeight: FontWeight.w500,
+                              fontWeight: FontWeight.w700,
                               color: UtilsColors.white,
-                              fontSize: 18),
+                              fontSize: 16),
                         ),
                       );
                     }));

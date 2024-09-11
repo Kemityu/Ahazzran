@@ -1,5 +1,7 @@
 import 'dart:convert';
 import 'dart:ui';
+import 'package:app/models/cours_output_model.dart';
+
 import '../../../../models/evaluation_output_model.dart';
 import '../../../stateManagement/changeNotifier.dart';
 import '../../../utils/color.dart';
@@ -8,8 +10,8 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
 class Template5 extends StatefulWidget {
-  final List<Mot> motLangues;
-  final List<Audio> audios;
+  final List<dynamic> motLangues;
+  final List<Audios> audios;
 
   const Template5({
     super.key,
@@ -145,7 +147,7 @@ class Template5State extends State<Template5> {
                                             .toString();
                                         setState(() {
                                           motSonSelectedM =
-                                              widget.motLangues[index].id;
+                                              widget.motLangues[index]!.id;
                                         });
                                       });
                                       if (phraseSelected.contains(true) &&
@@ -197,12 +199,12 @@ class Template5State extends State<Template5> {
                                     // margin: EdgeInsets.only(left: 10),
                                     child: Center(
                                       child: Text(
-                                        widget.motLangues[index].mot,
+                                        widget.motLangues[index]!.mot,
                                         style: TextStyle(
                                             fontFamily: 'Montserrat',
-                                            fontWeight: FontWeight.w300,
+                                            fontWeight: FontWeight.w500,
                                             color: UtilsColors.black,
-                                            fontSize: 16),
+                                            fontSize: 14),
                                       ),
                                     ),
                                   ),

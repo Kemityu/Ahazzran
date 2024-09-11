@@ -1,14 +1,15 @@
 import 'dart:convert';
 import 'dart:ui';
 import '../../../../models/evaluation_output_model.dart';
+import '../../../../models/cours_output_model.dart';
 import '../../../stateManagement/changeNotifier.dart';
 import '../../../utils/color.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
 class Template4 extends StatefulWidget {
-  final List<Mot> motLangues;
-  final List<Picture> picture;
+  final List<dynamic> motLangues;
+  final List<Pictures> picture;
   final bool test;
 
   const Template4(
@@ -197,9 +198,9 @@ class Template4State extends State<Template4> {
                                         widget.motLangues[index].mot,
                                         style: TextStyle(
                                             fontFamily: 'Montserrat',
-                                            fontWeight: FontWeight.w300,
+                                            fontWeight: FontWeight.w500,
                                             color: UtilsColors.black,
-                                            fontSize: 16),
+                                            fontSize: 14),
                                       ),
                                     ),
                                   ),

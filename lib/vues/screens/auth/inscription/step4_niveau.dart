@@ -1,3 +1,5 @@
+import 'package:app/vues/screens/home.dart';
+import 'package:app/vues/screens/menu/MenuView.dart';
 import 'package:app/vues/utils/color.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -11,13 +13,15 @@ class Step4_Niveau extends StatefulWidget {
   final int points;
   final int correctAnswers;
   final int incorrectAnswers;
+  final String type;
   const Step4_Niveau(
       {super.key,
       required this.niveau,
       required this.temps,
       required this.points,
       required this.correctAnswers,
-      required this.incorrectAnswers});
+      required this.incorrectAnswers,
+      required this.type});
 
   _Step4_Niveau createState() => _Step4_Niveau();
 }
@@ -30,6 +34,11 @@ class _Step4_Niveau extends State<Step4_Niveau> {
         context, MaterialPageRoute(builder: (context) => Step5_Email()));
   }
 
+  goToMenu() async {
+    Navigator.push(
+        context, MaterialPageRoute(builder: (context) => Homeview()));
+  }
+
   @override
   Widget build(BuildContext context) {
     print("Niveau: ${widget.niveau}");
@@ -37,11 +46,20 @@ class _Step4_Niveau extends State<Step4_Niveau> {
     print("Points: ${widget.points}");
     print("Réponses correctes: ${widget.correctAnswers}");
     print("Réponses incorrectes: ${widget.incorrectAnswers}");
+
+    method() {
+      if (widget.type == "evaluation") {
+        goToStep4();
+      } else if (widget.type == "cours") {
+        goToMenu();
+      }
+    }
+
     return Scaffold(
         backgroundColor: UtilsColors.backgroundColor,
         body: ResultGame(
           niveau: widget.niveau,
-          onPressed: goToStep4,
+          onPressed: method,
           temps: widget.temps,
           cauris: widget.points.toString(),
           CorrectAnswer: widget.correctAnswers,
