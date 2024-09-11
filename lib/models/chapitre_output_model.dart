@@ -1,18 +1,16 @@
-
-
 import 'dart:convert';
 
 class Cour {
   int coursId;
-  String nomCours;
-  bool estTermine;
-  bool enCours;
+  String? nomCours;
+  bool? estTermine;
+  bool? enCours;
 
   Cour({
     required this.coursId,
-    required this.nomCours,
-    required this.estTermine,
-    required this.enCours,
+    this.nomCours,
+    this.estTermine,
+    this.enCours,
   });
 
   factory Cour.fromJson(Map<String, dynamic> json) {
@@ -34,12 +32,41 @@ class Cour {
   }
 }
 
+class Exercice {
+  int exerciceId;
+  bool? estTermine;
+  bool? enCours;
+
+  Exercice({
+    required this.exerciceId,
+    this.estTermine,
+    this.enCours,
+  });
+
+  factory Exercice.fromJson(Map<String, dynamic> json) {
+    return Exercice(
+      exerciceId: json['exerciceId'],
+      estTermine: json['estTermine'],
+      enCours: json['enCours'],
+    );
+  }
+
+  Map<String, dynamic> toJson() {
+    return {
+      'coursId': exerciceId,
+      'estTermine': estTermine,
+      'enCours': enCours,
+    };
+  }
+}
+
 class ChapitreOutputModel {
   String nomChapitre;
   String codeChapitre;
   bool estTermine;
   bool enCours;
   List<Cour> cours;
+  Exercice exercice;
 
   ChapitreOutputModel({
     required this.nomChapitre,
@@ -47,6 +74,7 @@ class ChapitreOutputModel {
     required this.estTermine,
     required this.enCours,
     required this.cours,
+    required this.exercice,
   });
 
   factory ChapitreOutputModel.fromJson(Map<String, dynamic> json) {
@@ -54,11 +82,12 @@ class ChapitreOutputModel {
     List<Cour> coursList = list.map((i) => Cour.fromJson(i)).toList();
 
     return ChapitreOutputModel(
-      nomChapitre: json['nomChapitre'],
-      codeChapitre: json['codeChapitre'],
-      estTermine: json['estTermine'],
-      enCours: json['enCours'],
+      nomChapitre: json['nomChapitre'] ?? "    ",
+      codeChapitre: json['codeChapitre'] ?? "",
+      estTermine: json['estTermine'] ?? false,
+      enCours: json['enCours'] ?? false,
       cours: coursList,
+      exercice: Exercice.fromJson(json['exercice']),
     );
   }
 
@@ -69,6 +98,7 @@ class ChapitreOutputModel {
       'estTermine': estTermine,
       'enCours': enCours,
       'cours': cours.map((v) => v.toJson()).toList(),
+      'exercice': exercice,
     };
   }
 }
@@ -76,5 +106,7 @@ class ChapitreOutputModel {
 // Fonction pour convertir une chaîne JSON en une liste de ChapitreOutputModel
 List<ChapitreOutputModel> chapitreCoursFromJson(String str) {
   final jsonData = json.decode(str) as List<dynamic>;
-  return jsonData.map((item) => ChapitreOutputModel.fromJson(item as Map<String, dynamic>)).toList();
+  return jsonData
+      .map((item) => ChapitreOutputModel.fromJson(item as Map<String, dynamic>))
+      .toList();
 }

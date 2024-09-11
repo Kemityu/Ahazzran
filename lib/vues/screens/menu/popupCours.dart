@@ -3,7 +3,7 @@ import 'package:app/vues/screens/menu/cours/cours.dart';
 import 'package:app/vues/utils/color.dart';
 import 'package:flutter/material.dart';
 
-void popupCours(BuildContext context, String etat, Cour cour) {
+void popupCours(BuildContext context, String etat, dynamic cour) {
   showDialog(
     context: context,
     builder: (BuildContext context) {
@@ -13,9 +13,9 @@ void popupCours(BuildContext context, String etat, Cour cour) {
         ),
         backgroundColor: UtilsColors.myOrange,
         contentPadding: EdgeInsets.all(15),
-        content: Container(
+        content: Expanded( child: Container(
           width: 100,
-          height: 160,
+          //height: 170,
           // color: UtilsColors.black,
           child: Column(
             mainAxisSize: MainAxisSize.min,
@@ -26,7 +26,7 @@ void popupCours(BuildContext context, String etat, Cour cour) {
                   Icon(
                     Icons.book,
                     color: UtilsColors.white,
-                    size: 26,
+                    size: 20,
                   ),
                   SizedBox(width: 5),
                   Text(
@@ -36,7 +36,7 @@ void popupCours(BuildContext context, String etat, Cour cour) {
                       fontFamily: 'Montserrat',
                       fontWeight: FontWeight.w700,
                       color: UtilsColors.white,
-                      fontSize: 18,
+                      fontSize: 14,
                     ),
                   ),
                 ],
@@ -49,7 +49,7 @@ void popupCours(BuildContext context, String etat, Cour cour) {
               ),
               SizedBox(height: 20),
               if (etat != 'af')
-                Expanded(child: Center(
+                Center(
                     child: Text(
                   'Leçon 1',
                   textAlign: TextAlign.left,
@@ -59,10 +59,9 @@ void popupCours(BuildContext context, String etat, Cour cour) {
                     color: UtilsColors.white,
                     fontSize: 16,
                   ),
-                ))),
+                )),
               if (etat == 'af')
-                Expanded(
-                    child: Center(
+                Center(
                         child: Text(
                   'Terminez la ou les leçons précédente(s).',
                   textAlign: TextAlign.center,
@@ -72,26 +71,25 @@ void popupCours(BuildContext context, String etat, Cour cour) {
                     color: UtilsColors.white,
                     fontSize: 16,
                   ),
-                ))),
+                )),
               SizedBox(height: 5),
               if (etat != 'af')
-                Expanded(
-                    child: Center(
+                Center(
                   child: Container(
                     margin: EdgeInsets.only(bottom: 5),
-                    height: 200, // Ajustez cette hauteur selon vos besoins
+                    //height: 200, // Ajustez cette hauteur selon vos besoins
                     child: Text(
-                      cour.nomCours,
+                      cour.nomCours!,
                       textAlign: TextAlign.left,
                       style: TextStyle(
                         fontFamily: 'Montserrat',
                         fontWeight: FontWeight.w700,
                         color: UtilsColors.white,
-                        fontSize: 20,
+                        fontSize: 18,
                       ),
                     ),
                   ),
-                )),
+                ),
               Center(
                 child: ElevatedButton(
                   style: ElevatedButton.styleFrom(
@@ -136,7 +134,7 @@ void popupCours(BuildContext context, String etat, Cour cour) {
         //     child: Text('Close'),
         //   ),
         // ],
-      );
+      ));
     },
   );
 }

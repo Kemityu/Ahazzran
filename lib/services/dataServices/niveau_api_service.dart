@@ -18,7 +18,7 @@ mixin NiveauApiService {
   }
 
   Future<NiveauOutputModel> getNiveauTestEvaluation(
-      data, filePath, String val) async {
+      data, filePath, String val, int id, int langid) async {
     late bool isBasic;
 
     if (val == "cours") {
@@ -29,10 +29,10 @@ mixin NiveauApiService {
 
     try {
       String? response = await ApiMethod(isBasic: isBasic).multipart(
-          '${ApiEndpoint.niveauE}/${val}', data, filePath,
+          '${ApiEndpoint.niveauE}/${val}/${id}/${langid}', data, filePath,
           showResult: true);
       if (response != null) {
-        NiveauOutputModel result = niveauOutputModelFromJson(response!);
+        NiveauOutputModel result = niveauOutputModelFromJson(response);
         return result;
       } else {
         throw Exception('Response is null');

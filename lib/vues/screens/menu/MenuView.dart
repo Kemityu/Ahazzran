@@ -29,6 +29,11 @@ class _MenuView extends State<MenuView>
     codeChapitre: '654',
     estTermine: false,
     enCours: false,
+    exercice: Exercice(
+      exerciceId: 1,
+      estTermine: false,
+      enCours: false,
+    ),
     cours: [
       Cour(
         coursId: 1,
@@ -76,58 +81,105 @@ class _MenuView extends State<MenuView>
     }
   }
 
-  Widget buildVue(int index, Cour cour) {
-    if (index == 0) {
-      return Align(
-          alignment: Alignment.center, child: Cours(index % 2 == 0, cour));
-    } else if (index == listeChapitreCours.length - 1) {
-      return Row(
-        children: [
-          Container(
-            width: 50,
-            height: 5,
-            color: UtilsColors.myOrange,
-          ),
-          Expanded(
-              child: Align(
-                  alignment: Alignment.center,
-                  child: Cours(index % 2 == 0, cour))),
-          Container(
-            width: 50,
-            height: 5,
-            color: UtilsColors.myOrange,
-          ),
-        ],
-      );
-    } else {
-      if (index % 2 == 0) {
-        return Row(
+  Widget buildVue(Exercice ex) {
+    return Column(
+      children: [
+        ListView.separated(
+            shrinkWrap: true,
+            physics: NeverScrollableScrollPhysics(),
+            padding: EdgeInsets.only(top: 10),
+            itemCount: chapCurrent.cours.length,
+            itemBuilder: (BuildContext context, index) {
+              if (index == 0) {
+                return Align(
+                    alignment: Alignment.center,
+                    child: Cours(index % 2 == 0, chapCurrent.cours[index]));
+              } else if (index == listeChapitreCours.length - 1) {
+                if (index % 2 == 0) {
+                  return Row(
+                    children: [
+                      Image.asset(
+                        'assets/imgs/case1.png',
+                        width: 80,
+                      ),
+                      Expanded(child: SizedBox()),
+                      Align(
+                          alignment: Alignment.centerRight,
+                          child:
+                              Cours(index % 2 == 0, chapCurrent.cours[index])),
+                    ],
+                  );
+                } else {
+                  return Row(
+                    children: [
+                      Align(
+                          alignment: Alignment.centerLeft,
+                          child:
+                              Cours(index % 2 == 0, chapCurrent.cours[index])),
+                      Expanded(child: SizedBox()),
+                      Image.asset(
+                        'assets/imgs/case1.png',
+                        width: 80,
+                      ),
+                    ],
+                  );
+                }
+              } else {
+                if (index % 2 == 0) {
+                  return Row(
+                    children: [
+                      Image.asset(
+                        'assets/imgs/case1.png',
+                        width: 80,
+                      ),
+                      Expanded(child: SizedBox()),
+                      Align(
+                          alignment: Alignment.centerRight,
+                          child:
+                              Cours(index % 2 == 0, chapCurrent.cours[index])),
+                    ],
+                  );
+                } else {
+                  return Row(
+                    children: [
+                      Align(
+                          alignment: Alignment.centerLeft,
+                          child:
+                              Cours(index % 2 == 0, chapCurrent.cours[index])),
+                      Expanded(child: SizedBox()),
+                      Image.asset(
+                        'assets/imgs/case1.png',
+                        width: 80,
+                      ),
+                    ],
+                  );
+                }
+              }
+            },
+            separatorBuilder: (context, index) => SizedBox(
+                  height: 30,
+                )),
+                SizedBox(height: 30,),
+        Row(
           children: [
-            Image.asset(
-              'assets/imgs/case1.png',
-              width: 80,
+            Container(
+              width: 50,
+              height: 5,
+              color: UtilsColors.myOrange,
             ),
-            Expanded(child: SizedBox()),
-            Align(
-                alignment: Alignment.centerRight,
-                child: Cours(index % 2 == 0, cour)),
-          ],
-        );
-      } else {
-        return Row(
-          children: [
-            Align(
-                alignment: Alignment.centerLeft,
-                child: Cours(index % 2 == 0, cour)),
-            Expanded(child: SizedBox()),
-            Image.asset(
-              'assets/imgs/case1.png',
-              width: 80,
+            Expanded(
+                child: Align(
+                    alignment: Alignment.center,
+                    child: Cours(listeChapitreCours.length % 2 == 0, ex))),
+            Container(
+              width: 50,
+              height: 5,
+              color: UtilsColors.myOrange,
             ),
           ],
-        );
-      }
-    }
+        )
+      ],
+    );
   }
 
   @override
@@ -142,6 +194,11 @@ class _MenuView extends State<MenuView>
           codeChapitre: '654',
           estTermine: false,
           enCours: false,
+          exercice: Exercice(
+            exerciceId: 1,
+            estTermine: false,
+            enCours: false,
+          ),
           cours: [
             Cour(
               coursId: 1,
@@ -186,30 +243,15 @@ class _MenuView extends State<MenuView>
                     children: [
                       SizedBox(height: 30),
                       Container(
-                          alignment: Alignment.center,
-                          width: MediaQuery.of(context).size.width / 1.5,
-                          margin: EdgeInsets.symmetric(horizontal: 15),
-                          decoration: BoxDecoration(
-                            // color: UtilsColors.green,
-                            borderRadius: BorderRadius.circular(10),
-                          ),
-                          child: ListView.separated(
-                            shrinkWrap: true,
-                            physics: NeverScrollableScrollPhysics(),
-                            padding: EdgeInsets.only(top: 10),
-                            itemCount: chapCurrent.cours.length,
-                            itemBuilder: (BuildContext context, index) {
-                              return buildVue(index, chapCurrent.cours[index]);
-                              // Container(
-                              //   color: UtilsColors.black,
-                              //   width: 10,
-                              //   height: 10,
-                              // );
-                            },
-                            separatorBuilder: (context, index) => SizedBox(
-                              height: 30,
-                            ),
-                          )),
+                        alignment: Alignment.center,
+                        width: MediaQuery.of(context).size.width / 1.5,
+                        margin: EdgeInsets.symmetric(horizontal: 15),
+                        decoration: BoxDecoration(
+                          // color: UtilsColors.green,
+                          borderRadius: BorderRadius.circular(10),
+                        ),
+                        child: buildVue(chapCurrent.exercice),
+                      ),
                       Container(
                         margin: EdgeInsets.only(
                             top: 50, left: 30, right: 30, bottom: 20),
@@ -368,11 +410,11 @@ class _MenuView extends State<MenuView>
     );
   }
 
-  Widget Cours(bool pair, Cour cour) {
+  Widget Cours(bool pair, dynamic cour) {
     var etat;
-    if (cour.enCours) {
+    if (cour.enCours && cour.estTermine!) {
       etat = 'ec';
-    } else if (cour.estTermine) {
+    } else if (cour.enCours! && cour.estTermine) {
       etat = 'f';
     } else {
       etat = 'af';

@@ -24,7 +24,7 @@ class CustomModalBottomSheet extends StatelessWidget {
               children: [
                 Icon(
                   Icons.book,
-                  color: UtilsColors.myBlueS,
+                  color: UtilsColors.black,
                   size: 30,
                 ),
                 SizedBox(
@@ -35,9 +35,9 @@ class CustomModalBottomSheet extends StatelessWidget {
                   textAlign: TextAlign.left,
                   style: TextStyle(
                     fontFamily: 'Montserrat',
-                    fontWeight: FontWeight.w700,
-                    color: UtilsColors.myBlueS,
-                    fontSize: 28,
+                    fontWeight: FontWeight.w500,
+                    color: UtilsColors.black,
+                    fontSize: 22,
                   ),
                 ),
               ],
@@ -48,7 +48,7 @@ class CustomModalBottomSheet extends StatelessWidget {
             Container(
               width: MediaQuery.of(context).size.width,
               height: 3,
-              color: UtilsColors.myBlueS,
+              color: UtilsColors.black,
             ),
             SizedBox(
               height: 20,
@@ -97,7 +97,6 @@ class Chapitres extends StatelessWidget {
                 ),
               ),
               ),
-              
               Expanded(child: SizedBox()),
               Image.asset(
                 'assets/imgs/case1.png',
@@ -109,7 +108,7 @@ class Chapitres extends StatelessWidget {
             height: 10,
           ),
           Container(
-            //height: 250, // Ajustez cette hauteur selon vos besoins
+            height: 250, // Ajustez cette hauteur selon vos besoins
             child: GridView.builder(
               gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
               
@@ -122,7 +121,7 @@ class Chapitres extends StatelessWidget {
               itemCount: chapitres.cours.length,
               itemBuilder: (context, index) {
                 var etat;
-                if (chapitres.cours[index].enCours) {
+                if (chapitres.cours[index].enCours!) {
                   etat = 'ec';
                 } else if (chapitres.estTermine) {
                   etat = 'f';
@@ -131,6 +130,7 @@ class Chapitres extends StatelessWidget {
                 }
                 Color contour;
                 Color fond;
+
                 if (etat == 'ec') {
                   contour = UtilsColors.white;
                   fond = UtilsColors.myOrange;
@@ -152,8 +152,8 @@ class Chapitres extends StatelessWidget {
                             border: Border.all(
                                 color: etat == 'f'
                                     ? UtilsColors.myOrange
-                                    : UtilsColors.myBlueS,
-                                width: 5),
+                                    : UtilsColors.black,
+                                width: 3),
                             borderRadius:
                                 BorderRadius.all(Radius.circular(10))),
                         child: Container(
@@ -172,7 +172,7 @@ class Chapitres extends StatelessWidget {
                                 color: etat != 'af'
                                     ? UtilsColors.white
                                     : UtilsColors.myBlueS,
-                                fontSize: 18,
+                                fontSize: 16,
                               ),
                             ),
                           ),

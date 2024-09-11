@@ -51,6 +51,12 @@ class _Step1_Email_MDP extends State<Step1_Email_MDP> with AuthApiService {
     if (res.status == 'Succes') {
       // final prefs = await SharedPreferences.getInstance();
       // await prefs.setString('token', res.token);
+
+      
+      print(res.token);
+      print(res.langueId);
+      print(res.apprenantId);
+      
       LocalStorage.saveToken(res.token!);
       LocalStorage.saveLangueId(res.langueId!);
       LocalStorage.saveUserId(res.apprenantId!);

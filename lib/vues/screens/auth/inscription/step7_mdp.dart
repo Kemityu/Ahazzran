@@ -59,6 +59,10 @@ class _Step7_MDP extends State<Step7_MDP> with AuthApiService {
     var res = await inscription(input);
     print(res.message);
     if (res.status == 'Succes') {
+      print(res.token);
+      print(res.langueId);
+      print(res.apprenantId);
+
       LocalStorage.saveToken(res.token!);
       LocalStorage.saveLangueId(res.langueId!);
       LocalStorage.saveUserId(res.apprenantId!);

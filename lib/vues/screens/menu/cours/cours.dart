@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:app/models/cours_output_model.dart';
+import 'package:app/services/dataServices/local_storage.dart';
 import 'package:app/vues/screens/auth/inscription/step4_niveau.dart';
 import 'package:app/vues/screens/menu/cours/response.dart';
 import 'package:modal_bottom_sheet/modal_bottom_sheet.dart';
@@ -343,7 +344,7 @@ class _Cours extends State<Cours> with EvaluationApiService, NiveauApiService {
       setState(() {
         isLoading = true;
       });
-      await getNiveauTestEvaluation(jsonEncode(Data), filePath, "cours")
+      await getNiveauTestEvaluation(jsonEncode(Data), filePath, "cours", LocalStorage.getUserId(), LocalStorage.getLangueId())
           .then((res) async {
         final prefs = await SharedPreferences.getInstance();
         niveau = res;
