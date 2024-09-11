@@ -258,8 +258,8 @@ class _ProfileView extends State<ProfileView>
                             color: UtilsColors.white,
                            shape: BoxShape.circle,
                            border: Border.all(
-                                  color: UtilsColors.myBlue,
-                                  width: 1.0,
+                                  color: UtilsColors.green,
+                                  width: 2.0,
                                 ),
                            image: DecorationImage(image: AssetImage("assets/imgs/logo.png"))
                           ),
@@ -284,7 +284,7 @@ class _ProfileView extends State<ProfileView>
                               decoration: BoxDecoration(
                                 shape: BoxShape.circle,
                                 border: Border.all(
-                                  color: UtilsColors.black,
+                                  color: UtilsColors.green,
                                   width: 1.0,
                                 ),
                               ),
@@ -466,7 +466,7 @@ class _ProfileView extends State<ProfileView>
                               alignment: Alignment.bottomCenter,
                               child: ElevatedButton(
                                 style: ElevatedButton.styleFrom(
-                                  backgroundColor: UtilsColors.red,
+                                  backgroundColor: UtilsColors.myOrange,
                                   shape: RoundedRectangleBorder(
                                     borderRadius: BorderRadius.circular(10),
                                   ),
