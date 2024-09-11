@@ -1,3 +1,5 @@
+import 'package:shared_preferences/shared_preferences.dart';
+
 import 'step3_mdp.dart';
 import 'package:flutter/material.dart';
 import 'package:pinput/pinput.dart';
@@ -35,13 +37,15 @@ class _Step2_OTP extends State<Step2_OTP> with AuthApiService {
   }
 
   void _goToStep3(Map<String, dynamic> input) async {
-    // var res = await checkemail(input);
-    // if (res != null) {
-    //   Navigator.push(
-    //     context,
-    //     MaterialPageRoute(builder: (context) => Step3_Email_MDP()),
-    //   );
-    // }
+    final prefs = await SharedPreferences.getInstance();
+    var res = await checkemail(input);
+    if (res != null) {
+      await prefs.setString('otp', input["otp"]);
+      Navigator.push(
+        context,
+        MaterialPageRoute(builder: (context) => Step2_OTP()),
+      );
+    }
   }
 
   @override
@@ -72,7 +76,7 @@ class _Step2_OTP extends State<Step2_OTP> with AuthApiService {
                                 fontFamily: 'Montserrat',
                                 fontWeight: FontWeight.w700,
                                 color: UtilsColors.white,
-                                fontSize: 32,
+                                fontSize: 22,
                               ),
                             ),
                           ),

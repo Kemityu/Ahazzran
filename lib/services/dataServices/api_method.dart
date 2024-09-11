@@ -55,7 +55,7 @@ class ApiMethod {
       final response = await http
           .get(
             Uri.parse(url),
-            headers: !isBasic ? basicHeaderInfo() : await bearerHeaderInfo(),
+            headers: isBasic ? basicHeaderInfo() : await bearerHeaderInfo(),
           )
           .timeout(Duration(seconds: duration));
 

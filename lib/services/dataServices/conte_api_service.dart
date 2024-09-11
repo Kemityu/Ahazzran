@@ -7,7 +7,7 @@ import 'api_method.dart';
 mixin ConteApiService {
   Future<List<ContesOutputModel>> listeconte() async {
     try {
-      String? response = await ApiMethod(isBasic: true)
+      String? response = await ApiMethod(isBasic: false)
           .get(ApiEndpoint.contes, showResult: true);
 
       if (response != null) {

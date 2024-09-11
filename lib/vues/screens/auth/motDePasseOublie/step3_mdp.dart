@@ -18,6 +18,8 @@ class _Step3_Email_MDP extends State<Step3_Email_MDP> with AuthApiService {
   final TextEditingController _controller1 = TextEditingController();
   final TextEditingController _controller2 = TextEditingController();
   final GlobalKey<FormState> _formKey = GlobalKey<FormState>();
+  late bool _PasswordIsVisible1 = false;
+  late bool _PasswordIsVisible2 = false;
 
   final RegExp emailRegExp = RegExp(
     r'^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$'
@@ -47,7 +49,7 @@ class _Step3_Email_MDP extends State<Step3_Email_MDP> with AuthApiService {
     super.dispose();
   }
 
-  void _goToStep5(Map<String, dynamic> input) async {
+  void _goToConnexion(Map<String, dynamic> input) async {
     var res = await checkemail(input);
     if (res != null) {
       Navigator.push(
@@ -86,7 +88,7 @@ class _Step3_Email_MDP extends State<Step3_Email_MDP> with AuthApiService {
                             fontFamily: 'Montserrat',
                             fontWeight: FontWeight.w700,
                             color: UtilsColors.white,
-                            fontSize: 32,
+                            fontSize: 22,
                           ),
                         ),
                       ),
@@ -116,14 +118,38 @@ class _Step3_Email_MDP extends State<Step3_Email_MDP> with AuthApiService {
                           child: Column(
                             children: [
                               InputComponent(
-                                controller: _controller1,
-                                name: "E-mail",
-                              ),
+                                controller: _controller2,
+                                name: "Mot de passe",
+                                obscureText: !_PasswordIsVisible1,
+                                suffix: IconButton(
+                                  icon: Icon(
+                                    _PasswordIsVisible1
+                                        ? Icons.visibility
+                                        : Icons.visibility_off,
+                                  ),
+                                  onPressed: () {
+                                    setState(() {
+                                      _PasswordIsVisible1 = !_PasswordIsVisible1;
+                                    });
+                                  },
+                                )),
                               SizedBox(height: 10,),
                               InputComponent(
-                                controller: _controller2, 
-                                name: "Mot de passe"
-                                )
+                                controller: _controller2,
+                                name: "Mot de passe",
+                                obscureText: !_PasswordIsVisible2,
+                                suffix: IconButton(
+                                  icon: Icon(
+                                    _PasswordIsVisible2
+                                        ? Icons.visibility
+                                        : Icons.visibility_off,
+                                  ),
+                                  onPressed: () {
+                                    setState(() {
+                                      _PasswordIsVisible2 = !_PasswordIsVisible2;
+                                    });
+                                  },
+                                )),
                             ],
                           ),
                         ),
@@ -146,7 +172,7 @@ class _Step3_Email_MDP extends State<Step3_Email_MDP> with AuthApiService {
                       minimumSize: const Size(250, 50),
                     ),
                     onPressed: () {
-                      if (emailRegExp.hasMatch(_controller1.text) && _controller2.text != '') {
+                      if (_controller1.text != '' && _controller2.text != '' && _controller2.text == _controller2.text) {
                         // _goToStep5({
                         //   "email": _controller1.text,
                         //   "inscription": true,
@@ -159,7 +185,7 @@ class _Step3_Email_MDP extends State<Step3_Email_MDP> with AuthApiService {
                       style: TextStyle(
                         fontFamily: 'Montserrat',
                         fontWeight: FontWeight.w700,
-                        color: emailRegExp.hasMatch(_controller1.text) && _controller2.text != ''
+                        color: _controller1.text != '' && _controller2.text != '' && _controller2.text == _controller2.text
                             ? UtilsColors.white
                             : UtilsColors.white40,
                         fontSize: 18,

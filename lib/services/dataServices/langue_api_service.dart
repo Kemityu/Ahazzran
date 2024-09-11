@@ -6,7 +6,7 @@ mixin LangueApiService {
   Future<List<LangueOutputModel>> listeLangue() async {
     List<LangueOutputModel> result = [];
     try {
-      String? response = await ApiMethod(isBasic: false)
+      String? response = await ApiMethod(isBasic: true)
           .get(ApiEndpoint.langues, showResult: true);
       if (response != null) {
         result = langueOutputModelFromMap(response);

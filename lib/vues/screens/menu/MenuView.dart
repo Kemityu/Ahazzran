@@ -233,7 +233,7 @@ class _MenuView extends State<MenuView>
                                   fontFamily: 'MontserratA',
                                   fontWeight: FontWeight.w700,
                                   color: UtilsColors.white,
-                                  fontSize: 22,
+                                  fontSize: 18,
                                 ),
                               ),
                             ),
@@ -249,12 +249,12 @@ class _MenuView extends State<MenuView>
                                   fontFamily: 'MontserratA',
                                   fontWeight: FontWeight.w700,
                                   color: UtilsColors.white,
-                                  fontSize: 18,
+                                  fontSize: 14,
                                 ),
                               ),
                             ),
                             SizedBox(
-                              height: 5,
+                              height: 3,
                             ),
                             Container(
                               width: MediaQuery.of(context).size.width,
@@ -262,7 +262,7 @@ class _MenuView extends State<MenuView>
                               color: UtilsColors.white,
                             ),
                             SizedBox(
-                              height: 5,
+                              height: 1,
                             ),
                             Container(
                               width: MediaQuery.of(context).size.width,
@@ -275,7 +275,7 @@ class _MenuView extends State<MenuView>
                                   fontFamily: 'MontserratA',
                                   fontWeight: FontWeight.w700,
                                   color: UtilsColors.white,
-                                  fontSize: 18,
+                                  fontSize: 14,
                                 ),
                               ),
                             ),

@@ -8,7 +8,7 @@ mixin ProfilApiService {
   Future<ProfilOutputModel> getProfil() async {
     ProfilOutputModel result = ProfilOutputModel();
     try {
-      String? response = await ApiMethod(isBasic: true)
+      String? response = await ApiMethod(isBasic: false)
           .get(ApiEndpoint.profil, showResult: true);
       if (response != null) {
         result = ProfilOutputModel.fromMap(json.decode(response));
@@ -21,7 +21,7 @@ mixin ProfilApiService {
 
   Future<List<ProfilOutputModel>> getProfils() async {
     try {
-      String? response = await ApiMethod(isBasic: true)
+      String? response = await ApiMethod(isBasic: false)
           .get(ApiEndpoint.profil, showResult: true);
       if (response != null) {
         List<dynamic> data = jsonDecode(response);

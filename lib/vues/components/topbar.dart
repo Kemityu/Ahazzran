@@ -79,7 +79,7 @@ class _TopbarComponent extends State<TopbarComponent>
                 fontFamily: 'MontserratA',
                 fontWeight: FontWeight.w700,
                 color: UtilsColors.white,
-                fontSize: 24),
+                fontSize: 20),
           ),
           Expanded(child: SizedBox()),
           Row(

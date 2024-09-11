@@ -8,7 +8,7 @@ import 'api_method.dart';
 mixin Topbarapiservice {
   Future<Topbaroutputmodel?> getTopBar() async {
     try {
-      String? response = await ApiMethod(isBasic: true)
+      String? response = await ApiMethod(isBasic: false)
           .get(ApiEndpoint.topbar, showResult: true);
       if (response != null) {
         Map<String, dynamic> jsonMap = json.decode(response);

@@ -1,4 +1,5 @@
 import 'package:app/services/dataServices/local_storage.dart';
+import 'package:app/vues/screens/auth/motDePasseOublie/MotDePasseOuublieView.dart';
 import 'package:app/vues/screens/home.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
@@ -62,6 +63,13 @@ class _Step1_Email_MDP extends State<Step1_Email_MDP> with AuthApiService {
         error = true;
       });
     }
+  }
+
+  void _goToMDPpoublie() async {
+      Navigator.push(
+        context,
+        MaterialPageRoute(builder: (context) => MotDePasseOuublieView()),
+      );
   }
 
   @override
@@ -147,6 +155,24 @@ class _Step1_Email_MDP extends State<Step1_Email_MDP> with AuthApiService {
                                   },
                                 ),
                               ),
+                              SizedBox(
+                                height: 10,
+                              ),
+                              Container(
+                                alignment: Alignment.centerRight,
+                                width: MediaQuery.of(context).size.width,
+                                child: TextButton(onPressed: _goToMDPpoublie, child: Text(
+                                  'Mot de passe oublié',
+                                  textAlign: TextAlign.right,
+                                  style: TextStyle(
+                                    fontFamily: 'Montserrat',
+                                    fontWeight: FontWeight.w300,
+                                    color: UtilsColors.black,
+                                    fontSize: 14,
+                                  ),
+                                ),),
+                              )
+                              ,
                               SizedBox(
                                 height: 10,
                               ),

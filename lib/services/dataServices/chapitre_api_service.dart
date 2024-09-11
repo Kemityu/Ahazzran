@@ -7,7 +7,7 @@ import 'api_method.dart';
 mixin ChapitreApiService {
   Future<List<ChapitreOutputModel>> listechapitre() async {
     try {
-      String? response = await ApiMethod(isBasic: true)
+      String? response = await ApiMethod(isBasic: false)
           .get(ApiEndpoint.chapitre, showResult: true);
       //print(response);
       if (response != null) {

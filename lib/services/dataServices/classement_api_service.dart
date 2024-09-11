@@ -7,7 +7,7 @@ import 'api_method.dart';
 mixin ClassementApiService {
   Future<List<ClassementOutputModel>> listeclassement() async {
     try {
-      String? response = await ApiMethod(isBasic: true)
+      String? response = await ApiMethod(isBasic: false)
           .get(ApiEndpoint.classement, showResult: true);
 
       if (response != null) {

@@ -1,3 +1,5 @@
+import 'package:shared_preferences/shared_preferences.dart';
+
 import 'step2_OTP.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
@@ -38,8 +40,10 @@ class _Step1_Email extends State<Step1_Email> with AuthApiService {
   }
 
   void _goToStep2(Map<String, dynamic> input) async {
+    final prefs = await SharedPreferences.getInstance();
     var res = await checkemail(input);
     if (res != null) {
+      await prefs.setString('email', input["email"]);
       Navigator.push(
         context,
         MaterialPageRoute(builder: (context) => Step2_OTP()),
@@ -76,7 +80,7 @@ class _Step1_Email extends State<Step1_Email> with AuthApiService {
                             fontFamily: 'Montserrat',
                             fontWeight: FontWeight.w700,
                             color: UtilsColors.white,
-                            fontSize: 32,
+                            fontSize: 22,
                           ),
                         ),
                       ),
