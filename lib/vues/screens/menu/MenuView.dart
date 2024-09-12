@@ -159,7 +159,9 @@ class _MenuView extends State<MenuView>
             separatorBuilder: (context, index) => SizedBox(
                   height: 30,
                 )),
-                SizedBox(height: 30,),
+        SizedBox(
+          height: 30,
+        ),
         Row(
           children: [
             Container(
@@ -412,12 +414,20 @@ class _MenuView extends State<MenuView>
 
   Widget Cours(bool pair, dynamic cour) {
     var etat;
-    if (cour.enCours && cour.estTermine!) {
-      etat = 'ec';
-    } else if (cour.enCours! && cour.estTermine) {
+    // if (cour.enCours && cour.estTermine!) {
+    //   etat = 'ec';
+    // } else if (cour.enCours! && cour.estTermine) {
+    //   etat = 'f';
+    // } else {
+    //   etat = 'af';
+    // }
+
+    if (!cour.enCours! && !cour.estTermine!) {
+      etat = 'af';
+    } else if (!cour.enCours! && cour.estTermine!) {
       etat = 'f';
     } else {
-      etat = 'af';
+      etat = 'ec';
     }
     Color contour;
     Color fond;

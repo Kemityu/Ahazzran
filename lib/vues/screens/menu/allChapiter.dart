@@ -121,12 +121,12 @@ class Chapitres extends StatelessWidget {
               itemCount: chapitres.cours.length,
               itemBuilder: (context, index) {
                 var etat;
-                if (chapitres.cours[index].enCours!) {
-                  etat = 'ec';
-                } else if (chapitres.estTermine) {
+                if (!chapitres.cours[index].enCours! && !chapitres.cours[index].estTermine!) {
+                  etat = 'af';
+                } else if (!chapitres.cours[index].enCours! && chapitres.cours[index].estTermine!) {
                   etat = 'f';
                 } else {
-                  etat = 'af';
+                  etat = 'ec';
                 }
                 Color contour;
                 Color fond;

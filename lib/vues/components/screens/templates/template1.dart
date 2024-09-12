@@ -54,8 +54,8 @@ class _Template1 extends State<Template1> {
 
   @override
   Widget build(BuildContext context) {
-    print('Correct Mot Langue: ${widget.correctMotLangue}');
-  print('Correct Audio: ${widget.correctAudio}');
+    print('Correct Mot Langue: ${widget.proposition1}');
+  print('Correct Audio: ${widget.propositions}');
     return Expanded(
       child: Container(
         decoration: const BoxDecoration(
@@ -136,8 +136,9 @@ class _Template1 extends State<Template1> {
                             .actived(index);
                         print(Provider.of<Notifier>(context, listen: false)
                             .selectedBoxIndex);
+                        print(widget.propositions.isEmpty? widget.proposition1[index].id:widget.propositions[index].id);
                         Provider.of<Notifier>(context, listen: false)
-                            .selectedBoxIdChange(widget.propositions==[]? widget.proposition1[index].id:widget.propositions[index].id);
+                            .selectedBoxIdChange(widget.propositions.isEmpty? widget.proposition1[index].id:widget.propositions[index].id);
                       });
                     }, child:
                         Consumer<Notifier>(builder: (context, notifier, child) {

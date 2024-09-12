@@ -431,7 +431,7 @@ class _Step3_evaluation extends State<Step3_evaluation>
                             style: TextStyle(
                               fontFamily: 'MontserratA',
                               fontWeight: FontWeight.w500,
-                              fontSize: 22,
+                              fontSize: 20,
                               color: UtilsColors.black,
                             ),
                           ),
