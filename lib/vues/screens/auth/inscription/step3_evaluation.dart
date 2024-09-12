@@ -323,7 +323,7 @@ class _Step3_evaluation extends State<Step3_evaluation>
         default:
           break;
       }
-      Provider.of<Notifier>(context, listen: false).selectedBoxIdChange(-7);
+      Provider.of<Notifier>(context, listen: false).actived(-7);
       Provider.of<Notifier>(context, listen: false)
           .setRecordingCompleted(false);
       Provider.of<Notifier>(context, listen: false)

@@ -331,7 +331,7 @@ class _Cours extends State<Cours> with EvaluationApiService, NiveauApiService {
         default:
           break;
       }
-      Provider.of<Notifier>(context, listen: false).selectedBoxIdChange(-7);
+      Provider.of<Notifier>(context, listen: false).actived(100);
       Provider.of<Notifier>(context, listen: false)
           .setRecordingCompleted(false);
       Provider.of<Notifier>(context, listen: false)
@@ -344,7 +344,7 @@ class _Cours extends State<Cours> with EvaluationApiService, NiveauApiService {
       setState(() {
         isLoading = true;
       });
-      await getNiveauTestEvaluation(jsonEncode(Data), filePath, "cours", LocalStorage.getUserId(), LocalStorage.getLangueId())
+      await getNiveauTestEvaluation(jsonEncode(Data), filePath, "cours", 1, LocalStorage.getLangueId())
           .then((res) async {
         final prefs = await SharedPreferences.getInstance();
         niveau = res;

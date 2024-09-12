@@ -132,7 +132,6 @@ class _Template1 extends State<Template1> {
                   itemBuilder: (context, index) {
                     return GestureDetector(onTap: () {
                       setState(() {
-                        print("index: ${index}");
                         Provider.of<Notifier>(context, listen: false)
                             .actived(index);
                         print(Provider.of<Notifier>(context, listen: false)
