@@ -2,6 +2,7 @@ import 'dart:convert';
 
 import 'package:app/models/chapitre_output_model.dart';
 import 'package:app/models/cours_output_model.dart';
+import 'package:app/models/exercice_output_model.dart';
 
 import '../../models/evaluation_output_model.dart';
 import 'api_endpoint.dart';
@@ -29,7 +30,7 @@ mixin EvaluationApiService {
     }
     return result;
   }
-
+// Cours
   Future<List<CoursOutputModel>?> getCours(String langue) async {
     List<CoursOutputModel>? result;
 
@@ -61,7 +62,39 @@ mixin EvaluationApiService {
 
     return result;
   }
+// Exercice 
 
+ Future<List<ExericeOutputModel>?> getExercice(String langue) async {
+    List<ExericeOutputModel>? result;
+
+    try {
+      String? response = await ApiMethod(isBasic: false)
+          .get(ApiEndpoint.exercice, showResult: true);
+
+      if (response != null) {
+        // Vérifier si la réponse est un JSON valide avant de la décoder
+        if (response.isNotEmpty) {
+          // Décoder la réponse JSON
+
+          String decodedResponse = utf8.decode(response.runes.toList());
+        result = exericeOutputModelFromMap(decodedResponse);
+
+
+          // Mélanger la liste
+          result.shuffle();
+        } else {
+          print("La réponse de l'API est vide");
+        }
+      } else {
+        print("La réponse de l'API est nulle");
+      }
+    } catch (e) {
+      // Gestion des erreurs
+      print("Erreur: $e");
+    }
+
+    return result;
+  }
   Future<String?> getEvaluationAsJson(String langue) async {
     List<EvaluationOutputModel>? result = await getEvaluation(langue);
     if (result != null) {

@@ -5,6 +5,7 @@ import 'dart:io';
 import 'package:app/models/cours_output_model.dart';
 import 'package:app/services/dataServices/local_storage.dart';
 import 'package:app/vues/screens/auth/inscription/step4_niveau.dart';
+import 'package:app/vues/screens/home.dart';
 import 'package:app/vues/screens/menu/cours/response.dart';
 import 'package:modal_bottom_sheet/modal_bottom_sheet.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -76,7 +77,7 @@ class _Cours extends State<Cours> with EvaluationApiService, NiveauApiService {
 
     await getCours(widget.langue).then((res) async {
       cours = res; // cours est maintenant une liste de ChapitreOutputModel
-      
+
       await Future.delayed(const Duration(milliseconds: 500));
 
       if (cours != null && cours!.isNotEmpty) {
@@ -85,8 +86,7 @@ class _Cours extends State<Cours> with EvaluationApiService, NiveauApiService {
           currentEvaluationIndex = 0;
           currentEvaluation = cours![currentEvaluationIndex].response;
         });
-      }      
-
+      }
     }).whenComplete(() {
       setState(() {
         isLoading = false;
@@ -344,7 +344,8 @@ class _Cours extends State<Cours> with EvaluationApiService, NiveauApiService {
       setState(() {
         isLoading = true;
       });
-      await getNiveauTestEvaluation(jsonEncode(Data), filePath, "cours", 1, LocalStorage.getLangueId())
+      await getNiveauTestEvaluation(jsonEncode(Data), filePath, "cours", 1,
+              LocalStorage.getLangueId())
           .then((res) async {
         final prefs = await SharedPreferences.getInstance();
         niveau = res;
@@ -410,17 +411,186 @@ class _Cours extends State<Cours> with EvaluationApiService, NiveauApiService {
                             height: 80,
                           ),
                           Center(
-                              child: Container(
-                            width: 300,
-                            child: LinearPercentIndicator(
-                              width: 300,
-                              lineHeight: 14.0,
-                              percent:
-                                  currentEvaluationIndex / cours!.length,
-                              backgroundColor: Colors.grey,
-                              progressColor: UtilsColors.green,
-                              barRadius: Radius.circular(5),
-                            ),
+                              child: Row(
+                            children: [
+                              IconButton(
+                                onPressed: () {
+                                  showDialog(
+                                    context: context,
+                                    builder: (BuildContext context) {
+                                      return AlertDialog(
+                                        shape: RoundedRectangleBorder(
+                                          borderRadius:
+                                              BorderRadius.circular(10),
+                                        ),
+                                        backgroundColor: UtilsColors.myBlue,
+                                        contentPadding: EdgeInsets.all(15),
+                                        content: Expanded(
+                                          child: Container(
+                                            width: 150,
+                                            child: Column(
+                                              mainAxisSize: MainAxisSize.min,
+                                              crossAxisAlignment:
+                                                  CrossAxisAlignment.start,
+                                              children: [
+                                                Text(
+                                                  'Confirmation',
+                                                  textAlign: TextAlign.center,
+                                                  style: TextStyle(
+                                                    fontFamily: 'Montserrat',
+                                                    fontWeight: FontWeight.w700,
+                                                    color: UtilsColors.white,
+                                                    fontSize: 14,
+                                                  ),
+                                                ),
+                                                const SizedBox(
+                                                  height: 7,
+                                                ),
+                                                Container(
+                                                  width: double.infinity,
+                                                  height: 3,
+                                                  color: UtilsColors.white,
+                                                ),
+                                                SizedBox(height: 20),
+                                                Center(
+                                                  child: Text(
+                                                    'Êtes-vous sûr de vouloir quitter?',
+                                                    style: TextStyle(
+                                                      fontFamily: 'Montserrat',
+                                                      fontWeight:
+                                                          FontWeight.w700,
+                                                      color: UtilsColors.white,
+                                                      fontSize: 16,
+                                                    ),
+                                                  ),
+                                                ),
+                                                const SizedBox(
+                                                  height: 25,
+                                                ),
+                                                Row(
+                                                  mainAxisAlignment:
+                                                      MainAxisAlignment.center,
+                                                  children: [
+                                                    ElevatedButton(
+                                                      style: ElevatedButton
+                                                          .styleFrom(
+                                                        backgroundColor:
+                                                            UtilsColors.white,
+                                                        shape:
+                                                            RoundedRectangleBorder(
+                                                          borderRadius:
+                                                              BorderRadius
+                                                                  .circular(10),
+                                                        ),
+                                                      ),
+                                                      onPressed: () {
+                                                        Navigator.of(context)
+                                                            .pop();
+                                                      },
+                                                      child: Text(
+                                                        'Non',
+                                                        style: TextStyle(
+                                                          fontFamily:
+                                                              'Montserrat',
+                                                          fontWeight:
+                                                              FontWeight.w700,
+                                                          color: UtilsColors
+                                                              .myBlue,
+                                                          fontSize: 18,
+                                                        ),
+                                                        textAlign:
+                                                            TextAlign.right,
+                                                      ),
+                                                    ),
+                                                    const SizedBox(
+                                                      width: 10,
+                                                    ),
+                                                    ElevatedButton(
+                                                      style: ElevatedButton
+                                                          .styleFrom(
+                                                        backgroundColor:
+                                                            UtilsColors.myOrange,
+                                                        shape:
+                                                            RoundedRectangleBorder(
+                                                          borderRadius:
+                                                              BorderRadius
+                                                                  .circular(10),
+                                                        ),
+                                                      ),
+                                                      onPressed: () {
+                                                        Navigator.of(context)
+                                                            .pop(); // Ferme le dialog
+                                                        Navigator.push(
+                                                            context,
+                                                            MaterialPageRoute(
+                                                                builder:
+                                                                    (context) =>
+                                                                        Homeview()));
+                                                      },
+                                                      child: Text(
+                                                        'Confirmer',
+                                                        style: TextStyle(
+                                                          fontFamily:
+                                                              'Montserrat',
+                                                          fontWeight:
+                                                              FontWeight.w700,
+                                                          color: UtilsColors
+                                                              .white,
+                                                          fontSize: 18,
+                                                        ),
+                                                        textAlign:
+                                                            TextAlign.right,
+                                                      ),
+                                                    )
+                                                  ],
+                                                ),
+                                              ],
+                                            ),
+                                          ),
+                                        ),
+                                        // actions: <Widget>[
+                                        //   TextButton(
+                                        //     child: Text("Annuler"),
+                                        //     onPressed: () {
+                                        //       Navigator.of(context)
+                                        //           .pop(); // Ferme le dialog
+                                        //     },
+                                        //   ),
+                                        //   TextButton(
+                                        //     child: Text("Oui"),
+                                        //     onPressed: () {
+                                        //       Navigator.of(context)
+                                        //           .pop(); // Ferme le dialog
+                                        //       Navigator.push(
+                                        //         context,
+                                        //         MaterialPageRoute(
+                                        //           builder: (context) =>
+                                        //               Homeview(),
+                                        //         ),
+                                        //       );
+                                        //     },
+                                        //   ),
+                                        // ],
+                                      );
+                                    },
+                                  );
+                                },
+                                icon: const Icon(Icons.arrow_back),
+                                iconSize: 30,
+                              ),
+                              Container(
+                                width: 300,
+                                child: LinearPercentIndicator(
+                                  width: 300,
+                                  lineHeight: 14.0,
+                                  percent:
+                                      currentEvaluationIndex / cours!.length,
+                                  backgroundColor: Colors.grey,
+                                  progressColor: UtilsColors.green,
+                                  barRadius: Radius.circular(5),
+                                ),
+                              ),
+                            ],
                           )),
                           const SizedBox(height: 30),
                           Text(
@@ -518,24 +688,23 @@ class _Cours extends State<Cours> with EvaluationApiService, NiveauApiService {
       return Template1(
         correctAudio: currentEvaluation!.correctAudio ?? '',
         propositions: [],
-        correctMotLangue: currentEvaluation!.correctAudio == "" ?currentEvaluation!.motFrancais! : currentEvaluation!.correctMotLangue!,
+        correctMotLangue: currentEvaluation!.correctAudio == ""
+            ? currentEvaluation!.motFrancais!
+            : currentEvaluation!.correctMotLangue!,
         proposition1: propositions,
       );
     } else if (currentEvaluation!.codeTemplate == "TEMP3") {
-
       return Template3(
         enonce: currentEvaluation!.enonce ?? '',
         audio: currentEvaluation!.audio ?? '',
       );
     } else if (currentEvaluation!.codeTemplate == "TEMP4") {
-
       return Template4(
         key: secondComponentKey,
         motLangues: currentEvaluation!.motLangues ?? [],
         picture: currentEvaluation!.picture ?? [],
       );
     } else if (currentEvaluation!.codeTemplate == "TEMP5") {
-
       return Template5(
         key: tertiaryComponentKey,
         motLangues: currentEvaluation!.motLangues ?? [],
