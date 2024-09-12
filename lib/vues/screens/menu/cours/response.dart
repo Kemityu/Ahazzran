@@ -78,7 +78,7 @@ class _ResponseAfterCheckAnswerState extends State<ResponseAfterCheckAnswer> {
                             const SizedBox(
                               height: 5,
                             ),
-                            Row(
+                            Expanded(child: Row(
                               children: [
                                 IconButton(
                                   style: ButtonStyle(
@@ -131,8 +131,8 @@ class _ResponseAfterCheckAnswerState extends State<ResponseAfterCheckAnswer> {
                                   ),
                                 ),
                               ],
-                            ),
-                            Text("je mange ma nourriture",
+                            )),
+                            Text(widget.correctAnswer,
                                 textAlign: TextAlign.left,
                                 style: TextStyle(
                                   fontFamily: 'Montserrat',

@@ -87,15 +87,15 @@ class Chapitres extends StatelessWidget {
               Container(
                 constraints: BoxConstraints(maxWidth: 250),
                 child: Text(
-                chapitres.nomChapitre,
-                textAlign: TextAlign.left,
-                style: TextStyle(
-                  fontFamily: 'Montserrat',
-                  fontWeight: FontWeight.w700,
-                  color: UtilsColors.myOrange,
-                  fontSize: 20,
+                  chapitres.nomChapitre,
+                  textAlign: TextAlign.left,
+                  style: TextStyle(
+                    fontFamily: 'Montserrat',
+                    fontWeight: FontWeight.w700,
+                    color: UtilsColors.myOrange,
+                    fontSize: 20,
+                  ),
                 ),
-              ),
               ),
               Expanded(child: SizedBox()),
               Image.asset(
@@ -111,22 +111,22 @@ class Chapitres extends StatelessWidget {
             height: 250, // Ajustez cette hauteur selon vos besoins
             child: GridView.builder(
               gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-              
                 crossAxisCount: 3,
                 crossAxisSpacing: 1,
                 mainAxisSpacing: 5,
               ),
-              
               physics: NeverScrollableScrollPhysics(),
               itemCount: chapitres.cours.length,
               itemBuilder: (context, index) {
                 var etat;
-                if (!chapitres.cours[index].enCours! && !chapitres.cours[index].estTermine!) {
-                  etat = 'af';
-                } else if (!chapitres.cours[index].enCours! && chapitres.cours[index].estTermine!) {
+                if (chapitres.cours[index].enCours! &&
+                    chapitres.cours[index].estTermine!) {
+                  etat = 'ec';
+                } else if (!chapitres.cours[index].enCours! &&
+                    chapitres.cours[index].estTermine!) {
                   etat = 'f';
                 } else {
-                  etat = 'ec';
+                  etat = 'af';
                 }
                 Color contour;
                 Color fond;

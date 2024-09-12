@@ -28,7 +28,7 @@ class ApiEndpoint {
   //classement
 
   //cours
-  static const String cours = "$mainDomain/api/cours/getcours/5/1/cours";
+  static const String cours = "$mainDomain/api/cours/getcours";
 
   //exercie
   static const String exercice = "$mainDomain/api/cours/getcours/5/1/exercice";

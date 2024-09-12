@@ -69,8 +69,8 @@ class Template4State extends State<Template4> {
       numberImageSelected.add(indexImageTrue);
       numberPhraseSelected.add(indexPhraseTrue);
     }
-    phraseSelected = List.filled(4, false);
-    imageSelected = List.filled(4, false);
+    phraseSelected = List.filled(widget.motLangues.length, false);
+    imageSelected = List.filled(widget.picture.length, false);
   }
 
   buildColor() {
@@ -163,8 +163,8 @@ class Template4State extends State<Template4> {
                                     }
                                     print(numberImageSelected.length);
                                     print(numberPhraseSelected.length);
-                                    if (numberImageSelected.length == 4 &&
-                                        numberPhraseSelected.length == 4) {
+                                    if (numberImageSelected.length == widget.picture.length &&
+                                        numberPhraseSelected.length == widget.motLangues.length) {
                                       Provider.of<Notifier>(context,
                                               listen: false)
                                           .setAllIsSelcted(true);
@@ -258,8 +258,8 @@ class Template4State extends State<Template4> {
                                     print(numberImageSelected.length);
                                     print(numberPhraseSelected.length);
 
-                                    if (numberImageSelected.length == 4 &&
-                                        numberPhraseSelected.length == 4) {
+                                    if (numberImageSelected.length == widget.picture.length &&
+                                        numberPhraseSelected.length == widget.motLangues.length) {
                                       Provider.of<Notifier>(context,
                                               listen: false)
                                           .setAllIsSelcted(true);

@@ -30,13 +30,14 @@ mixin EvaluationApiService {
     }
     return result;
   }
+
 // Cours
-  Future<List<CoursOutputModel>?> getCours(String langue) async {
+  Future<List<CoursOutputModel>?> getCours(int langId, int coursId) async {
     List<CoursOutputModel>? result;
 
     try {
       String? response = await ApiMethod(isBasic: false)
-          .get(ApiEndpoint.cours, showResult: true);
+          .get("${ApiEndpoint.cours}/$langId/$coursId/cours", showResult: true);
 
       if (response != null) {
         // Vérifier si la réponse est un JSON valide avant de la décoder
@@ -44,8 +45,7 @@ mixin EvaluationApiService {
           // Décoder la réponse JSON
 
           String decodedResponse = utf8.decode(response.runes.toList());
-        result = coursOutputModelFromMap(decodedResponse);
-
+          result = coursOutputModelFromMap(decodedResponse);
 
           // Mélanger la liste
           result.shuffle();
@@ -62,9 +62,9 @@ mixin EvaluationApiService {
 
     return result;
   }
-// Exercice 
+// Exercice
 
- Future<List<ExericeOutputModel>?> getExercice(String langue) async {
+  Future<List<ExericeOutputModel>?> getExercice(String langue) async {
     List<ExericeOutputModel>? result;
 
     try {
@@ -77,8 +77,7 @@ mixin EvaluationApiService {
           // Décoder la réponse JSON
 
           String decodedResponse = utf8.decode(response.runes.toList());
-        result = exericeOutputModelFromMap(decodedResponse);
-
+          result = exericeOutputModelFromMap(decodedResponse);
 
           // Mélanger la liste
           result.shuffle();
@@ -95,6 +94,7 @@ mixin EvaluationApiService {
 
     return result;
   }
+
   Future<String?> getEvaluationAsJson(String langue) async {
     List<EvaluationOutputModel>? result = await getEvaluation(langue);
     if (result != null) {

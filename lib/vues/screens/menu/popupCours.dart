@@ -51,7 +51,7 @@ void popupCours(BuildContext context, String etat, dynamic cour) {
               if (etat != 'af')
                 Center(
                     child: Text(
-                  'Leçon 1',
+                  'Leçon',
                   textAlign: TextAlign.left,
                   style: TextStyle(
                     fontFamily: 'Montserrat',
@@ -106,7 +106,7 @@ void popupCours(BuildContext context, String etat, dynamic cour) {
                       Navigator.push(
                           context,
                           MaterialPageRoute(
-                              builder: (context) => Cours(langue: 'Baoulé')));
+                              builder: (context) => Cours(langue: 'Dioula', cour: cour)));
                     }
                   },
                   child: Text(

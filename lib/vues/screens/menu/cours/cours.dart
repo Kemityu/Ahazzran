@@ -27,7 +27,8 @@ import 'package:provider/provider.dart';
 
 class Cours extends StatefulWidget {
   String langue;
-  Cours({super.key, required this.langue});
+  dynamic cour;
+  Cours({super.key, required this.langue, required this.cour});
   @override
   _Cours createState() => _Cours();
 }
@@ -75,7 +76,7 @@ class _Cours extends State<Cours> with EvaluationApiService, NiveauApiService {
       isLoading = true;
     });
 
-    await getCours(widget.langue).then((res) async {
+    await getCours(LocalStorage.getLangueId(), widget.cour.coursId).then((res) async {
       cours = res; // cours est maintenant une liste de ChapitreOutputModel
 
       await Future.delayed(const Duration(milliseconds: 500));
@@ -339,13 +340,13 @@ class _Cours extends State<Cours> with EvaluationApiService, NiveauApiService {
       Provider.of<Notifier>(context, listen: false).renitializeMotSonSelected();
       Provider.of<Notifier>(context, listen: false).filePathChange('');
 
-      final Data = {"coursId": 1, "data": dataToSend};
+      final Data = {"coursId": widget.cour.coursId!, "data": dataToSend};
       print(jsonEncode(Data));
       setState(() {
         isLoading = true;
       });
-      await getNiveauTestEvaluation(jsonEncode(Data), filePath, "cours", 1,
-              LocalStorage.getLangueId())
+      await getNiveauTestEvaluation(jsonEncode(Data), filePath, "cours",
+              LocalStorage.getUserId(), LocalStorage.getLangueId())
           .then((res) async {
         final prefs = await SharedPreferences.getInstance();
         niveau = res;
@@ -392,6 +393,58 @@ class _Cours extends State<Cours> with EvaluationApiService, NiveauApiService {
     String minutesStr = minutes.toString().padLeft(2, '0');
     String secondsStr = remainingSeconds.toString().padLeft(2, '0');
     return "$minutesStr:$secondsStr";
+  }
+
+  String tessttt() {
+    switch (currentEvaluation!.codeTemplate) {
+      case "TEMP1":
+        return currentEvaluation!.motsFrDtosForCours!
+            .firstWhere((item) => item.correct == true)
+            .mot;
+      case "TEMP2":
+        return currentEvaluation!.motLanguesForCours!
+            .firstWhere((item) => item.correct == true)
+            .mot;
+      case "TEMP3":
+        return "";
+      case "TEMP4":
+        return "";
+      case "TEMP5":
+        return "";
+      default:
+        return "";
+    }
+  }
+
+  String tesstt() {
+    switch (currentEvaluation!.codeTemplate) {
+      case "TEMP1":
+        var idSelect =
+            Provider.of<Notifier>(context, listen: false).selectedBoxId;
+        var val = currentEvaluation!.motsFrDtosForCours!
+            .firstWhere((item) => item.id == idSelect);
+        result = val.correct ? "succes" : "echec";
+        Provider.of<Notifier>(context, listen: false).setCorrectAnswer(
+            currentEvaluation!.motsFrDtosForCours!
+                .firstWhere((item) => item.correct == true)
+                .mot);
+        return result;
+      case "TEMP2":
+        var idSelect =
+            Provider.of<Notifier>(context, listen: false).selectedBoxId;
+        var val = currentEvaluation!.motLanguesForCours!
+            .firstWhere((item) => item.id == idSelect);
+        result = val.correct ? "succes" : "echec";
+        return result;
+      case "TEMP3":
+        return "";
+      case "TEMP4":
+        return "";
+      case "TEMP5":
+        return "";
+      default:
+        return "";
+    }
   }
 
   @override
@@ -509,7 +562,8 @@ class _Cours extends State<Cours> with EvaluationApiService, NiveauApiService {
                                                       style: ElevatedButton
                                                           .styleFrom(
                                                         backgroundColor:
-                                                            UtilsColors.myOrange,
+                                                            UtilsColors
+                                                                .myOrange,
                                                         shape:
                                                             RoundedRectangleBorder(
                                                           borderRadius:
@@ -534,8 +588,8 @@ class _Cours extends State<Cours> with EvaluationApiService, NiveauApiService {
                                                               'Montserrat',
                                                           fontWeight:
                                                               FontWeight.w700,
-                                                          color: UtilsColors
-                                                              .white,
+                                                          color:
+                                                              UtilsColors.white,
                                                           fontSize: 18,
                                                         ),
                                                         textAlign:
@@ -667,8 +721,8 @@ class _Cours extends State<Cours> with EvaluationApiService, NiveauApiService {
                       ),
                       if (notifier.answer)
                         ResponseAfterCheckAnswer(
-                            isCorrect: result,
-                            correctAnswer: notifier.correctAnswer,
+                            isCorrect: tesstt(),
+                            correctAnswer: tessttt(),
                             toContinue: nextStep),
                     ],
                   ),

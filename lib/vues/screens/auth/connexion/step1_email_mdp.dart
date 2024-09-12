@@ -85,7 +85,9 @@ class _Step1_Email_MDP extends State<Step1_Email_MDP> with AuthApiService {
       child: Scaffold(
         body: Container(
           color: UtilsColors.backgroundColor,
-          child: Column(
+          child: Stack(children: [
+
+           Column(
             children: [
               Container(
                 height: 180,
@@ -200,7 +202,7 @@ class _Step1_Email_MDP extends State<Step1_Email_MDP> with AuthApiService {
                     ],
                   ),
                 ),
-              ),
+              ),],),
               Align(
                 alignment: Alignment.bottomCenter,
                 child: Padding(

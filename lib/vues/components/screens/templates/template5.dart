@@ -84,8 +84,8 @@ class Template5State extends State<Template5> {
       numberaudioSelected.add(indexaudioTrue);
       numberPhraseSelected.add(indexPhraseTrue);
     }
-    phraseSelected = List.filled(4, false);
-    audioSelected = List.filled(4, false);
+    phraseSelected = List.filled(widget.motLangues.length, false);
+    audioSelected = List.filled(widget.audios.length, false);
   }
 
   @override
@@ -167,8 +167,8 @@ class Template5State extends State<Template5> {
                                         });
                                       }
                                     }
-                                    if (numberaudioSelected.length == 4 &&
-                                        numberPhraseSelected.length == 4) {
+                                    if (numberaudioSelected.length == widget.audios.length &&
+                                        numberPhraseSelected.length == widget.motLangues.length) {
                                       Provider.of<Notifier>(context,
                                               listen: false)
                                           .setAllIsSelcted(true);
@@ -257,8 +257,8 @@ class Template5State extends State<Template5> {
                                         });
                                       }
                                     }
-                                    if (numberaudioSelected.length == 4 &&
-                                        numberPhraseSelected.length == 4) {
+                                    if (numberaudioSelected.length ==widget.audios.length &&
+                                        numberPhraseSelected.length == widget.motLangues.length) {
                                       Provider.of<Notifier>(context,
                                               listen: false)
                                           .setAllIsSelcted(true);

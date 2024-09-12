@@ -61,6 +61,7 @@ class _MenuView extends State<MenuView>
     });
 
     try {
+      print(LocalStorage.getUserId());
       var infos = await getInfos({
         "langueId": LocalStorage.getLangueId().toString(),
         "apprenantId": LocalStorage.getUserId().toString()
