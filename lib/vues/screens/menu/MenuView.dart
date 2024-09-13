@@ -10,6 +10,7 @@ import 'package:app/vues/utils/color.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:modal_bottom_sheet/modal_bottom_sheet.dart';
+import 'package:speech_bubble/speech_bubble.dart';
 
 class MenuView extends StatefulWidget {
   MenuView({super.key});
@@ -18,8 +19,11 @@ class MenuView extends StatefulWidget {
 }
 
 class _MenuView extends State<MenuView>
-    with AuthApiService, ChapitreApiService {
+    with AuthApiService, ChapitreApiService, SingleTickerProviderStateMixin {
   late bool isLoading = false;
+  late AnimationController _controller;
+  late Animation<double> _animation;
+
   late List<ChapitreOutputModel> listeChapitreCours = [];
   late int indexChapCurrent = 0;
   late String langue = "langue";
@@ -53,6 +57,23 @@ class _MenuView extends State<MenuView>
   void initState() {
     super.initState();
     onInit();
+    // Configuration de l'AnimationController
+    _controller = AnimationController(
+      duration: const Duration(seconds: 2),
+      vsync: this,
+    )..repeat(reverse: true);
+    _animation =
+        Tween<double>(begin: -120.0, end: -80.0).animate(CurvedAnimation(
+      parent: _controller,
+      curve: Curves.easeInOut,
+    ));
+  }
+
+  @override
+  void dispose() {
+    _controller
+        .dispose(); // Libérer l'animation quand elle n'est plus nécessaire
+    super.dispose();
   }
 
   onInit() async {
@@ -433,87 +454,118 @@ class _MenuView extends State<MenuView>
     Color contour;
     Color fond;
     if (etat == 'ec') {
-      contour = UtilsColors.white;
+      contour = UtilsColors.myOrange;
       fond = UtilsColors.myOrange;
     } else if (etat == 'f') {
-      contour = UtilsColors.myOrange;
+      contour = UtilsColors.white;
       fond = UtilsColors.myOrange;
     } else {
       contour = UtilsColors.myOrange;
       fond = UtilsColors.black40.withOpacity(0.2);
     }
 
-    if (etat == 'ec') {
-      contour = UtilsColors.white;
-      fond = UtilsColors.myOrange;
-    } else if (etat == 'f') {
-      contour = UtilsColors.myOrange;
-      fond = UtilsColors.myOrange;
-    } else {
-      contour = UtilsColors.myOrange;
-      fond = UtilsColors.black40.withOpacity(0.2);
-    }
-    return Container(
-        //color: UtilsColors.black,
-        child: GestureDetector(
-      onTap: () {
-        popupCours(context, etat, cour);
-      },
-      child: Stack(
-        children: [
-          Transform.rotate(
-            angle: pair ? 0.7 : 2.4,
-            child: ClipOval(
-              child: Container(
-                width: 100,
-                height: 80,
-                decoration: BoxDecoration(
-                  color: contour,
-                ),
-              ),
-            ),
-          ),
-          Positioned(
-            top: 3,
-            left: 3,
-            child: Transform.rotate(
+    // if (etat == 'ec') {
+    //   contour = UtilsColors.white;
+    //   fond = UtilsColors.myOrange;
+    // } else if (etat == 'f') {
+    //   contour = UtilsColors.myOrange;
+    //   fond = UtilsColors.myOrange;
+    // } else {
+    //   contour = UtilsColors.myOrange;
+    //   fond = UtilsColors.black40.withOpacity(0.2);
+    // }
+    return Stack(
+  children: [
+    Container(
+      width: 100, // Assurez-vous que le Container a une largeur définie
+      height: 100,
+      child: GestureDetector(
+        onTap: () {
+          popupCours(context, etat, cour);
+        },
+        child: Stack(
+          children: [
+            Transform.rotate(
               angle: pair ? 0.7 : 2.4,
               child: ClipOval(
                 child: Container(
-                  width: 93,
-                  height: 73,
+                  width: 100,
+                  height: 80,
                   decoration: BoxDecoration(
-                    color: UtilsColors.backgroundColor,
-                    // borderRadius: BorderRadius.all(Radius.circular(10)),
-                    // border: Border.all(color: Colors.red, width: 5),
-                    // shape: BoxShape.rectangle,
+                    color: contour,
                   ),
                 ),
               ),
             ),
-          ),
-          Positioned(
-            top: 10,
-            left: 10,
-            child: Transform.rotate(
-              angle: pair ? 0.7 : 2.4,
-              child: ClipOval(
-                child: Container(
-                  width: 80,
-                  height: 60,
-                  decoration: BoxDecoration(
-                    color: fond,
-                    // borderRadius: BorderRadius.all(Radius.circular(10)),
-                    // border: Border.all(color: Colors.red, width: 5),
-                    // shape: BoxShape.rectangle,
+            Positioned(
+              top: 3,
+              left: 3,
+              child: Transform.rotate(
+                angle: pair ? 0.7 : 2.4,
+                child: ClipOval(
+                  child: Container(
+                    width: 93,
+                    height: 73,
+                    decoration: BoxDecoration(
+                      color: UtilsColors.backgroundColor,
+                    ),
                   ),
                 ),
               ),
             ),
-          )
-        ],
+            Positioned(
+              top: 10,
+              left: 10,
+              child: Transform.rotate(
+                angle: pair ? 0.7 : 2.4,
+                child: ClipOval(
+                  child: Container(
+                    width: 80,
+                    height: 60,
+                    decoration: BoxDecoration(
+                      color: fond,
+                    ),
+                  ),
+                ),
+              ),
+            ),
+          ],
+        ),
       ),
-    ));
+    ),
+    if (etat == 'ec')
+      Container(
+        child: AnimatedBuilder(
+          animation: _animation,
+          builder: (context, child) {
+            return Positioned(
+              top: _animation.value - 50, // Animation contrôlant la position verticale
+              child: child!,
+            );
+          },
+          child: SpeechBubble(
+            nipLocation: NipLocation.BOTTOM,
+            //borderRadius: BorderRadius.circular(15),
+            //height: 30,
+            color: UtilsColors.green,
+            child: Padding(
+              padding: const EdgeInsets.all(12.0),
+              child: Text(
+                'Commencer',
+                style: TextStyle(
+                  fontSize: 9,
+                  color: Colors.white,
+                  fontFamily: 'Montserrat',
+                  fontWeight: FontWeight.w900,
+                ),
+              ),
+            ),
+          ),
+        ),
+      ),
+  ],
+);
+
   }
 
   void showCustomModalBottomSheet(
