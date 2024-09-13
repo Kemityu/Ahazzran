@@ -26,9 +26,8 @@ import 'package:percent_indicator/linear_percent_indicator.dart';
 import 'package:provider/provider.dart';
 
 class Cours extends StatefulWidget {
-  String langue;
   dynamic cour;
-  Cours({super.key, required this.langue, required this.cour});
+  Cours({super.key, required this.cour});
   @override
   _Cours createState() => _Cours();
 }
@@ -76,7 +75,7 @@ class _Cours extends State<Cours> with EvaluationApiService, NiveauApiService {
       isLoading = true;
     });
 
-    await getCours(LocalStorage.getLangueId(), widget.cour.coursId).then((res) async {
+    await getCours(LocalStorage.getLangueId(), widget.cour.coursId, "cours").then((res) async {
       cours = res; // cours est maintenant une liste de ChapitreOutputModel
 
       await Future.delayed(const Duration(milliseconds: 500));

@@ -11,6 +11,7 @@ class DataNotifier extends ChangeNotifier with Topbarapiservice, ChapitreApiServ
   Topbaroutputmodel topBarInfo =
       new Topbaroutputmodel(langue: "", recompense: 0);
   ChapitreOutputModel listeChapitreCours = new ChapitreOutputModel(
+    chapId: 0,
     nomChapitre: "",
     codeChapitre: '',
     estTermine: false,

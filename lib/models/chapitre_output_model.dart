@@ -34,6 +34,7 @@ class Cour {
 
 class Exercice {
   int exerciceId;
+    String? nomCours;
   bool? estTermine;
   bool? enCours;
 
@@ -53,7 +54,7 @@ class Exercice {
 
   Map<String, dynamic> toJson() {
     return {
-      'coursId': exerciceId,
+      'exerciceId': exerciceId,
       'estTermine': estTermine,
       'enCours': enCours,
     };
@@ -61,6 +62,7 @@ class Exercice {
 }
 
 class ChapitreOutputModel {
+  int chapId;
   String nomChapitre;
   String codeChapitre;
   bool estTermine;
@@ -69,6 +71,7 @@ class ChapitreOutputModel {
   Exercice exercice;
 
   ChapitreOutputModel({
+    required this.chapId,
     required this.nomChapitre,
     required this.codeChapitre,
     required this.estTermine,
@@ -82,7 +85,8 @@ class ChapitreOutputModel {
     List<Cour> coursList = list.map((i) => Cour.fromJson(i)).toList();
 
     return ChapitreOutputModel(
-      nomChapitre: json['nomChapitre'] ?? "    ",
+      chapId: json['chapitreId'] ?? 0,
+      nomChapitre: json['nomChapitre'] ?? "",
       codeChapitre: json['codeChapitre'] ?? "",
       estTermine: json['estTermine'] ?? false,
       enCours: json['enCours'] ?? false,
@@ -93,6 +97,7 @@ class ChapitreOutputModel {
 
   Map<String, dynamic> toJson() {
     return {
+      'chapitreId': chapId,
       'nomChapitre': nomChapitre,
       'codeChapitre': codeChapitre,
       'estTermine': estTermine,

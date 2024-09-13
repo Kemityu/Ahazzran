@@ -2,6 +2,8 @@ import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 
+import 'package:app/models/cours_output_model.dart';
+import 'package:app/services/dataServices/local_storage.dart';
 import 'package:app/vues/screens/auth/inscription/step4_niveau.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -21,18 +23,20 @@ import 'package:percent_indicator/linear_percent_indicator.dart';
 import 'package:permission_handler/permission_handler.dart';
 import 'package:provider/provider.dart';
 
-class Step3_evaluation extends StatefulWidget {
-  String langue;
-  Step3_evaluation({super.key, required this.langue});
+class Exercicee extends StatefulWidget {
+    dynamic cour;
+    int idChap;
+  Exercicee({super.key, required this.cour, required this.idChap});
   @override
-  _Step3_evaluation createState() => _Step3_evaluation();
+  _Step3_evaluationt createState() => _Step3_evaluationt();
 }
 
-class _Step3_evaluation extends State<Step3_evaluation>
+class _Step3_evaluationt extends State<Exercicee>
     with EvaluationApiService, NiveauApiService {
-  List<EvaluationOutputModel>? evaluations;
+    List<CoursOutputModel>? cours;
+
   late NiveauOutputModel niveau;
-  Evaluation? currentEvaluation;
+  Coursss? currentEvaluation;
   bool isLoading = true;
   int currentEvaluationIndex = 0;
   int etapes = 0;
@@ -67,20 +71,42 @@ class _Step3_evaluation extends State<Step3_evaluation>
 //     ].request();
 //   }
 
+  // Future<void> fetchData() async {
+  //   setState(() {
+  //     isLoading = true;
+  //   });
+  //   //await requestPermissions();
+  //   await getEvaluation(widget.langue).then((res) async {
+  //     evaluations = res;
+  //     //print(res);
+  //     await Future.delayed(const Duration(milliseconds: 500));
+  //     if (evaluations != null && evaluations!.isNotEmpty) {
+  //       setState(() {
+  //         etapes = evaluations!.length;
+  //         currentEvaluationIndex = 0;
+  //         currentEvaluation = evaluations![currentEvaluationIndex].response;
+  //       });
+  //     }
+  //   }).whenComplete(() {
+  //     setState(() {
+  //       isLoading = false;
+  //     });
+  //   });
+  // }
+
+
   Future<void> fetchData() async {
     setState(() {
       isLoading = true;
     });
-    //await requestPermissions();
-    await getEvaluation(widget.langue).then((res) async {
-      evaluations = res;
-      //print(res);
-      await Future.delayed(const Duration(milliseconds: 500));
-      if (evaluations != null && evaluations!.isNotEmpty) {
+
+    await getCours(LocalStorage.getLangueId(), widget.idChap , "exercice").then((res) async {
+      cours = res; 
+      if (cours != null && cours!.isNotEmpty) {
         setState(() {
-          etapes = evaluations!.length;
+          etapes = cours!.length;
           currentEvaluationIndex = 0;
-          currentEvaluation = evaluations![currentEvaluationIndex].response;
+          currentEvaluation = cours![currentEvaluationIndex].response;
         });
       }
     }).whenComplete(() {
@@ -102,7 +128,7 @@ class _Step3_evaluation extends State<Step3_evaluation>
     String filePath = Provider.of<Notifier>(context, listen: false).filePath;
     File audioFile = File("");
 
-    if (currentEvaluationIndex + 1 != evaluations!.length) {
+    if (currentEvaluationIndex + 1 != cours!.length) {
       switch (currentEvaluation!.codeTemplate) {
         case "TEMP1":
           if (selectedBoxIndex != 100) {
@@ -123,7 +149,7 @@ class _Step3_evaluation extends State<Step3_evaluation>
 
             setState(() {
               currentEvaluationIndex++;
-              currentEvaluation = evaluations![currentEvaluationIndex].response;
+              currentEvaluation = cours![currentEvaluationIndex].response;
               dataToSend.add(temp1Data);
             });
           } else {
@@ -146,7 +172,7 @@ class _Step3_evaluation extends State<Step3_evaluation>
             print("dictionnaireId: ${currentEvaluation!.dictionnaireId}");
             setState(() {
               currentEvaluationIndex++;
-              currentEvaluation = evaluations![currentEvaluationIndex].response;
+              currentEvaluation = cours![currentEvaluationIndex].response;
               dataToSend.add(temp2Data);
             });
           }
@@ -165,7 +191,7 @@ class _Step3_evaluation extends State<Step3_evaluation>
             };
             setState(() {
               currentEvaluationIndex++;
-              currentEvaluation = evaluations![currentEvaluationIndex].response;
+              currentEvaluation = cours![currentEvaluationIndex].response;
               //dataToSend.add(temp3Data);
             });
           }
@@ -183,7 +209,7 @@ class _Step3_evaluation extends State<Step3_evaluation>
             };
             setState(() {
               currentEvaluationIndex++;
-              currentEvaluation = evaluations![currentEvaluationIndex].response;
+              currentEvaluation = cours![currentEvaluationIndex].response;
               dataToSend.add(temp4Data);
             });
           } else if (oneIsSelcted == true && allIsSelcted == false) {
@@ -207,7 +233,7 @@ class _Step3_evaluation extends State<Step3_evaluation>
             };
             setState(() {
               currentEvaluationIndex++;
-              currentEvaluation = evaluations![currentEvaluationIndex].response;
+              currentEvaluation = cours![currentEvaluationIndex].response;
               dataToSend.add(temp5Data);
             });
           } else if (oneIsSelcted == true && allIsSelcted == false) {
@@ -336,7 +362,7 @@ class _Step3_evaluation extends State<Step3_evaluation>
       setState(() {
         isLoading = true;
       });
-      await getNiveauTestEvaluation(jsonEncode(Data), filePath, "exercice", -1, -1)
+      await getNiveauTestEvaluation(jsonEncode(Data), filePath, "exercice", LocalStorage.getUserId(), LocalStorage.getLangueId())
           .then((res) async {
         _timer = Timer.periodic(Duration(seconds: 1), (timer) {
           if (mounted) {
@@ -359,7 +385,7 @@ class _Step3_evaluation extends State<Step3_evaluation>
                       points: niveau.points,
                       correctAnswers: niveau.correctAnswers,
                       incorrectAnswers: niveau.incorrectAnswers,
-                      type: "evaluation",
+                      type: "exercice",
                     )),
           );
         }
@@ -401,7 +427,7 @@ class _Step3_evaluation extends State<Step3_evaluation>
       return Scaffold(
           backgroundColor: UtilsColors.backgroundColor,
           body: isLoading
-              ? ApiLoaderUI(text: "Chargement en cours...")
+              ? ApiLoaderUI(text: "Chargement en courrs...")
               : Center(
                   child: Stack(
                     children: [
@@ -418,7 +444,7 @@ class _Step3_evaluation extends State<Step3_evaluation>
                               width: 300,
                               lineHeight: 14.0,
                               percent:
-                                  currentEvaluationIndex / evaluations!.length,
+                                  currentEvaluationIndex / cours!.length,
                               backgroundColor: Colors.grey,
                               progressColor: UtilsColors.green,
                               barRadius: Radius.circular(5),
@@ -471,7 +497,7 @@ class _Step3_evaluation extends State<Step3_evaluation>
                                     onPressed: nextStep,
                                     child: Text(
                                       (currentEvaluationIndex + 1) !=
-                                              evaluations!.length
+                                              cours!.length
                                           ? 'Continuer'
                                           : 'Terminer',
                                       style: TextStyle(
@@ -504,17 +530,17 @@ class _Step3_evaluation extends State<Step3_evaluation>
   Widget _buildQuizComponent() {
     if (currentEvaluation?.codeTemplate == "TEMP1" ||
         currentEvaluation?.codeTemplate == "TEMP2") {
-      List<Mot> propositions = currentEvaluation!.propositionFr ?? [];
+      List<MotsForCour> propositions = currentEvaluation!.motLanguesForCours ?? [];
       if (propositions.isEmpty) {
-        propositions = currentEvaluation!.propositionLang ?? [];
+        propositions = currentEvaluation!.motsFrDtosForCours ?? [];
       }
       return Template1(
         correctAudio: currentEvaluation!.correctAudio ?? '',
-        propositions: propositions,
+        propositions: [],
         correctMotLangue: currentEvaluation!.correctMotLangue ??
             currentEvaluation!.motFrancais ??
             '',
-        proposition1: [],
+        proposition1: propositions,
       );
     } else if (currentEvaluation?.codeTemplate == "TEMP3") {
       return Template3(

@@ -1,9 +1,10 @@
 import 'package:app/models/chapitre_output_model.dart';
 import 'package:app/vues/screens/menu/cours/cours.dart';
+import 'package:app/vues/screens/menu/exercice/exercice.dart';
 import 'package:app/vues/utils/color.dart';
 import 'package:flutter/material.dart';
 
-void popupCours(BuildContext context, String etat, dynamic cour) {
+void popupCours(BuildContext context, String etat, dynamic cour, int idChap) {
   showDialog(
     context: context,
     builder: (BuildContext context) {
@@ -51,7 +52,7 @@ void popupCours(BuildContext context, String etat, dynamic cour) {
               if (etat != 'af')
                 Center(
                     child: Text(
-                  'Leçon',
+                  cour.nomCours != null ? 'Leçon' : 'Exercice',
                   textAlign: TextAlign.left,
                   style: TextStyle(
                     fontFamily: 'Montserrat',
@@ -73,7 +74,7 @@ void popupCours(BuildContext context, String etat, dynamic cour) {
                   ),
                 )),
               SizedBox(height: 5),
-              if (etat != 'af')
+              if (etat != 'af' && cour.nomCours != null)
                 Center(
                   child: Container(
                     margin: EdgeInsets.only(bottom: 5),
@@ -106,7 +107,7 @@ void popupCours(BuildContext context, String etat, dynamic cour) {
                       Navigator.push(
                           context,
                           MaterialPageRoute(
-                              builder: (context) => Cours(langue: 'Dioula', cour: cour)));
+                              builder: (context) => cour.nomCours != null ? Cours(cour: cour) : Exercicee(cour: cour, idChap: idChap)));
                     }
                   },
                   child: Text(

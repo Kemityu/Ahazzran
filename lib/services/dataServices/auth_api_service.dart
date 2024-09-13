@@ -1,9 +1,9 @@
-import 'package:app/models/infosOutputModel.dart';
-import 'package:app/models/outPutStandard.dart';
 
 import '../../models/checkMailOutputModel.dart';
 import '../../models/connexion_output_model.dart';
+import '../../models/infosOutputModel.dart';
 import '../../models/mdpOublieOutputModel.dart';
+import '../../models/outPutStandard.dart';
 import 'api_endpoint.dart';
 import 'api_method.dart';
 

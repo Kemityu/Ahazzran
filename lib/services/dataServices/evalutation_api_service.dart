@@ -1,10 +1,9 @@
 import 'dart:convert';
 
-import 'package:app/models/chapitre_output_model.dart';
-import 'package:app/models/cours_output_model.dart';
-import 'package:app/models/exercice_output_model.dart';
 
+import '../../models/cours_output_model.dart';
 import '../../models/evaluation_output_model.dart';
+import '../../models/exercice_output_model.dart';
 import 'api_endpoint.dart';
 import 'api_method.dart';
 
@@ -32,12 +31,12 @@ mixin EvaluationApiService {
   }
 
 // Cours
-  Future<List<CoursOutputModel>?> getCours(int langId, int coursId) async {
+  Future<List<CoursOutputModel>?> getCours(int langId, int coursId, String type) async {
     List<CoursOutputModel>? result;
 
     try {
       String? response = await ApiMethod(isBasic: false)
-          .get("${ApiEndpoint.cours}/$langId/$coursId/cours", showResult: true);
+          .get("${ApiEndpoint.cours}/$langId/$coursId/$type", showResult: true);
 
       if (response != null) {
         // Vérifier si la réponse est un JSON valide avant de la décoder
@@ -64,7 +63,7 @@ mixin EvaluationApiService {
   }
 // Exercice
 
-  Future<List<ExericeOutputModel>?> getExercice(String langue) async {
+  Future<List<ExericeOutputModel>?> getExercice() async {
     List<ExericeOutputModel>? result;
 
     try {

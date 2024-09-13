@@ -29,6 +29,7 @@ class _MenuView extends State<MenuView>
   late String langue = "langue";
   late int cauris = -1;
   late ChapitreOutputModel chapCurrent = ChapitreOutputModel(
+    chapId: 0,
     nomChapitre: "nomChapitre",
     codeChapitre: '654',
     estTermine: false,
@@ -214,6 +215,7 @@ class _MenuView extends State<MenuView>
             )
             .firstOrNull ??
         ChapitreOutputModel(
+          chapId: 0,
           nomChapitre: "nomChapitre",
           codeChapitre: '654',
           estTermine: false,
@@ -481,7 +483,7 @@ class _MenuView extends State<MenuView>
       height: 100,
       child: GestureDetector(
         onTap: () {
-          popupCours(context, etat, cour);
+          popupCours(context, etat, cour, chapCurrent.chapId);
         },
         child: Stack(
           children: [

@@ -143,7 +143,7 @@ class Chapitres extends StatelessWidget {
                 }
                 return GestureDetector(
                     onTap: () {
-                      popupCours(context, etat, chapitres.cours[index]);
+                      popupCours(context, etat, chapitres.cours[index], chapitres.chapId);
                     },
                     child: Container(
                         padding: EdgeInsets.all(2),

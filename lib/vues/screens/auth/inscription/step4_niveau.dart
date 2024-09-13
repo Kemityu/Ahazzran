@@ -50,7 +50,7 @@ class _Step4_Niveau extends State<Step4_Niveau> {
     method() {
       if (widget.type == "evaluation") {
         goToStep4();
-      } else if (widget.type == "cours") {
+      } else {
         goToMenu();
       }
     }
