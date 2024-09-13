@@ -86,6 +86,8 @@ class _Step1_SelectLangue extends State<Step1_SelectLangue>
 
   @override
   Widget build(BuildContext context) {
+    double screenWidth = MediaQuery.of(context).size.width;
+    double screenHeight = MediaQuery.of(context).size.height;
     return ChangeNotifierProvider(
         create: (context) => Notifier(),
         child: Scaffold(
@@ -96,7 +98,7 @@ class _Step1_SelectLangue extends State<Step1_SelectLangue>
                     color: UtilsColors.backgroundColor,
                     child: Column(children: [
                       Container(
-                          height: 180,
+                          height: screenHeight * 0.2,
                           child: Stack(children: [
                             Align(
                               alignment: Alignment.bottomCenter,
@@ -105,7 +107,7 @@ class _Step1_SelectLangue extends State<Step1_SelectLangue>
                             Align(
                                 alignment: Alignment.bottomCenter,
                                 child: Container(
-                                  height: 180,
+                                  height: screenHeight * 0.2,
                                   padding: EdgeInsets.fromLTRB(45, 60, 45, 0),
                                   child: Text(
                                     'Inscription',
@@ -135,7 +137,7 @@ class _Step1_SelectLangue extends State<Step1_SelectLangue>
                                   fontSize: 14),
                             ),
                             SizedBox(
-                              height: 70,
+                              height: screenHeight * 0.1,
                             ),
                             Expanded(
                               child: RawScrollbar(
@@ -159,8 +161,8 @@ class _Step1_SelectLangue extends State<Step1_SelectLangue>
                                                   onContainerSelected(i),
                                               child: Container(
                                                 child: Container(
-                                                  width: 299,
-                                                  height: 49,
+                                                  width: screenWidth * 1,
+                                                  height: screenHeight * 0.06,
                                                   alignment:
                                                       Alignment.centerLeft,
                                                   margin: const EdgeInsets.only(

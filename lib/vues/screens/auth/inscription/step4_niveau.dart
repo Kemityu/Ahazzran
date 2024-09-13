@@ -41,6 +41,7 @@ class _Step4_Niveau extends State<Step4_Niveau> {
 
   @override
   Widget build(BuildContext context) {
+    
     print("Niveau: ${widget.niveau}");
     print("Temps: ${widget.temps}");
     print("Points: ${widget.points}");

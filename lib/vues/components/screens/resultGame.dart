@@ -30,6 +30,8 @@ class ResultGame extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    double screenWidth = MediaQuery.of(context).size.width;
+    double screenHeight = MediaQuery.of(context).size.height;
     return ChangeNotifierProvider(
         create: (context) => Notifier(),
         child: Scaffold(
@@ -39,10 +41,10 @@ class ResultGame extends StatelessWidget {
                     child: Column(children: [
                   Stack(alignment: AlignmentDirectional.center, children: [
                     SizedBox(
-                      height: 70,
+                      height: screenHeight * 0.2,
                     ),
                     Lottie.asset('assets/animations/resultAnimation.json',
-                        height: 220),
+                        height: screenHeight * 0.2),
                     Container(
                       width: MediaQuery.of(context).size.width,
                       child: Text(
@@ -58,7 +60,7 @@ class ResultGame extends StatelessWidget {
                     ),
                   ]),
                   Container(
-                    width: 150,
+                    width: screenWidth * 0.45,
                     //height: 150,
                     //color: Colors.black,
                     child: Image.asset('assets/imgs/jeunegarcon.png'),
@@ -81,7 +83,7 @@ class ResultGame extends StatelessWidget {
                           height: 15,
                         ),
                         Container(
-                          width: 290, //MediaQuery.of(context).size.width,
+                          width: screenWidth * 1, //MediaQuery.of(context).size.width,
                           child: Center(
                             child: Row(
                               children: [
@@ -91,7 +93,7 @@ class ResultGame extends StatelessWidget {
                                   content: formatTime(temps),
                                 ),
                                 SizedBox(
-                                  width: 10,
+                                  width: screenWidth * 0.03,
                                 ),
                                 Result(
                                   titre: "Corrects",
@@ -99,7 +101,7 @@ class ResultGame extends StatelessWidget {
                                   content: CorrectAnswer.toString(),
                                 ),
                                 SizedBox(
-                                  width: 10,
+                                  width: screenWidth * 0.03,
                                 ),
                                 Result(
                                   titre: "Incorrects",
@@ -111,7 +113,7 @@ class ResultGame extends StatelessWidget {
                           ),
                         ),
                         SizedBox(
-                          height: 15,
+                          height: screenHeight * 0.02,
                         ),
                         Text(
                           "Recompenses",
@@ -122,12 +124,12 @@ class ResultGame extends StatelessWidget {
                               fontSize: 16),
                         ),
                         SizedBox(
-                          height: 15,
+                          height: screenHeight * 0.02,
                         ),
                         Result(
                           content: cauris,
-                          width: 120,
-                          height: 100,
+                          width: screenWidth * 0.4,
+                          height: screenHeight * 0.12,
                         )
                       ],
                     ),

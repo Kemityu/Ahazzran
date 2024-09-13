@@ -78,6 +78,8 @@ class _WelcomeToAuth extends State<WelcomeToAuth> {
 
   @override
   Widget build(BuildContext context) {
+     double screenWidth = MediaQuery.of(context).size.width;
+    double screenHeight = MediaQuery.of(context).size.height;
     return Scaffold(
       body: Container(
           color: UtilsColors.backgroundColor,
@@ -111,7 +113,7 @@ class _WelcomeToAuth extends State<WelcomeToAuth> {
               ),
             )),
             Container(
-                height: 180,
+                height: screenHeight * 0.25,
                 child: Stack(children: [
                   Align(
                     alignment: Alignment.bottomCenter,
@@ -120,8 +122,8 @@ class _WelcomeToAuth extends State<WelcomeToAuth> {
                   Align(
                       alignment: Alignment.bottomCenter,
                       child: Container(
-                          height: 180,
-                          width: MediaQuery.of(context).size.width,
+                          height: screenHeight * 0.55,
+                          width: screenWidth * 1,
                           padding: EdgeInsets.fromLTRB(20, 55, 20, 0),
                           child: Row(
                               mainAxisAlignment: MainAxisAlignment.center,
@@ -149,7 +151,7 @@ class _WelcomeToAuth extends State<WelcomeToAuth> {
                                   ),
                                 ),
                                 SizedBox(
-                                  width: 20,
+                                  width: screenWidth * 0.035,
                                 ),
                                 // Expanded(child: SizedBox()),
                                 ElevatedButton(

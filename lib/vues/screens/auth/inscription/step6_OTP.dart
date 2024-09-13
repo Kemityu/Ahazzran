@@ -49,6 +49,8 @@ class _Step6_OTP extends State<Step6_OTP> with AuthApiService {
 
   @override
   Widget build(BuildContext context) {
+        double screenWidth = MediaQuery.of(context).size.width;
+    double screenHeight = MediaQuery.of(context).size.height;
     return ChangeNotifierProvider(
         create: (context) => Notifier(),
         child: Scaffold(
@@ -57,7 +59,7 @@ class _Step6_OTP extends State<Step6_OTP> with AuthApiService {
                 color: UtilsColors.backgroundColor,
                 child: Column(children: [
                   Container(
-                    height: 180,
+                    height: screenHeight * 0.2,
                     child: Stack(
                       children: [
                         Align(
@@ -67,7 +69,7 @@ class _Step6_OTP extends State<Step6_OTP> with AuthApiService {
                         Align(
                           alignment: Alignment.bottomCenter,
                           child: Container(
-                            height: 180,
+                            height: screenHeight * 0.2,
                             padding: EdgeInsets.fromLTRB(45, 60, 45, 0),
                             child: Text(
                               'Inscription',
@@ -99,7 +101,7 @@ class _Step6_OTP extends State<Step6_OTP> with AuthApiService {
                                 fontSize: 14,
                               ),
                             ),
-                            SizedBox(height: 70),
+                            SizedBox(height: screenHeight * 0.05),
                             Form(
                                 key: _formKey,
                                 child: Pinput(
@@ -109,8 +111,8 @@ class _Step6_OTP extends State<Step6_OTP> with AuthApiService {
                                           isFinish = true;
                                         }),
                                     submittedPinTheme: PinTheme(
-                                      width: 56,
-                                      height: 56,
+                                      width: screenHeight * 0.05,
+                                      height: screenHeight * 0.05,
                                       textStyle: TextStyle(
                                           fontSize: 20,
                                           color: UtilsColors.white,

@@ -68,6 +68,8 @@ class _Step5_Email extends State<Step5_Email> with AuthApiService {
 
   @override
   Widget build(BuildContext context) {
+        double screenWidth = MediaQuery.of(context).size.width;
+    double screenHeight = MediaQuery.of(context).size.height;
     return ChangeNotifierProvider(
             create: (context) => Notifier(),
             child: Scaffold(
@@ -79,7 +81,7 @@ class _Step5_Email extends State<Step5_Email> with AuthApiService {
                 child: Column(
                   children: [
                     Container(
-                      height: 180,
+                      height: screenHeight * 0.2,
                       child: Stack(
                         children: [
                           Align(
@@ -89,7 +91,7 @@ class _Step5_Email extends State<Step5_Email> with AuthApiService {
                           Align(
                             alignment: Alignment.bottomCenter,
                             child: Container(
-                              height: 180,
+                              height: screenHeight * 0.2,
                               padding: EdgeInsets.fromLTRB(45, 60, 45, 0),
                               child: Text(
                                 'Inscription',
@@ -122,7 +124,7 @@ class _Step5_Email extends State<Step5_Email> with AuthApiService {
                                 fontSize: 14,
                               ),
                             ),
-                            SizedBox(height: 70),
+                            SizedBox(height: screenHeight * 0.08),
                             Expanded(
                                 child: Column(
                               children: [
@@ -137,7 +139,7 @@ class _Step5_Email extends State<Step5_Email> with AuthApiService {
                                     ],
                                   ),
                                 ),
-                                SizedBox(height: 10,),
+                                SizedBox(height: screenHeight * 0.01,),
                                 if (error)
                                   Text(
                                     'Cet email est déjà utilisé !',

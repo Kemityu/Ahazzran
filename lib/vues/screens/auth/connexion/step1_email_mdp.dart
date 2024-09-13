@@ -80,6 +80,8 @@ class _Step1_Email_MDP extends State<Step1_Email_MDP> with AuthApiService {
 
   @override
   Widget build(BuildContext context) {
+    double screenWidth = MediaQuery.of(context).size.width;
+    double screenHeight = MediaQuery.of(context).size.height;
     return ChangeNotifierProvider(
       create: (context) => Notifier(),
       child: Scaffold(
@@ -90,7 +92,7 @@ class _Step1_Email_MDP extends State<Step1_Email_MDP> with AuthApiService {
            Column(
             children: [
               Container(
-                height: 180,
+                height: screenHeight * 0.2,
                 child: Stack(
                   children: [
                     Align(
@@ -100,7 +102,7 @@ class _Step1_Email_MDP extends State<Step1_Email_MDP> with AuthApiService {
                     Align(
                       alignment: Alignment.bottomCenter,
                       child: Container(
-                        height: 180,
+                        height: screenHeight * 0.2,
                         padding: EdgeInsets.fromLTRB(45, 60, 45, 0),
                         child: Text(
                           'Connexion',
@@ -119,7 +121,7 @@ class _Step1_Email_MDP extends State<Step1_Email_MDP> with AuthApiService {
               ),
               Expanded(
                 child: Container(
-                  padding: EdgeInsets.symmetric(vertical: 50, horizontal: 30),
+                  padding: EdgeInsets.symmetric(vertical: 40, horizontal: 30),
                   child: Column(
                     children: [
                       Text(
@@ -132,7 +134,7 @@ class _Step1_Email_MDP extends State<Step1_Email_MDP> with AuthApiService {
                           fontSize: 14,
                         ),
                       ),
-                      SizedBox(height: 40),
+                      SizedBox(height: screenHeight * 0.01),
                       Expanded(
                         child: Form(
                           key: _formKey,
@@ -144,7 +146,7 @@ class _Step1_Email_MDP extends State<Step1_Email_MDP> with AuthApiService {
                                 obscureText: false,
                               ),
                               SizedBox(
-                                height: 10,
+                                height: screenHeight * 0.01,
                               ),
                               InputComponent(
                                 controller: _controller2,
@@ -164,7 +166,7 @@ class _Step1_Email_MDP extends State<Step1_Email_MDP> with AuthApiService {
                                 ),
                               ),
                               SizedBox(
-                                height: 10,
+                                height: screenHeight * 0.001,
                               ),
                               Container(
                                 alignment: Alignment.centerRight,
@@ -182,7 +184,7 @@ class _Step1_Email_MDP extends State<Step1_Email_MDP> with AuthApiService {
                               )
                               ,
                               SizedBox(
-                                height: 10,
+                                height: screenHeight * 0.001,
                               ),
                               if (this.error)
                                 Text(

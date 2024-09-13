@@ -80,6 +80,8 @@ class _Step7_MDP extends State<Step7_MDP> with AuthApiService {
 
   @override
   Widget build(BuildContext context) {
+        double screenWidth = MediaQuery.of(context).size.width;
+    double screenHeight = MediaQuery.of(context).size.height;
     return ChangeNotifierProvider(
       create: (context) => Notifier(),
       child: Scaffold(
@@ -88,7 +90,7 @@ class _Step7_MDP extends State<Step7_MDP> with AuthApiService {
           child: Column(
             children: [
               Container(
-                height: 180,
+                height: screenHeight * 0.2,
                 child: Stack(
                   children: [
                     Align(
@@ -98,7 +100,7 @@ class _Step7_MDP extends State<Step7_MDP> with AuthApiService {
                     Align(
                       alignment: Alignment.bottomCenter,
                       child: Container(
-                        height: 180,
+                        height: screenHeight * 0.2,
                         padding: EdgeInsets.fromLTRB(45, 60, 45, 0),
                         child: Text(
                           'Inscription',
@@ -117,7 +119,7 @@ class _Step7_MDP extends State<Step7_MDP> with AuthApiService {
               ),
               Expanded(
                 child: Container(
-                  padding: EdgeInsets.symmetric(vertical: 50, horizontal: 30),
+                  padding: EdgeInsets.symmetric(vertical: 15, horizontal: 30),
                   child: Column(
                     children: [
                       Text(
@@ -130,7 +132,7 @@ class _Step7_MDP extends State<Step7_MDP> with AuthApiService {
                           fontSize: 14,
                         ),
                       ),
-                      SizedBox(height: 70),
+                      SizedBox(height: screenHeight * 0.01),
                       Expanded(
                         child: Form(
                           key: _formKey,
@@ -140,7 +142,7 @@ class _Step7_MDP extends State<Step7_MDP> with AuthApiService {
                                   controller: _controller3,
                                   name: "Entrez un pseudo"),
                               SizedBox(
-                                height: 10,
+                                height: screenHeight * 0.01,
                               ),
                               InputComponent(
                                 controller: _controller1,
@@ -158,7 +160,7 @@ class _Step7_MDP extends State<Step7_MDP> with AuthApiService {
                                         : Icons.visibility_off),),
                               ),
                               SizedBox(
-                                height: 10,
+                                height: screenHeight * 0.01,
                               ),
                               InputComponent(
                                   controller: _controller2,
