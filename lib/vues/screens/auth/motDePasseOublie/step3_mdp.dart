@@ -61,6 +61,8 @@ class _Step3_Email_MDP extends State<Step3_Email_MDP> with AuthApiService {
 
   @override
   Widget build(BuildContext context) {
+    double screenWidth = MediaQuery.of(context).size.width;
+    double screenHeight = MediaQuery.of(context).size.height;
     return ChangeNotifierProvider(
       create: (context) => Notifier(),
       child: Scaffold(
@@ -69,12 +71,12 @@ class _Step3_Email_MDP extends State<Step3_Email_MDP> with AuthApiService {
           child: Column(
             children: [
               Container(
-                height: 180,
+                height:screenHeight * 0.209,
                 child: Stack(
                   children: [
                     Align(
                       alignment: Alignment.bottomCenter,
-                      child: Image.asset("assets/imgs/fig2.png"),
+                      child: Image.asset("assets/imgs/fig2.png",  width: screenWidth,),
                     ),
                     Align(
                       alignment: Alignment.bottomCenter,
@@ -165,7 +167,7 @@ class _Step3_Email_MDP extends State<Step3_Email_MDP> with AuthApiService {
                   child: ElevatedButton(
                     style: ElevatedButton.styleFrom(
                       shadowColor: const Color.fromARGB(0, 173, 22, 22),
-                      backgroundColor: UtilsColors.green,
+                      backgroundColor: UtilsColors.myBlue,
                       shape: RoundedRectangleBorder(
                         borderRadius: BorderRadius.circular(10),
                       ),

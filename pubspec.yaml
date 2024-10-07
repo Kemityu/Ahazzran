@@ -58,6 +58,7 @@ dependencies:
   flutter_native_splash: ^2.4.1
   flutter_launcher_icons: ^0.13.1
   speech_bubble: ^0.0.9
+  d_chart: ^2.8.0
 
 dev_dependencies:
   flutter_test:

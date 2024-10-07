@@ -63,13 +63,15 @@ class _TopbarComponent extends State<TopbarComponent>
 
   @override
   Widget build(BuildContext context) {
+    double screenWidth = MediaQuery.of(context).size.width;
+    double screenHeight = MediaQuery.of(context).size.height;
     return Container(
       padding: EdgeInsets.symmetric(horizontal: 15),
       decoration: BoxDecoration(color: UtilsColors.green, boxShadow: [
         BoxShadow(color: UtilsColors.black, blurRadius: 5, offset: Offset(0, 3))
       ]),
-      width: MediaQuery.of(context).size.width,
-      height: 90,
+      width:screenWidth,
+      height: screenHeight * 0.09,
       child: Row(
         children: [
           Text(

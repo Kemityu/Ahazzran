@@ -105,6 +105,8 @@ class _MenuView extends State<MenuView>
   }
 
   Widget buildVue(Exercice ex) {
+    double screenWidth = MediaQuery.of(context).size.width;
+    double screenHeight = MediaQuery.of(context).size.height;
     return Column(
       children: [
         ListView.separated(
@@ -123,7 +125,7 @@ class _MenuView extends State<MenuView>
                     children: [
                       Image.asset(
                         'assets/imgs/case1.png',
-                        width: 80,
+                        width: screenWidth * 0.25,
                       ),
                       Expanded(child: SizedBox()),
                       Align(
@@ -142,7 +144,7 @@ class _MenuView extends State<MenuView>
                       Expanded(child: SizedBox()),
                       Image.asset(
                         'assets/imgs/case1.png',
-                        width: 80,
+                        width: screenWidth * 0.25,
                       ),
                     ],
                   );
@@ -153,7 +155,7 @@ class _MenuView extends State<MenuView>
                     children: [
                       Image.asset(
                         'assets/imgs/case1.png',
-                        width: 80,
+                        width: screenWidth * 0.25,
                       ),
                       Expanded(child: SizedBox()),
                       Align(
@@ -172,7 +174,7 @@ class _MenuView extends State<MenuView>
                       Expanded(child: SizedBox()),
                       Image.asset(
                         'assets/imgs/case1.png',
-                        width: 80,
+                        width: screenWidth * 0.25,
                       ),
                     ],
                   );
@@ -180,16 +182,16 @@ class _MenuView extends State<MenuView>
               }
             },
             separatorBuilder: (context, index) => SizedBox(
-                  height: 30,
+                  height: screenHeight * 0.05,
                 )),
         SizedBox(
-          height: 30,
+          height: screenHeight * 0.05,
         ),
         Row(
           children: [
             Container(
-              width: 50,
-              height: 5,
+              width: screenWidth * 0.15,
+              height: screenHeight * 0.008,
               color: UtilsColors.myOrange,
             ),
             Expanded(
@@ -197,8 +199,8 @@ class _MenuView extends State<MenuView>
                     alignment: Alignment.center,
                     child: Cours(listeChapitreCours.length % 2 == 0, ex))),
             Container(
-              width: 50,
-              height: 5,
+              width: screenWidth * 0.15,
+              height: screenHeight * 0.008,
               color: UtilsColors.myOrange,
             ),
           ],
@@ -209,6 +211,8 @@ class _MenuView extends State<MenuView>
 
   @override
   Widget build(BuildContext context) {
+    double screenWidth = MediaQuery.of(context).size.width;
+    double screenHeight = MediaQuery.of(context).size.height;
     ChapitreOutputModel chapCurrentx = listeChapitreCours
             .where(
               (ChapitreOutputModel e) => e.enCours && !e.estTermine,
@@ -259,18 +263,18 @@ class _MenuView extends State<MenuView>
             )
           : Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
               Container(
-                width: MediaQuery.of(context).size.width,
-                height: 50,
+                width: screenWidth * 1,
+                height: screenHeight * 0.06,
                 child: topTitle(listeChapitreCours),
               ),
               Expanded(
                 child: SingleChildScrollView(
                   child: Column(
                     children: [
-                      SizedBox(height: 30),
+                      SizedBox(height: screenHeight * 0.02),
                       Container(
                         alignment: Alignment.center,
-                        width: MediaQuery.of(context).size.width / 1.5,
+                        width: screenWidth / 1.5,
                         margin: EdgeInsets.symmetric(horizontal: 15),
                         decoration: BoxDecoration(
                           // color: UtilsColors.green,
@@ -282,8 +286,8 @@ class _MenuView extends State<MenuView>
                         margin: EdgeInsets.only(
                             top: 50, left: 30, right: 30, bottom: 20),
                         padding: EdgeInsets.all(15),
-                        width: MediaQuery.of(context).size.width,
-                        height: 126,
+                        width: screenWidth * 1,
+                        height: screenHeight * 0.15,
                         decoration: BoxDecoration(
                           borderRadius: BorderRadius.all(Radius.circular(16)),
                           color: UtilsColors.myOrange,
@@ -291,11 +295,11 @@ class _MenuView extends State<MenuView>
                         child: Column(
                           children: [
                             Container(
-                              width: MediaQuery.of(context).size.width,
+                              width: screenWidth,
                               //color: UtilsColors.black,
                               child: Text(
                                 //listeChapitreCours[indexChapCurrent + 2].nomChapitre,
-                                'Chapitre 2',
+                                'Chapitre ${chapCurrent.chapId + 1}',
                                 textAlign: TextAlign.left,
                                 style: TextStyle(
                                   fontFamily: 'MontserratA',
@@ -306,7 +310,7 @@ class _MenuView extends State<MenuView>
                               ),
                             ),
                             Container(
-                              width: MediaQuery.of(context).size.width,
+                              width: screenWidth,
                               //color: UtilsColors.black,
                               child: Text(
                                 listeChapitreCours[indexChapCurrent + 1]
@@ -322,18 +326,18 @@ class _MenuView extends State<MenuView>
                               ),
                             ),
                             SizedBox(
-                              height: 3,
+                              height: screenHeight * 0.003,
                             ),
                             Container(
-                              width: MediaQuery.of(context).size.width,
-                              height: 3,
+                              width: screenWidth,
+                              height: screenHeight * 0.003,
                               color: UtilsColors.white,
                             ),
                             SizedBox(
-                              height: 1,
+                              height: screenHeight * 0.001,
                             ),
                             Container(
-                              width: MediaQuery.of(context).size.width,
+                              width: screenWidth,
                               //color: UtilsColors.black,
                               child: Text(
                                 '${listeChapitreCours[indexChapCurrent + 1].cours.length.toString()} leçons',
@@ -404,7 +408,7 @@ class _MenuView extends State<MenuView>
                 width: 15,
               ),
               Text(
-                'Chapitre 1:',
+                'Chapitre ${chapCurrent.chapId} :',
                 textAlign: TextAlign.center,
                 style: TextStyle(
                     fontFamily: 'MontserratA',
@@ -477,97 +481,66 @@ class _MenuView extends State<MenuView>
     //   fond = UtilsColors.black40.withOpacity(0.2);
     // }
     return Stack(
-  children: [
-    Container(
-      width: 100, // Assurez-vous que le Container a une largeur définie
-      height: 100,
-      child: GestureDetector(
-        onTap: () {
-          popupCours(context, etat, cour, chapCurrent.chapId);
-        },
-        child: Stack(
-          children: [
-            Transform.rotate(
-              angle: pair ? 0.7 : 2.4,
-              child: ClipOval(
-                child: Container(
-                  width: 100,
-                  height: 80,
-                  decoration: BoxDecoration(
-                    color: contour,
-                  ),
-                ),
-              ),
-            ),
-            Positioned(
-              top: 3,
-              left: 3,
-              child: Transform.rotate(
-                angle: pair ? 0.7 : 2.4,
-                child: ClipOval(
-                  child: Container(
-                    width: 93,
-                    height: 73,
-                    decoration: BoxDecoration(
-                      color: UtilsColors.backgroundColor,
+      children: [
+        Container(
+          width: 100, // Assurez-vous que le Container a une largeur définie
+          height: 100,
+          child: GestureDetector(
+            onTap: () {
+              popupCours(context, etat, cour, chapCurrent.chapId);
+            },
+            child: Stack(
+              children: [
+                Transform.rotate(
+                  angle: pair ? 0.7 : 2.4,
+                  child: ClipOval(
+                    child: Container(
+                      width: 100,
+                      height: 80,
+                      decoration: BoxDecoration(
+                        color: contour,
+                      ),
                     ),
                   ),
                 ),
-              ),
-            ),
-            Positioned(
-              top: 10,
-              left: 10,
-              child: Transform.rotate(
-                angle: pair ? 0.7 : 2.4,
-                child: ClipOval(
-                  child: Container(
-                    width: 80,
-                    height: 60,
-                    decoration: BoxDecoration(
-                      color: fond,
+                Positioned(
+                  top: 3,
+                  left: 3,
+                  child: Transform.rotate(
+                    angle: pair ? 0.7 : 2.4,
+                    child: ClipOval(
+                      child: Container(
+                        width: 93,
+                        height: 73,
+                        decoration: BoxDecoration(
+                          color: UtilsColors.backgroundColor,
+                        ),
+                      ),
                     ),
                   ),
                 ),
-              ),
-            ),
-          ],
-        ),
-      ),
-    ),
-    if (etat == 'ec')
-      Container(
-        child: AnimatedBuilder(
-          animation: _animation,
-          builder: (context, child) {
-            return Positioned(
-              top: _animation.value - 50, // Animation contrôlant la position verticale
-              child: child!,
-            );
-          },
-          child: SpeechBubble(
-            nipLocation: NipLocation.BOTTOM,
-            //borderRadius: BorderRadius.circular(15),
-            //height: 30,
-            color: UtilsColors.green,
-            child: Padding(
-              padding: const EdgeInsets.all(12.0),
-              child: Text(
-                'Commencer',
-                style: TextStyle(
-                  fontSize: 9,
-                  color: Colors.white,
-                  fontFamily: 'Montserrat',
-                  fontWeight: FontWeight.w900,
+                Positioned(
+                  top: 10,
+                  left: 10,
+                  child: Transform.rotate(
+                    angle: pair ? 0.7 : 2.4,
+                    child: ClipOval(
+                      child: Container(
+                        width: 80,
+                        height: 60,
+                        decoration: BoxDecoration(
+                          color: fond,
+                        ),
+                      ),
+                    ),
+                  ),
                 ),
-              ),
+              ],
             ),
           ),
         ),
-      ),
-  ],
-);
-
+      ],
+    );
   }
 
   void showCustomModalBottomSheet(

@@ -74,7 +74,7 @@ class _Step3_evaluation extends State<Step3_evaluation>
     //await requestPermissions();
     await getEvaluation(widget.langue).then((res) async {
       evaluations = res;
-      //print(res);
+      print(' est-ce que la langueId est : ${widget.langue}');
       await Future.delayed(const Duration(milliseconds: 500));
       if (evaluations != null && evaluations!.isNotEmpty) {
         setState(() {
@@ -336,7 +336,8 @@ class _Step3_evaluation extends State<Step3_evaluation>
       setState(() {
         isLoading = true;
       });
-      await getNiveauTestEvaluation(jsonEncode(Data), filePath, "evaluation", -1, -1)
+      await getNiveauTestEvaluation(
+              jsonEncode(Data), filePath, "evaluation", -1, -1)
           .then((res) async {
         _timer = Timer.periodic(Duration(seconds: 1), (timer) {
           if (mounted) {

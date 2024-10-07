@@ -20,9 +20,8 @@ class _Step1_Email extends State<Step1_Email> with AuthApiService {
   final TextEditingController _controller = TextEditingController();
   final GlobalKey<FormState> _formKey = GlobalKey<FormState>();
 
-  final RegExp emailRegExp = RegExp(
-    r'^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$'
-  );
+  final RegExp emailRegExp =
+      RegExp(r'^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$');
 
   @override
   void initState() {
@@ -53,6 +52,8 @@ class _Step1_Email extends State<Step1_Email> with AuthApiService {
 
   @override
   Widget build(BuildContext context) {
+    double screenWidth = MediaQuery.of(context).size.width;
+    double screenHeight = MediaQuery.of(context).size.height;
     return ChangeNotifierProvider(
       create: (context) => Notifier(),
       child: Scaffold(
@@ -61,12 +62,12 @@ class _Step1_Email extends State<Step1_Email> with AuthApiService {
           child: Column(
             children: [
               Container(
-                height: 180,
+                height: screenHeight *  0.209,
                 child: Stack(
                   children: [
                     Align(
                       alignment: Alignment.bottomCenter,
-                      child: Image.asset("assets/imgs/fig2.png"),
+                      child: Image.asset("assets/imgs/fig2.png",  width: screenWidth,),
                     ),
                     Align(
                       alignment: Alignment.bottomCenter,
@@ -128,7 +129,7 @@ class _Step1_Email extends State<Step1_Email> with AuthApiService {
                   child: ElevatedButton(
                     style: ElevatedButton.styleFrom(
                       shadowColor: const Color.fromARGB(0, 173, 22, 22),
-                      backgroundColor: UtilsColors.green,
+                      backgroundColor: UtilsColors.myBlue,
                       shape: RoundedRectangleBorder(
                         borderRadius: BorderRadius.circular(10),
                       ),
@@ -136,11 +137,11 @@ class _Step1_Email extends State<Step1_Email> with AuthApiService {
                     ),
                     onPressed: () {
                       if (emailRegExp.hasMatch(_controller.text)) {
-                        // _goToStep5({
-                        //   "email": _controller.text,
-                        //   "inscription": true,
-                        //   "resetPincode": false
-                        // });
+                        _goToStep2({
+                          "email": _controller.text,
+                          "inscription": false,
+                          "resetPincode": true
+                        });
                       }
                     },
                     child: Text(

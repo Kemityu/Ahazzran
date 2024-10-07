@@ -54,8 +54,10 @@ class _Template1 extends State<Template1> {
 
   @override
   Widget build(BuildContext context) {
-    print('Correct Mot Langue: ${widget.proposition1}');
-  print('Correct Audio: ${widget.propositions}');
+    //   print('Correct Mot Langue: ${widget.proposition1}');
+    // print('Correct Audio: ${widget.propositions}');
+    double screenWidth = MediaQuery.of(context).size.width;
+    double screenHeight = MediaQuery.of(context).size.height;
     return Expanded(
       child: Container(
         decoration: const BoxDecoration(
@@ -65,8 +67,8 @@ class _Template1 extends State<Template1> {
             topRight: Radius.circular(50.0),
           ),
         ),
-        width: 390,
-        height: 678,
+        width: screenWidth,
+        height: screenHeight,
         child: Column(children: [
           const SizedBox(
             height: 30,
@@ -78,8 +80,8 @@ class _Template1 extends State<Template1> {
               borderRadius: BorderRadius.circular(10),
             ),
             padding: EdgeInsets.symmetric(horizontal: 5, vertical: 0),
-            width: 261,
-            height: 60,
+            width: screenWidth * 0.7,
+            height: screenHeight * 0.08,
             alignment: Alignment.center,
             child: Row(
               mainAxisAlignment: MainAxisAlignment.start,
@@ -120,15 +122,18 @@ class _Template1 extends State<Template1> {
           ),
           Container(
             //color: UtilsColors.black,
-            width: 120,
-            height: 120,
+            width: screenWidth * 0.1,
+            height: screenHeight * 0.1,
           ),
 
           // Expanded(child: SizedBox()),
           // const SizedBox(height: 0),
           Expanded(
               child: ListView.builder(
-                  itemCount:  widget.propositions.isEmpty? widget.proposition1.length:widget.propositions.length,
+                  physics: NeverScrollableScrollPhysics(),
+                  itemCount: widget.propositions.isEmpty
+                      ? widget.proposition1.length
+                      : widget.propositions.length,
                   itemBuilder: (context, index) {
                     return GestureDetector(onTap: () {
                       setState(() {
@@ -136,9 +141,13 @@ class _Template1 extends State<Template1> {
                             .actived(index);
                         print(Provider.of<Notifier>(context, listen: false)
                             .selectedBoxIndex);
-                        print(widget.propositions.isEmpty? widget.proposition1[index].id:widget.propositions[index].id);
+                        print(widget.propositions.isEmpty
+                            ? widget.proposition1[index].id
+                            : widget.propositions[index].id);
                         Provider.of<Notifier>(context, listen: false)
-                            .selectedBoxIdChange(widget.propositions.isEmpty? widget.proposition1[index].id:widget.propositions[index].id);
+                            .selectedBoxIdChange(widget.propositions.isEmpty
+                                ? widget.proposition1[index].id
+                                : widget.propositions[index].id);
                       });
                     }, child:
                         Consumer<Notifier>(builder: (context, notifier, child) {
@@ -157,12 +166,14 @@ class _Template1 extends State<Template1> {
                           ],
                           borderRadius: BorderRadiusDirectional.circular(10),
                         ),
-                        width: 326,
-                        height: 52,
+                        width: screenWidth,
+                        height: screenHeight * 0.075,
                         alignment: Alignment.center,
                         padding: const EdgeInsets.all(12),
                         child: Text(
-                         widget.propositions.isEmpty? widget.proposition1[index].mot:widget.propositions[index].mot,
+                          widget.propositions.isEmpty
+                              ? widget.proposition1[index].mot
+                              : widget.propositions[index].mot,
                           style: TextStyle(
                               fontFamily: 'Montserrat',
                               fontWeight: FontWeight.w700,

@@ -21,22 +21,26 @@ class ApiLoaderUI extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Center(
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-      children: [
-        SpinKitPulsingGrid(color: myColors[index]),
-        SizedBox(height: 15,),
-        Text(
-          text,
-          style: TextStyle(
-              fontFamily: 'Montserrat',
-              fontWeight: FontWeight.w500,
-              color: UtilsColors.black,
-              fontSize: 16),
-          textAlign:TextAlign.center,
-        ),
-      ],
-    ));
+    return Scaffold(
+      body: Center(
+          child: Column(
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: [
+          SpinKitPulsingGrid(color: myColors[index]),
+          SizedBox(
+            height: 15,
+          ),
+          Text(
+            text,
+            style: TextStyle(
+                fontFamily: 'Montserrat',
+                fontWeight: FontWeight.w500,
+                color: UtilsColors.black,
+                fontSize: 16),
+            textAlign: TextAlign.center,
+          ),
+        ],
+      )),
+    );
   }
 }

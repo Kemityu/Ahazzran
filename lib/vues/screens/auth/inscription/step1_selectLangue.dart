@@ -74,14 +74,12 @@ class _Step1_SelectLangue extends State<Step1_SelectLangue>
     await prefs.setString('selected_language', language ?? '');
     await prefs.setString('langueId', langueIdd);
     print(
-        'Langue sauvegardée : $language'); // Ajouté pour vérifier la sauvegarde
+        'Langue sauvegardée : $language et son ID est : $langueIdd'); // Ajouté pour vérifier la sauvegarde
   }
 
   goToStep2() {
     Navigator.push(
-        context,
-        MaterialPageRoute(
-            builder: (context) => Step2_Description()));
+        context, MaterialPageRoute(builder: (context) => Step2_Description()));
   }
 
   @override
@@ -98,11 +96,14 @@ class _Step1_SelectLangue extends State<Step1_SelectLangue>
                     color: UtilsColors.backgroundColor,
                     child: Column(children: [
                       Container(
-                          height: screenHeight * 0.2,
+                          height: screenHeight * 0.209,
                           child: Stack(children: [
                             Align(
                               alignment: Alignment.bottomCenter,
-                              child: Image.asset("assets/imgs/fig2.png"),
+                              child: Image.asset(
+                                "assets/imgs/fig2.png",
+                                width: screenWidth,
+                              ),
                             ),
                             Align(
                                 alignment: Alignment.bottomCenter,
@@ -172,15 +173,18 @@ class _Step1_SelectLangue extends State<Step1_SelectLangue>
                                                       vertical: 5,
                                                       horizontal: 12),
                                                   decoration: BoxDecoration(
+                                                    color:
+                                                        selectedContainerIndex ==
+                                                            i ? UtilsColors.myBlue : Colors.transparent,
                                                     border: Border.all(
                                                       color:
                                                           selectedContainerIndex ==
                                                                   i
                                                               ? UtilsColors
-                                                                  .green
+                                                                  .myBlue
                                                               : UtilsColors
                                                                   .black40,
-                                                      width: 2.0,
+                                                      width: 1.0,
                                                     ),
                                                     borderRadius:
                                                         BorderRadius.circular(
@@ -194,8 +198,12 @@ class _Step1_SelectLangue extends State<Step1_SelectLangue>
                                                             'Montserrat',
                                                         fontWeight:
                                                             FontWeight.w500,
-                                                        color:
-                                                            UtilsColors.black,
+                                                        color:selectedContainerIndex ==
+                                                                  i
+                                                              ? UtilsColors
+                                                                  .white
+                                                              : UtilsColors
+                                                                  .black,
                                                         fontSize: 17),
                                                   ),
                                                 ),
@@ -217,7 +225,7 @@ class _Step1_SelectLangue extends State<Step1_SelectLangue>
                           child: ElevatedButton(
                             style: ElevatedButton.styleFrom(
                               shadowColor: const Color.fromARGB(0, 173, 22, 22),
-                              backgroundColor: UtilsColors.green,
+                              backgroundColor: UtilsColors.myBlue,
                               shape: RoundedRectangleBorder(
                                 borderRadius: BorderRadius.circular(10),
                               ),

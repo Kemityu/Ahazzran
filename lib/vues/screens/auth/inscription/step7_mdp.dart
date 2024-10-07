@@ -60,7 +60,7 @@ class _Step7_MDP extends State<Step7_MDP> with AuthApiService {
     print(res.message);
     if (res.status == 'Succes') {
       print(res.token);
-      print(res.langueId);
+      print('liD sera ${res.langueId}');
       print(res.apprenantId);
 
       LocalStorage.saveToken(res.token!);
@@ -80,7 +80,7 @@ class _Step7_MDP extends State<Step7_MDP> with AuthApiService {
 
   @override
   Widget build(BuildContext context) {
-        double screenWidth = MediaQuery.of(context).size.width;
+    double screenWidth = MediaQuery.of(context).size.width;
     double screenHeight = MediaQuery.of(context).size.height;
     return ChangeNotifierProvider(
       create: (context) => Notifier(),
@@ -90,12 +90,12 @@ class _Step7_MDP extends State<Step7_MDP> with AuthApiService {
           child: Column(
             children: [
               Container(
-                height: screenHeight * 0.2,
+                height: screenHeight * 0.209,
                 child: Stack(
                   children: [
                     Align(
                       alignment: Alignment.bottomCenter,
-                      child: Image.asset("assets/imgs/fig2.png"),
+                      child: Image.asset("assets/imgs/fig2.png",  width: screenWidth,),
                     ),
                     Align(
                       alignment: Alignment.bottomCenter,
@@ -149,32 +149,35 @@ class _Step7_MDP extends State<Step7_MDP> with AuthApiService {
                                 name: "Mot de passe",
                                 obscureText: !_PasswordIsVisible,
                                 suffix: IconButton(
-                                    onPressed: () {
-                                      setState(() {
-                                        _PasswordIsVisible =
-                                            !_PasswordIsVisible;
-                                      });
-                                    },
-                                    icon: Icon(_PasswordIsVisible
-                                        ? Icons.visibility
-                                        : Icons.visibility_off),),
+                                  onPressed: () {
+                                    setState(() {
+                                      _PasswordIsVisible = !_PasswordIsVisible;
+                                    });
+                                  },
+                                  icon: Icon(_PasswordIsVisible
+                                      ? Icons.visibility
+                                      : Icons.visibility_off),
+                                ),
                               ),
                               SizedBox(
                                 height: screenHeight * 0.01,
                               ),
                               InputComponent(
-                                  controller: _controller2,
-                                  name: "Confirmez le mot de passe",obscureText: !_ConfirmPasswordIsVisible,
+                                controller: _controller2,
+                                name: "Confirmez le mot de passe",
+                                obscureText: !_ConfirmPasswordIsVisible,
                                 suffix: IconButton(
-                                    onPressed: () {
-                                      setState(() {
-                                        _ConfirmPasswordIsVisible =
-                                            !_ConfirmPasswordIsVisible;
-                                      });
-                                    },
-                                    icon: Icon(_ConfirmPasswordIsVisible
-                                        ? Icons.visibility
-                                        : Icons.visibility_off),),),
+                                  onPressed: () {
+                                    setState(() {
+                                      _ConfirmPasswordIsVisible =
+                                          !_ConfirmPasswordIsVisible;
+                                    });
+                                  },
+                                  icon: Icon(_ConfirmPasswordIsVisible
+                                      ? Icons.visibility
+                                      : Icons.visibility_off),
+                                ),
+                              ),
                               if (this.error)
                                 Text(
                                   "L'OTP saisi incorrect",
@@ -201,7 +204,7 @@ class _Step7_MDP extends State<Step7_MDP> with AuthApiService {
                   child: ElevatedButton(
                     style: ElevatedButton.styleFrom(
                       shadowColor: const Color.fromARGB(0, 173, 22, 22),
-                      backgroundColor: UtilsColors.green,
+                      backgroundColor: UtilsColors.myBlue,
                       shape: RoundedRectangleBorder(
                         borderRadius: BorderRadius.circular(10),
                       ),
@@ -209,7 +212,9 @@ class _Step7_MDP extends State<Step7_MDP> with AuthApiService {
                     ),
                     onPressed: () {
                       if (_controller1.text == _controller2.text &&
-                          _controller3.text != '' && _controller2.text != '' && _controller2.text != '') {
+                          _controller3.text != '' &&
+                          _controller2.text != '' &&
+                          _controller2.text != '') {
                         var email;
                         var langueId;
                         var niveauId;
@@ -222,6 +227,7 @@ class _Step7_MDP extends State<Step7_MDP> with AuthApiService {
                           niveauId = int.parse(prefs.getString('niveauId'));
                           otp = prefs.getString('otp');
                           points = int.parse(prefs.getString('points')) ?? 0;
+                          print('normalement lID est : $langueId');
                         } catch (e) {
                           print(e);
                         }

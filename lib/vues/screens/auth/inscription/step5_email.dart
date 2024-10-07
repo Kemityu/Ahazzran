@@ -81,12 +81,12 @@ class _Step5_Email extends State<Step5_Email> with AuthApiService {
                 child: Column(
                   children: [
                     Container(
-                      height: screenHeight * 0.2,
+                      height: screenHeight * 0.209,
                       child: Stack(
                         children: [
                           Align(
                             alignment: Alignment.bottomCenter,
-                            child: Image.asset("assets/imgs/fig2.png"),
+                            child: Image.asset("assets/imgs/fig2.png",  width: screenWidth,),
                           ),
                           Align(
                             alignment: Alignment.bottomCenter,
@@ -124,7 +124,7 @@ class _Step5_Email extends State<Step5_Email> with AuthApiService {
                                 fontSize: 14,
                               ),
                             ),
-                            SizedBox(height: screenHeight * 0.08),
+                            SizedBox(height: screenHeight * 0.02),
                             Expanded(
                                 child: Column(
                               children: [
@@ -164,7 +164,7 @@ class _Step5_Email extends State<Step5_Email> with AuthApiService {
                         child: ElevatedButton(
                           style: ElevatedButton.styleFrom(
                             shadowColor: const Color.fromARGB(0, 173, 22, 22),
-                            backgroundColor: UtilsColors.green,
+                            backgroundColor: UtilsColors.myBlue,
                             shape: RoundedRectangleBorder(
                               borderRadius: BorderRadius.circular(10),
                             ),

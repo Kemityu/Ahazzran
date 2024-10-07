@@ -132,8 +132,7 @@ class _WelcomeToAuth extends State<WelcomeToAuth> {
                                   style: ElevatedButton.styleFrom(
                                     backgroundColor: Color.fromRGBO(0, 0, 0, 0),
                                     shape: RoundedRectangleBorder(
-                                      side: BorderSide(
-                                          width: 2, color: UtilsColors.white),
+                                     
                                       borderRadius: BorderRadius.circular(10),
                                     ),
                                     minimumSize: const Size(150, 50),

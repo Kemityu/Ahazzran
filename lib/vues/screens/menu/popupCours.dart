@@ -31,7 +31,7 @@ void popupCours(BuildContext context, String etat, dynamic cour, int idChap) {
                   ),
                   SizedBox(width: 5),
                   Text(
-                    'Chapitre 1',
+                    'Chapitre $idChap',
                     textAlign: TextAlign.left,
                     style: TextStyle(
                       fontFamily: 'Montserrat',

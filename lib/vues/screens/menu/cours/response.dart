@@ -45,7 +45,7 @@ class _ResponseAfterCheckAnswerState extends State<ResponseAfterCheckAnswer> {
             bottom: 0,
             child: Container(
                 decoration: BoxDecoration(
-                  color: UtilsColors.myBlue,
+                  color: UtilsColors.red,
                   borderRadius: BorderRadius.only(
                     topLeft: Radius.circular(10.0),
                     topRight: Radius.circular(10.0),
@@ -84,7 +84,7 @@ class _ResponseAfterCheckAnswerState extends State<ResponseAfterCheckAnswer> {
                                   style: ButtonStyle(
                                     backgroundColor:
                                         WidgetStateProperty.all<Color>(
-                                            UtilsColors.myBlueS),
+                                            UtilsColors.white),
                                     shape: WidgetStateProperty.all<
                                         RoundedRectangleBorder>(
                                       RoundedRectangleBorder(
@@ -97,7 +97,7 @@ class _ResponseAfterCheckAnswerState extends State<ResponseAfterCheckAnswer> {
                                   ),
                                   icon: Icon(
                                     Icons.volume_up,
-                                    color: UtilsColors.white,
+                                    color: UtilsColors.red,
                                     size: 23,
                                   ),
                                   onPressed: () async {
@@ -152,7 +152,7 @@ class _ResponseAfterCheckAnswerState extends State<ResponseAfterCheckAnswer> {
                           backgroundColor:
                               WidgetStateProperty.resolveWith<Color>(
                             (Set<WidgetState> states) {
-                              return UtilsColors.myBlueS;
+                              return UtilsColors.white;
                             },
                           ),
                           shape:
@@ -179,7 +179,7 @@ class _ResponseAfterCheckAnswerState extends State<ResponseAfterCheckAnswer> {
                             fontFamily: 'Montserrat',
                             fontWeight: FontWeight.w500,
                             fontSize: 18,
-                            color: UtilsColors.white,
+                            color: UtilsColors.red,
                           ),
                         ),
                       ),

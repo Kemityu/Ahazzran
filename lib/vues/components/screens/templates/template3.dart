@@ -154,6 +154,8 @@ class _Template3 extends State<Template3> with NiveauApiService {
 
   @override
   Widget build(BuildContext context) {
+    double screenWidth = MediaQuery.of(context).size.width;
+    double screenHeight = MediaQuery.of(context).size.height;
     return Consumer<Notifier>(
       builder: (context, continuer, child) {
         return Expanded(
@@ -165,26 +167,26 @@ class _Template3 extends State<Template3> with NiveauApiService {
                 topRight: Radius.circular(50.0),
               ),
             ),
-            width: 390,
-            height: 678,
+            width: screenWidth,
+            height: screenHeight,
             child: Column(
               children: <Widget>[
                 const SizedBox(height: 30),
                 Container(
                   decoration: BoxDecoration(
-                    //color: Color.fromARGB(255, 0, 0, 0),
-                  ),
-                  width: 150,
-                  height: 150,
+                      //color: Color.fromARGB(255, 0, 0, 0),
+                      ),
+                  width: 100,
+                  height: screenHeight * 1 / 6,
                 ),
-                const SizedBox(height: 30),
+                // const SizedBox(height: 30),
                 Container(
                   decoration: BoxDecoration(
                     color: UtilsColors.myBlue,
                     borderRadius: BorderRadius.circular(10),
                   ),
-                  width: 199,
-                  height: 199,
+                  width: screenWidth * 1 / 2,
+                  height: screenHeight * 1 / 4,
                   margin: const EdgeInsets.all(20.0),
                   child: Center(
                     child: IconButton(
@@ -196,7 +198,7 @@ class _Template3 extends State<Template3> with NiveauApiService {
                       icon: Icon(
                         isLoading ? Icons.volume_down : Icons.volume_up,
                         color: Colors.white,
-                        size: 167,
+                        size: screenHeight * 1 / 10,
                       ),
                       onPressed: () => _playPause(widget.audio),
                     ),
@@ -204,8 +206,8 @@ class _Template3 extends State<Template3> with NiveauApiService {
                 ),
                 const SizedBox(height: 50),
                 Container(
-                  height: 46,
-                  width: 309,
+                  height: screenHeight * 0.06,
+                  width: screenWidth * 0.8,
                   decoration: BoxDecoration(
                     color: UtilsColors.myBlue,
                     borderRadius: BorderRadius.circular(31),
@@ -242,8 +244,8 @@ class _Template3 extends State<Template3> with NiveauApiService {
                       ),
                       Container(
                         margin: EdgeInsets.symmetric(horizontal: 3),
-                        width: 40,
-                        height: 40,
+                        width: screenWidth * 0.1,
+                        height: screenHeight * 0.1,
                         decoration: ShapeDecoration(
                           color: UtilsColors.white,
                           shape: const CircleBorder(),

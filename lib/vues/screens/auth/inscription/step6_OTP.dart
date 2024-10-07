@@ -59,12 +59,12 @@ class _Step6_OTP extends State<Step6_OTP> with AuthApiService {
                 color: UtilsColors.backgroundColor,
                 child: Column(children: [
                   Container(
-                    height: screenHeight * 0.2,
+                    height: screenHeight * 0.209,
                     child: Stack(
                       children: [
                         Align(
                           alignment: Alignment.bottomCenter,
-                          child: Image.asset("assets/imgs/fig2.png"),
+                          child: Image.asset("assets/imgs/fig2.png",  width: screenWidth,),
                         ),
                         Align(
                           alignment: Alignment.bottomCenter,
@@ -145,7 +145,7 @@ class _Step6_OTP extends State<Step6_OTP> with AuthApiService {
                       child: ElevatedButton(
                         style: ElevatedButton.styleFrom(
                           shadowColor: const Color.fromARGB(0, 173, 22, 22),
-                          backgroundColor: UtilsColors.green,
+                          backgroundColor: UtilsColors.myBlue,
                           shape: RoundedRectangleBorder(
                             borderRadius: BorderRadius.circular(10),
                           ),

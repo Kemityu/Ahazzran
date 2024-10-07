@@ -75,7 +75,8 @@ class _Cours extends State<Cours> with EvaluationApiService, NiveauApiService {
       isLoading = true;
     });
 
-    await getCours(LocalStorage.getLangueId(), widget.cour.coursId, "cours").then((res) async {
+    await getCours(LocalStorage.getLangueId(), widget.cour.courId, "cours")
+        .then((res) async {
       cours = res; // cours est maintenant une liste de ChapitreOutputModel
 
       await Future.delayed(const Duration(milliseconds: 500));
@@ -125,7 +126,7 @@ class _Cours extends State<Cours> with EvaluationApiService, NiveauApiService {
               "reponses": {
                 "contenuLangueId": currentEvaluation!.contenuLangueId,
                 "dictionnaireId":
-                    Provider.of<Notifier>(context, listen: false).selectedBoxId
+                    Provider.of<Notifier>(context, listen: false).selectedBoxId,
               }
             };
             setState(() {
@@ -144,14 +145,14 @@ class _Cours extends State<Cours> with EvaluationApiService, NiveauApiService {
             final temp2Data = {
               "templateId": currentEvaluation!.templateId,
               "reponses": {
-                "contenuLangueId": currentEvaluation!.contenuLangueId,
                 "dictionnaireId":
                     Provider.of<Notifier>(context, listen: false).selectedBoxId,
+                "contenuLangueId": currentEvaluation!.contenuLangueId,
               },
             };
-            print(
-                "contenuLangueId: ${Provider.of<Notifier>(context, listen: false).selectedBoxId}");
-            print("dictionnaireId: ${currentEvaluation!.dictionnaireId}");
+            // print(
+            //     "contenuLangueId: ${Provider.of<Notifier>(context, listen: false).selectedBoxId}");
+            // print("dictionnaireId: ${currentEvaluation!.dictionnaireId}");
             setState(() {
               currentEvaluationIndex++;
               currentEvaluation = cours![currentEvaluationIndex].response;
@@ -263,9 +264,9 @@ class _Cours extends State<Cours> with EvaluationApiService, NiveauApiService {
                     Provider.of<Notifier>(context, listen: false).selectedBoxId,
               },
             };
-            print(
-                "contenuLangueId: ${Provider.of<Notifier>(context, listen: false).selectedBoxId}");
-            print("dictionnaireId: ${currentEvaluation!.dictionnaireId}");
+            // print(
+            //     "contenuLangueId: ${Provider.of<Notifier>(context, listen: false).selectedBoxId}");
+            // print("dictionnaireId: ${currentEvaluation!.dictionnaireId}");
             setState(() {
               dataToSend.add(temp2Data);
             });
@@ -340,7 +341,7 @@ class _Cours extends State<Cours> with EvaluationApiService, NiveauApiService {
       Provider.of<Notifier>(context, listen: false).filePathChange('');
 
       final Data = {"coursId": widget.cour.coursId!, "data": dataToSend};
-      print(jsonEncode(Data));
+      // print(jsonEncode(Data));
       setState(() {
         isLoading = true;
       });
@@ -350,6 +351,7 @@ class _Cours extends State<Cours> with EvaluationApiService, NiveauApiService {
         final prefs = await SharedPreferences.getInstance();
         niveau = res;
         print(niveau.nom);
+        print(" l'Id apprenant : ${LocalStorage.getUserId()} et  ${LocalStorage.getLangueId()}");
         prefs.setString('niveauId', niveau.niveauId.toString());
         await Future.delayed(const Duration(milliseconds: 500));
         var des = niveau.nom ?? '';
@@ -737,7 +739,7 @@ class _Cours extends State<Cours> with EvaluationApiService, NiveauApiService {
       if (propositions.isEmpty) {
         propositions = currentEvaluation!.motLanguesForCours ?? [];
       }
-      print(currentEvaluation!.codeTemplate);
+      // print(currentEvaluation!.codeTemplate);
       return Template1(
         correctAudio: currentEvaluation!.correctAudio ?? '',
         propositions: [],

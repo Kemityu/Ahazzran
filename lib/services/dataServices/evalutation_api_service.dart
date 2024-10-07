@@ -1,5 +1,6 @@
 import 'dart:convert';
 
+import 'package:app/services/dataServices/local_storage.dart';
 
 import '../../models/cours_output_model.dart';
 import '../../models/evaluation_output_model.dart';
@@ -31,12 +32,18 @@ mixin EvaluationApiService {
   }
 
 // Cours
-  Future<List<CoursOutputModel>?> getCours(int langId, int coursId, String type) async {
+  Future<List<CoursOutputModel>?> getCours(
+      int langId, int coursId, String type) async {
     List<CoursOutputModel>? result;
 
     try {
-      String? response = await ApiMethod(isBasic: false)
+      final token = LocalStorage.getToken();
+      if (token == null) {
+        throw Exception('No token found');
+      }
+      final response = await ApiMethod(isBasic: false)
           .get("${ApiEndpoint.cours}/$langId/$coursId/$type", showResult: true);
+      print(langId);
 
       if (response != null) {
         // Vérifier si la réponse est un JSON valide avant de la décoder

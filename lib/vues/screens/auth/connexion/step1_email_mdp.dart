@@ -88,16 +88,16 @@ class _Step1_Email_MDP extends State<Step1_Email_MDP> with AuthApiService {
         body: Container(
           color: UtilsColors.backgroundColor,
           child: Stack(children: [
-
+        
            Column(
             children: [
               Container(
-                height: screenHeight * 0.2,
+                height: screenHeight * 0.209,
                 child: Stack(
                   children: [
                     Align(
                       alignment: Alignment.bottomCenter,
-                      child: Image.asset("assets/imgs/fig2.png"),
+                      child: Image.asset("assets/imgs/fig2.png", width: screenWidth, height: screenHeight,),
                     ),
                     Align(
                       alignment: Alignment.bottomCenter,
@@ -212,7 +212,7 @@ class _Step1_Email_MDP extends State<Step1_Email_MDP> with AuthApiService {
                   child: ElevatedButton(
                     style: ElevatedButton.styleFrom(
                       shadowColor: const Color.fromARGB(0, 173, 22, 22),
-                      backgroundColor: UtilsColors.green,
+                      backgroundColor: UtilsColors.myBlue,
                       shape: RoundedRectangleBorder(
                         borderRadius: BorderRadius.circular(10),
                       ),

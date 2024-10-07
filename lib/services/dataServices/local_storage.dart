@@ -1,4 +1,3 @@
-
 import 'package:get_storage/get_storage.dart';
 
 const String tokenKey = "tokenKey";
@@ -15,8 +14,6 @@ class LocalStorage {
     return GetStorage().read(tokenKey);
   }
 
-  ///////////
-
   static Future saveUserId(int userIdd) async {
     final box = GetStorage();
     await box.write(userId, userIdd);
@@ -25,8 +22,6 @@ class LocalStorage {
   static int getUserId() {
     return GetStorage().read(userId) ?? 0;
   }
-
-  ///////////
 
   static Future saveLangueId(int langueIdd) async {
     final box = GetStorage();
@@ -44,3 +39,4 @@ class LocalStorage {
     await box.remove(langueId);
   }
 }
+

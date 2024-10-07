@@ -24,7 +24,7 @@ class OutPutStandard {
         message: json["message"],
         token: json["token"] ?? '',
         apprenantId: json["apprenantId"] ?? 0,
-        langueId: json["langueId"] ?? 0,
+        langueId: json["langueId"] ?? 5,
       );
 
   Map<String, dynamic> toJson() => {
